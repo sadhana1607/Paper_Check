@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Teacher | PaperCheck</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #eef2ff;
+            --dark: #0f172a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #15803d;
+            --danger: #b91c1c;
+            --radius: 18px;
+            --shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, #e0e7ff 0, transparent 32%),
+                linear-gradient(135deg, #f8fafc, #eef2ff);
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            min-height: 78px;
+            padding: 18px 5%;
+            background: linear-gradient(120deg, #0f172a, #1e1b4b, #312e81);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            font-size: 23px;
+            background: linear-gradient(135deg, #818cf8, #4f46e5);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #c7d2fe;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           PAGE HEADING
+        ========================= */
+
+        .page-container {
+            width: min(100% - 36px, 1000px);
+            margin: 42px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            margin-bottom: 13px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-top {
+            padding: 25px 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #eef2f7;
+            background: linear-gradient(120deg, #ffffff, #f8faff);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--primary-light);
+            border-radius: 15px;
+            font-size: 25px;
+        }
+
+        .card-top h3 {
+            color: #0f172a;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .card-top p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .form-body {
+            padding: 32px;
+        }
+
+        /* =========================
+           MESSAGES
+        ========================= */
+
+        .message {
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: var(--success);
+            border: 1px solid #bbf7d0;
+        }
+
+        /* =========================
+           FORM GRID
+        ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .form-group {
+            min-width: 0;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .section-heading {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0 -5px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .section-number {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .section-heading h4 {
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px;
+            border: 1px solid #dbe2ed;
+            border-radius: 11px;
+            background: #fdfdff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #a5b4fc;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.11);
+        }
+
+        .help {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* =========================
+           PASSWORD
+        ========================= */
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #eef2ff;
+            color: #4338ca;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: #e0e7ff;
+        }
+
+        /* =========================
+           DEPARTMENT INFO
+        ========================= */
+
+        .department-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 13px 15px;
+            background: #f5f7ff;
+            border: 1px solid #e0e7ff;
+            border-radius: 11px;
+            color: #4f46e5;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           SUBJECT SELECTION
+        ========================= */
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .subject-header label {
+            margin: 0;
+        }
+
+        .subject-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 30px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .subject-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .subject-search {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .subject-search input {
+            height: 44px;
+            background: #f8fafc;
+        }
+
+        .select-all-btn {
+            padding: 0 14px;
+            border: 1px solid #c7d2fe;
+            background: #eef2ff;
+            color: #4338ca;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .select-all-btn:hover {
+            background: #e0e7ff;
+        }
+
+        .subject-box {
+            border: 1px solid #dbe2ed;
+            border-radius: 13px;
+            background: #f8fafc;
+            padding: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #c7d2fe #f1f5f9;
+        }
+
+        .subject-box::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .subject-box::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 20px;
+        }
+
+        .subject-box::-webkit-scrollbar-thumb {
+            background: #c7d2fe;
+            border-radius: 20px;
+        }
+
+        .subject-item {
+            margin-bottom: 8px;
+        }
+
+        .subject-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .subject-item label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            margin: 0;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .subject-item label:hover {
+            border-color: #c7d2fe;
+            background: #f5f7ff;
+        }
+
+        .subject-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            border: 1.7px solid #cbd5e1;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .subject-item input[type="checkbox"]:checked {
+            background: #4f46e5;
+            border-color: #4f46e5;
+        }
+
+        .subject-item input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            left: 3px;
+            top: -1px;
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .subject-item input[type="checkbox"]:checked + .subject-name {
+            color: #4338ca;
+            font-weight: 800;
+        }
+
+        .subject-name {
+            flex: 1;
+            color: #334155;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .subject-code {
+            display: inline-block;
+            margin-left: 6px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 4px 7px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .subject-empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .subject-empty-icon {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subject-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .clear-btn {
+            border: none;
+            background: transparent;
+            color: #4f46e5;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           FORM ACTIONS
+        ========================= */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 32px;
+            padding-top: 25px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .submit-btn {
+            flex: 1;
+            min-height: 53px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #4f46e5, #4338ca);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(120deg, #4338ca, #3730a3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 53px;
+            padding: 0 24px;
+            border: 1px solid #dbe2ed;
+            border-radius: 12px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 17px 32px;
+            background: #f8fafc;
+            border-top: 1px solid #eef2f7;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-note strong {
+            color: #334155;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+            .header {
+                padding: 16px 20px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .brand p {
+                font-size: 11px;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .back-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .page-container {
+                width: calc(100% - 28px);
+                margin: 28px auto;
+            }
+
+            .card-top {
+                padding: 22px;
+            }
+
+            .form-body {
+                padding: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 21px;
+            }
+
+            .form-group.full-width,
+            .section-heading {
+                grid-column: auto;
+            }
+
+            .footer-note {
+                padding: 17px 23px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header {
+                gap: 10px;
+                padding: 14px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand h2 {
+                font-size: 14px;
+            }
+
+            .brand p {
+                font-size: 10px;
+            }
+
+            .back-btn {
+                padding: 9px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .form-body {
+                padding: 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+
+            .cancel-btn {
+                min-height: 48px;
+            }
+
+            .subject-tools {
+                flex-direction: column;
+            }
+
+            .select-all-btn {
+                min-height: 42px;
+            }
+
+            .footer-note {
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-icon">👨‍🏫</div>
+
+            <div>
+                <h2>PaperCheck</h2>
+                <p>College Paper Evaluation System</p>
+            </div>
+        </div>
+
+        <a href="/teachers/" class="back-btn">
+            ← Back to Teachers
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-container">
+
+        <div class="page-heading">
+            <span class="eyebrow">Teacher Management</span>
+
+            <h1>Add New Teacher</h1>
+
+            <p>
+                Create a teacher account, assign a department and select
+                the subjects the teacher is authorized to check.
+            </p>
+        </div>
+
+
+        <section class="form-card">
+
+            <div class="card-top">
+                <div class="card-icon">👤</div>
+
+                <div>
+                    <h3>Teacher Registration</h3>
+                    <p>Enter teacher information and login credentials below.</p>
+                </div>
+            </div>
+
+
+            <div class="form-body">
+
+                <div class="message info">
+                    <span>ℹ️</span>
+                    <div>
+                        Teacher login credentials are created by the Admin.
+                        The teacher can use these credentials to log in to PaperCheck.
+                    </div>
+                </div>
+
+                {% if error %}
+                    <div class="message error">
+                        <span>⚠️</span>
+                        <div>{{ error }}</div>
+                    </div>
+                {% endif %}
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                            <span>{% if message.tags == 'error' %}⚠️{% else %}✓{% endif %}</span>
+                            <div>{{ message }}</div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                <form method="POST" id="teacherForm">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <!-- SECTION 1 -->
+
+                        <div class="section-heading">
+                            <span class="section-number">01</span>
+                            <div>
+                                <h4>Personal Information</h4>
+                                <p>Teacher's basic details</p>
+                            </div>
+                        </div>
+
+
+                        <!-- TEACHER NAME -->
+
+                        <div class="form-group full-width">
+                            <label for="teacherName">
+                                Teacher Name <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="teacherName"
+                                name="name"
+                                placeholder="Example: Prof. Rahul Patil"
+                                required
+                                maxlength="150"
+                                autocomplete="name"
+                            >
+                        </div>
+
+
+                        <!-- EMPLOYEE ID -->
+
+                        <div class="form-group">
+                            <label for="employeeId">
+                                Employee ID <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="employeeId"
+                                name="employee_id"
+                                placeholder="Example: TCH001"
+                                required
+                                maxlength="50"
+                                autocomplete="off"
+                            >
+
+                            <div class="help">
+                                Enter the unique employee identification number.
+                            </div>
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="form-group">
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="teacher@example.com"
+                                autocomplete="email"
+                            >
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="form-group full-width">
+                            <label for="phone">
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter mobile number"
+                                maxlength="15"
+                                autocomplete="tel"
+                            >
+
+                            <div class="help">
+                                Enter the teacher's contact number.
+                            </div>
+                        </div>
+
+
+                        <!-- SECTION 2 -->
+
+                        <div class="section-heading">
+                            <span class="section-number">02</span>
+                            <div>
+                                <h4>Login Credentials</h4>
+                                <p>Create the teacher's PaperCheck account</p>
+                            </div>
+                        </div>
+
+
+                        <!-- USERNAME -->
+
+                        <div class="form-group full-width">
+                            <label for="username">
+                                Login Username <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Example: rahul.tch"
+                                required
+                                maxlength="150"
+                                autocomplete="off"
+                            >
+
+                            <div class="help">
+                                The teacher will use this username to log in.
+                            </div>
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="form-group full-width">
+                            <label for="password">
+                                Login Password <span class="required">*</span>
+                            </label>
+
+                            <div class="password-wrap">
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter teacher login password"
+                                    required
+                                    autocomplete="new-password"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="togglePassword"
+                                >
+                                    SHOW
+                                </button>
+                            </div>
+
+                            <div class="help">
+                                Set a temporary password and share it securely with the teacher.
+                            </div>
+                        </div>
+
+
+                        <!-- SECTION 3 -->
+
+                        <div class="section-heading">
+                            <span class="section-number">03</span>
+                            <div>
+                                <h4>Department & Teaching Subjects</h4>
+                                <p>Choose the teacher's department and subject assignments</p>
+                            </div>
+                        </div>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="form-group full-width">
+                            <label for="department">
+                                Department <span class="required">*</span>
+                            </label>
+
+                            <select name="department" id="department" required>
+                                <option value="">-- Select Department --</option>
+
+                                {% for department in departments %}
+                                    <option value="{{ department.id }}">
+                                        {{ department.name }} ({{ department.code }})
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+
+                            <div class="department-note">
+                                <span>ℹ️</span>
+                                <div>
+                                    Select a department to view the subjects available
+                                    for that department.
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- SUBJECTS -->
+
+                        <div class="form-group full-width">
+
+                            <div class="subject-header">
+                                <label>
+                                    Teaching Subjects
+                                </label>
+
+                                <span class="subject-counter">
+                                    Selected: <span id="selectedCount">0</span>
+                                </span>
+                            </div>
+
+
+                            <div class="subject-tools">
+
+                                <div class="subject-search">
+                                    <input
+                                        type="text"
+                                        id="subjectSearch"
+                                        placeholder="🔍 Search subjects by name or code..."
+                                        aria-label="Search teaching subjects"
+                                    >
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="select-all-btn"
+                                    id="selectAllBtn"
+                                >
+                                    Select All
+                                </button>
+
+                            </div>
+
+
+                            <div class="subject-box" id="subjectBox">
+
+                                {% for subject in subjects %}
+
+                                    <div
+                                        class="subject-item"
+                                        data-department="{{ subject.department_id }}"
+                                    >
+
+                                        <label>
+
+                                            <input
+                                                type="checkbox"
+                                                name="subjects"
+                                                value="{{ subject.id }}"
+                                                class="subject-checkbox"
+                                                data-name="{{ subject.name|lower }}"
+                                                data-code="{{ subject.code|lower }}"
+                                            >
+
+                                            <span class="subject-name">
+                                                {{ subject.name }}
+
+                                                <span class="subject-code">
+                                                    {{ subject.code }}
+                                                </span>
+                                            </span>
+
+                                        </label>
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <div class="subject-empty">
+                                        <span class="subject-empty-icon">📚</span>
+                                        <strong>No subjects available</strong>
+                                        <br>
+                                        Please add subjects before assigning them to teachers.
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <div class="subject-footer">
+                                <span id="subjectHelp">
+                                    Select the subjects this teacher will check.
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="clear-btn"
+                                    id="clearSubjectsBtn"
+                                >
+                                    Clear Selection
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            ➕ &nbsp; Create Teacher Account
+                        </button>
+
+                        <a href="/teachers/" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="footer-note">
+                <span>🔒</span>
+
+                <div>
+                    <strong>Admin Access:</strong>
+                    Teacher details and selected subjects will be saved
+                    after successful submission.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const departmentSelect = document.getElementById("department");
+            const subjectItems = document.querySelectorAll(".subject-item");
+            const subjectCheckboxes = document.querySelectorAll(".subject-checkbox");
+
+            const selectedCount = document.getElementById("selectedCount");
+            const subjectSearch = document.getElementById("subjectSearch");
+
+            const selectAllBtn = document.getElementById("selectAllBtn");
+            const clearSubjectsBtn = document.getElementById("clearSubjectsBtn");
+
+            const subjectHelp = document.getElementById("subjectHelp");
+            const subjectBox = document.getElementById("subjectBox");
+
+            const passwordInput = document.getElementById("password");
+            const togglePassword = document.getElementById("togglePassword");
+
+            const teacherForm = document.getElementById("teacherForm");
+
+
+            /* =========================================
+               DEPARTMENT-WISE SUBJECT FILTER
+            ========================================= */
+
+            function filterSubjects() {
+
+                const selectedDepartment = departmentSelect.value;
+                const searchText = subjectSearch.value.trim().toLowerCase();
+
+                let visibleCount = 0;
+
+                subjectItems.forEach(function (item) {
+
+                    const itemDepartment = item.dataset.department;
+
+                    const checkbox = item.querySelector(".subject-checkbox");
+
+                    const subjectName = checkbox.dataset.name || "";
+                    const subjectCode = checkbox.dataset.code || "";
+
+                    const matchesDepartment =
+                        selectedDepartment !== "" &&
+                        itemDepartment === selectedDepartment;
+
+                    const matchesSearch =
+                        subjectName.includes(searchText) ||
+                        subjectCode.includes(searchText);
+
+                    const showItem = matchesDepartment && matchesSearch;
+
+                    item.style.display = showItem ? "block" : "none";
+
+                    if (showItem) {
+                        visibleCount++;
+                    }
+
+                    /*
+                     * Department change par doosre department ke
+                     * checked subjects uncheck nahi honge.
+                     * Sirf unhe hide kiya jayega.
+                     */
+                });
+
+                if (selectedDepartment === "") {
+                    subjectHelp.textContent =
+                        "Please select a department to view its subjects.";
+                } else if (visibleCount === 0) {
+                    subjectHelp.textContent =
+                        "No matching subjects found in this department.";
+                } else {
+                    subjectHelp.textContent =
+                        visibleCount + " subject(s) available for this department.";
+                }
+
+                updateSelectedCount();
+                updateSelectAllButton();
+            }
+
+
+            /* =========================================
+               SELECTED SUBJECT COUNTER
+            ========================================= */
+
+            function updateSelectedCount() {
+
+                let count = 0;
+
+                subjectCheckboxes.forEach(function (checkbox) {
+                    if (checkbox.checked) {
+                        count++;
+                    }
+                });
+
+                selectedCount.textContent = count;
+            }
+
+
+            /* =========================================
+               SELECT ALL VISIBLE SUBJECTS
+            ========================================= */
+
+            function updateSelectAllButton() {
+
+                const visibleCheckboxes = Array.from(subjectItems)
+                    .filter(function (item) {
+                        return item.style.display !== "none";
+                    })
+                    .map(function (item) {
+                        return item.querySelector(".subject-checkbox");
+                    });
+
+                if (visibleCheckboxes.length === 0) {
+                    selectAllBtn.textContent = "Select All";
+                    selectAllBtn.disabled = true;
+                    selectAllBtn.style.opacity = "0.5";
+                    return;
+                }
+
+                selectAllBtn.disabled = false;
+                selectAllBtn.style.opacity = "1";
+
+                const allSelected = visibleCheckboxes.every(function (checkbox) {
+                    return checkbox.checked;
+                });
+
+                selectAllBtn.textContent =
+                    allSelected ? "Deselect All" : "Select All";
+            }
+
+
+            selectAllBtn.addEventListener("click", function () {
+
+                const visibleCheckboxes = Array.from(subjectItems)
+                    .filter(function (item) {
+                        return item.style.display !== "none";
+                    })
+                    .map(function (item) {
+                        return item.querySelector(".subject-checkbox");
+                    });
+
+                if (visibleCheckboxes.length === 0) {
+                    return;
+                }
+
+                const allSelected = visibleCheckboxes.every(function (checkbox) {
+                    return checkbox.checked;
+                });
+
+                visibleCheckboxes.forEach(function (checkbox) {
+                    checkbox.checked = !allSelected;
+                });
+
+                updateSelectedCount();
+                updateSelectAllButton();
+            });
+
+
+            /* =========================================
+               CLEAR ALL SUBJECT SELECTIONS
+            ========================================= */
+
+            clearSubjectsBtn.addEventListener("click", function () {
+
+                subjectCheckboxes.forEach(function (checkbox) {
+                    checkbox.checked = false;
+                });
+
+                updateSelectedCount();
+                updateSelectAllButton();
+            });
+
+
+            /* =========================================
+               INDIVIDUAL CHECKBOX CHANGE
+            ========================================= */
+
+            subjectCheckboxes.forEach(function (checkbox) {
+
+                checkbox.addEventListener("change", function () {
+                    updateSelectedCount();
+                    updateSelectAllButton();
+                });
+
+            });
+
+
+            /* =========================================
+               DEPARTMENT CHANGE
+            ========================================= */
+
+            departmentSelect.addEventListener("change", function () {
+
+                subjectSearch.value = "";
+
+                filterSubjects();
+
+            });
+
+
+            /* =========================================
+               SUBJECT SEARCH
+            ========================================= */
+
+            subjectSearch.addEventListener("input", function () {
+                filterSubjects();
+            });
+
+
+            /* =========================================
+               SHOW / HIDE PASSWORD
+            ========================================= */
+
+            togglePassword.addEventListener("click", function () {
+
+                if (passwordInput.type === "password") {
+
+                    passwordInput.type = "text";
+                    togglePassword.textContent = "HIDE";
+
+                } else {
+
+                    passwordInput.type = "password";
+                    togglePassword.textContent = "SHOW";
+
+                }
+
+            });
+
+
+            /* =========================================
+               FORM SUBMISSION
+            ========================================= */
+
+            teacherForm.addEventListener("submit", function () {
+
+                const submitBtn = document.getElementById("submitBtn");
+
+                submitBtn.textContent = "Creating Teacher Account...";
+                submitBtn.disabled = true;
+
+            });
+
+
+            /* =========================================
+               INITIAL LOAD
+            ========================================= */
+
+            filterSubjects();
+            updateSelectedCount();
+            updateSelectAllButton();
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck - Checking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .header {
+            background: #17202a;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+        }
+
+        .info {
+            background: #ebf5fb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #d6eaf8;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2980b9;
+        }
+
+        .hint {
+            margin-top: 7px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            border: none;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-save {
+            background: #2980b9;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #21618c;
+        }
+
+        .btn-back {
+            background: #7f8c8d;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background: #626567;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>PaperCheck - Paper Checking</h1>
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Update Checked Papers</h2>
+
+        <div class="info">
+
+            <div class="info-row">
+                <span class="label">Exam</span>
+                <span>{{ allocation.paper.exam_name }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Subject</span>
+                <span>
+                    {{ allocation.paper.subject.name }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Teacher</span>
+                <span>
+                    {{ allocation.teacher.name }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Assigned Papers</span>
+                <span>
+                    {{ allocation.assigned_papers }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Already Checked</span>
+                <span>
+                    {{ allocation.checked_papers }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="label">Pending Papers</span>
+                <span>
+                    {{ allocation.pending_papers }}
+                </span>
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="checked_papers">
+                    Number of Checked Papers
+                </label>
+
+                <input
+                    type="number"
+                    id="checked_papers"
+                    name="checked_papers"
+                    min="0"
+                    max="{{ allocation.assigned_papers }}"
+                    value="{{ allocation.checked_papers }}"
+                    required
+                >
+
+                <div class="hint">
+                    Maximum allowed:
+                    {{ allocation.assigned_papers }} papers
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="btn btn-save"
+                >
+                    ✓ Update Checking
+                </button>
+
+                <a
+                    href="{% url 'allocations' %}"
+                    class="btn btn-back"
+                >
+                    ← Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

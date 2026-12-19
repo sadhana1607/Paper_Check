@@ -1,0 +1,1208 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paper Evaluation | Admin Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --navy: #0f172a;
+            --text: #172554;
+            --muted: #64748b;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', Arial, sans-serif;
+            overflow-x: hidden;
+            background: #0f172a;
+        }
+
+        /* =================================
+           COLLEGE BACKGROUND IMAGE
+        ================================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+
+            background-image:
+                linear-gradient(
+                    120deg,
+                    rgba(8, 25, 60, 0.78),
+                    rgba(20, 70, 150, 0.42),
+                    rgba(15, 23, 42, 0.68)
+                ),
+                url("data:image/jpeg;base64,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");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            animation: backgroundZoom 20s ease-in-out infinite alternate;
+        }
+
+        .background-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(59, 130, 246, 0.18),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(96, 165, 250, 0.15),
+                    transparent 35%
+                );
+        }
+
+        @keyframes backgroundZoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        /* =================================
+           TOP NAVIGATION
+        ================================= */
+
+        .topbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+
+            padding: 28px 55px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            color: white;
+            z-index: 5;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 15px;
+
+            backdrop-filter: blur(15px);
+
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-name span {
+            color: #93c5fd;
+        }
+
+        .brand-subtitle {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #dbeafe;
+            letter-spacing: 0.3px;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 18px;
+
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+
+            backdrop-filter: blur(15px);
+
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .secure-dot {
+            width: 9px;
+            height: 9px;
+
+            background: #4ade80;
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px #4ade80;
+        }
+
+        /* =================================
+           MAIN LOGIN LAYOUT
+        ================================= */
+
+        .main-container {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 125px 20px 85px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 470px;
+
+            padding: 42px;
+
+            background: rgba(255,255,255,0.95);
+
+            border: 1px solid rgba(255,255,255,0.75);
+            border-radius: 26px;
+
+            box-shadow:
+                0 30px 90px rgba(0,0,0,0.30),
+                0 0 0 1px rgba(255,255,255,0.10);
+
+            backdrop-filter: blur(25px);
+
+            animation: cardAppear 0.8s ease;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =================================
+           LOGIN LOGO
+        ================================= */
+
+        .login-logo {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                145deg,
+                #1d4ed8,
+                #2563eb,
+                #60a5fa
+            );
+
+            color: white;
+            font-size: 29px;
+            font-weight: 800;
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 12px 30px rgba(37,99,235,0.30),
+                inset 0 1px 1px rgba(255,255,255,0.5);
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-heading h1 {
+            color: #0f172a;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .login-heading h1 span {
+            color: #2563eb;
+        }
+
+        .login-heading p {
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =================================
+           ADMIN BADGE
+        ================================= */
+
+        .admin-label {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 27px;
+        }
+
+        .admin-label span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 18px;
+
+            background: #eff6ff;
+            color: #1d4ed8;
+
+            border: 1px solid #bfdbfe;
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .admin-label span::before {
+            content: "✓";
+
+            width: 19px;
+            height: 19px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #2563eb;
+            color: white;
+
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        /* =================================
+           ERROR MESSAGES
+        ================================= */
+
+        .error-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            padding: 13px 15px;
+            margin-bottom: 22px;
+
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #dc2626;
+
+            border-radius: 10px;
+
+            color: #991b1b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .error-icon {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .success-message {
+            padding: 13px 15px;
+            margin-bottom: 20px;
+
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+
+            color: #166534;
+            font-size: 13px;
+        }
+
+        /* =================================
+           FORM FIELDS
+        ================================= */
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #64748b;
+            font-size: 18px;
+
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 55px;
+
+            padding: 0 70px 0 47px;
+
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+
+            font-family: inherit;
+            font-size: 14px;
+            color: #0f172a;
+
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .form-control:hover {
+            background: white;
+            border-color: #bfdbfe;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 4px rgba(59,130,246,0.10);
+        }
+
+        /* =================================
+           PASSWORD SHOW/HIDE
+        ================================= */
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+
+            color: #2563eb;
+
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .password-toggle:hover {
+            color: #1e40af;
+        }
+
+        /* =================================
+           REMEMBER USERNAME
+        ================================= */
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 2px;
+            margin-bottom: 24px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        .secure-text {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* =================================
+           LOGIN BUTTON
+        ================================= */
+
+        .login-btn {
+            width: 100%;
+            height: 56px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+
+            background: linear-gradient(
+                110deg,
+                #1d4ed8,
+                #2563eb,
+                #3b82f6
+            );
+
+            color: white;
+
+            border: none;
+            border-radius: 12px;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px rgba(37,99,235,0.28);
+
+            transition: all 0.25s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            background: linear-gradient(
+                110deg,
+                #1e40af,
+                #1d4ed8,
+                #2563eb
+            );
+
+            box-shadow:
+                0 12px 25px rgba(37,99,235,0.35);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-arrow {
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover .button-arrow {
+            transform: translateX(4px);
+        }
+
+        /* =================================
+           LOADING
+        ================================= */
+
+        .loading {
+            display: none;
+
+            margin-top: 18px;
+
+            text-align: center;
+            color: #2563eb;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .spinner {
+            display: inline-block;
+
+            width: 15px;
+            height: 15px;
+
+            border: 2px solid #bfdbfe;
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            animation: spin 0.7s linear infinite;
+
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =================================
+           DIVIDER & SECURITY
+        ================================= */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin: 27px 0 20px;
+
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .security-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .security-info span {
+            color: #16a34a;
+            font-size: 15px;
+        }
+
+        /* =================================
+           FOOTER
+        ================================= */
+
+        .bottom-footer {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+
+            width: 100%;
+            padding: 0 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            color: rgba(255,255,255,0.90);
+            font-size: 12px;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-icon {
+            font-size: 25px;
+        }
+
+        .footer-left strong {
+            font-size: 13px;
+        }
+
+        .footer-right {
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
+        @media (max-width: 768px) {
+
+            .topbar {
+                padding: 20px;
+            }
+
+            .brand-logo {
+                width: 45px;
+                height: 45px;
+                font-size: 19px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+            }
+
+            .secure-badge {
+                display: none;
+            }
+
+            .main-container {
+                padding: 110px 16px 110px;
+            }
+
+            .login-card {
+                max-width: 440px;
+                padding: 32px 25px;
+                border-radius: 22px;
+            }
+
+            .login-heading h1 {
+                font-size: 26px;
+            }
+
+            .bottom-footer {
+                bottom: 15px;
+                padding: 0 15px;
+                font-size: 10px;
+            }
+
+            .footer-left {
+                max-width: 55%;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .login-card {
+                padding: 27px 20px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .bottom-footer {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .footer-left {
+                max-width: 100%;
+            }
+
+            .footer-right {
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- COLLEGE BACKGROUND -->
+
+    <div class="background"></div>
+    <div class="background-overlay"></div>
+
+
+    <!-- TOP BRANDING -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                PE
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Paper <span>Evaluation</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    College Paper Evaluation System
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="secure-badge">
+
+            <span class="secure-dot"></span>
+
+            Secure Admin Portal
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN LOGIN SECTION -->
+
+    <main class="main-container">
+
+        <div class="login-card">
+
+
+            <!-- LOGO -->
+
+            <div class="login-logo">
+                PE
+            </div>
+
+
+            <!-- HEADING -->
+
+            <div class="login-heading">
+
+                <h1>
+                    Paper <span>Evaluation</span>
+                </h1>
+
+                <p>
+                    College Paper Evaluation System
+                    <br>
+                    Sign in to access your administration dashboard.
+                </p>
+
+            </div>
+
+
+            <!-- ADMIN BADGE -->
+
+            <div class="admin-label">
+
+                <span>
+                    ADMIN LOGIN
+                </span>
+
+            </div>
+
+
+            <!-- DJANGO ERROR -->
+
+            {% if error %}
+
+                <div class="error-message">
+
+                    <span class="error-icon">!</span>
+
+                    <div>
+                        {{ error }}
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="{% if message.tags == 'success' %}success-message{% else %}error-message{% endif %}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" id="loginForm">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Admin Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            &#128100;
+                        </span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="username"
+                            class="form-control"
+                            placeholder="Enter admin username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            &#128274;
+                        </span>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            onclick="togglePasswordVisibility()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPTIONS -->
+
+                <div class="form-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        Remember username
+
+                    </label>
+
+                    <div class="secure-text">
+                        &#128274; Secure Login
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+
+                    <span id="buttonText">
+                        Login as Admin
+                    </span>
+
+                    <span class="button-arrow">
+                        &#8594;
+                    </span>
+
+                </button>
+
+
+                <!-- LOADING -->
+
+                <div class="loading" id="loadingText">
+
+                    <span class="spinner"></span>
+
+                    Checking login credentials...
+
+                </div>
+
+            </form>
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                AUTHORIZED ADMINISTRATORS ONLY
+            </div>
+
+
+            <!-- SECURITY -->
+
+            <div class="security-info">
+
+                <span>●</span>
+
+                Your login session is protected.
+                Keep your password confidential.
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bottom-footer">
+
+        <div class="footer-left">
+
+            <span class="footer-icon">
+                &#127891;
+            </span>
+
+            <div>
+
+                <strong>
+                    Paper Evaluation
+                </strong>
+
+                <br>
+
+                Simplifying College Paper Management
+
+            </div>
+
+        </div>
+
+        <div class="footer-right">
+
+            &copy; 2026 Paper Evaluation
+
+            <br>
+
+            College Paper Evaluation System
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SHOW / HIDE PASSWORD
+
+        function togglePasswordVisibility() {
+
+            const passwordInput =
+                document.getElementById("password");
+
+            const toggleButton =
+                document.getElementById("togglePassword");
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                toggleButton.innerText = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+
+                toggleButton.innerText = "Show";
+
+            }
+
+        }
+
+
+        // REMEMBER USERNAME
+
+        const usernameInput =
+            document.getElementById("username");
+
+        const rememberCheckbox =
+            document.getElementById("rememberMe");
+
+        window.addEventListener("DOMContentLoaded", function () {
+
+            const savedUsername =
+                localStorage.getItem("paper_evaluation_admin_username");
+
+            if (savedUsername) {
+
+                usernameInput.value = savedUsername;
+
+                rememberCheckbox.checked = true;
+
+            }
+
+        });
+
+
+        // LOGIN FORM SUBMIT
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", function (event) {
+
+                const username =
+                    usernameInput.value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                if (!username || !password) {
+
+                    event.preventDefault();
+
+                    alert("Please enter username and password.");
+
+                    return;
+
+                }
+
+                // Remember username only, never password
+
+                if (rememberCheckbox.checked) {
+
+                    localStorage.setItem(
+                        "paper_evaluation_admin_username",
+                        username
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "paper_evaluation_admin_username"
+                    );
+
+                }
+
+                // Show loading state
+
+                document
+                    .getElementById("loginButton")
+                    .disabled = true;
+
+                document
+                    .getElementById("buttonText")
+                    .innerText = "Logging in...";
+
+                document
+                    .getElementById("loadingText")
+                    .style.display = "block";
+
+            });
+
+    </script>
+
+</body>
+</html>

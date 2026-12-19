@@ -1,0 +1,851 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paper Allocations | Paper Evaluation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f8fd;
+            color: #17243b;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #dfe7f3;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 21px;
+            border-bottom: 1px solid #e2eaf5;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: #2864f6;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 800;
+            box-shadow: 0 5px 12px #2864f626;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+            color: #12213b;
+            font-weight: 750;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #8090aa;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* TEACHER PROFILE */
+        .profile {
+            margin-top: 19px;
+            padding: 14px;
+            border: 1px solid #d9e7ff;
+            background: #eff6ff;
+            border-radius: 13px;
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #e1eafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 12px;
+            color: #17243b;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-info span {
+            display: block;
+            margin-top: 4px;
+            font-size: 10px;
+            color: #72839e;
+        }
+
+        .profile-department {
+            border-top: 1px solid #dce8fa;
+            margin-top: 11px;
+            padding-top: 10px;
+            font-size: 11px;
+            color: #174fc8;
+        }
+
+        /* MENU */
+        .menu {
+            flex: 1;
+            margin-top: 20px;
+        }
+
+        .menu-heading {
+            font-size: 10px;
+            font-weight: 750;
+            color: #8a9ab4;
+            letter-spacing: 1.2px;
+            margin: 20px 10px 8px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #526987;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: #f0f6ff;
+            color: #245df5;
+        }
+
+        .menu a.active {
+            background: #edf4ff;
+            color: #1557ff;
+            font-weight: 650;
+        }
+
+        .menu-icon {
+            width: 17px;
+            text-align: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .logout {
+            padding-top: 16px;
+            border-top: 1px solid #e2eaf5;
+        }
+
+        .logout a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 11px;
+            border: 1px solid #fecaca;
+            border-radius: 9px;
+            color: #dc2626;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .logout a:hover {
+            background: #fff1f2;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 89px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2eaf5;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h1 {
+            font-size: 20px;
+            font-weight: 750;
+            color: #17243b;
+        }
+
+        .topbar p {
+            color: #8494af;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .teacher-text {
+            text-align: right;
+        }
+
+        .teacher-text strong {
+            display: block;
+            font-size: 12px;
+            color: #17243b;
+        }
+
+        .teacher-text span {
+            display: block;
+            font-size: 10px;
+            color: #71829e;
+            margin-top: 5px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 1px solid #d9e7ff;
+            color: #2864f6;
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .content {
+            padding: 29px 30px;
+        }
+
+        /* PAGE INTRO */
+        .page-header {
+            background: linear-gradient(120deg, #ffffff, #f7faff);
+            border: 1px solid #dfe8f5;
+            border-radius: 16px;
+            padding: 27px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px #18365b08;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: #2864f6;
+            margin-bottom: 12px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            background: #2864f6;
+            border-radius: 50%;
+        }
+
+        .page-header h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            color: #15243e;
+        }
+
+        .page-header p {
+            color: #637895;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+        .department-tag {
+            display: inline-block;
+            margin-top: 14px;
+            background: #eff6ff;
+            border: 1px solid #d9e7ff;
+            color: #174fc8;
+            padding: 7px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        /* TABLE */
+        .table-card {
+            background: #ffffff;
+            border: 1px solid #dfe7f2;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 5px 18px #18365b05;
+        }
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h3 {
+            font-size: 16px;
+            color: #17243b;
+        }
+
+        .table-heading p {
+            margin-top: 6px;
+            color: #8292ac;
+            font-size: 11px;
+        }
+
+        .record-count {
+            background: #eff6ff;
+            color: #245df5;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead th {
+            background: #f6f9fe;
+            color: #71829e;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #e2eaf5;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf1f7;
+            color: #405572;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f9fbff;
+        }
+
+        .exam-name {
+            color: #17243b;
+            font-weight: 650;
+        }
+
+        .subject-name {
+            color: #245df5;
+            font-weight: 600;
+        }
+
+        .number {
+            color: #17243b;
+            font-weight: 650;
+        }
+
+        .allowance {
+            color: #087443;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .allocated {
+            background: #e8f1ff;
+            color: #2458cf;
+        }
+
+        .progress-status {
+            background: #fff4dc;
+            color: #a16207;
+        }
+
+        .submitted {
+            background: #eeeaff;
+            color: #6544c5;
+        }
+
+        .verification {
+            background: #f5e9ff;
+            color: #8737b5;
+        }
+
+        .completed {
+            background: #e2f9eb;
+            color: #167647;
+        }
+
+        .rejected {
+            background: #ffebeb;
+            color: #c52b2b;
+        }
+
+        .check-btn {
+            display: inline-block;
+            background: #2864f6;
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 650;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .check-btn:hover {
+            background: #174bd0;
+        }
+
+        .completed-text {
+            color: #16804b;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 15px;
+            border-radius: 13px;
+            background: #eff6ff;
+            font-size: 23px;
+        }
+
+        .empty h3 {
+            font-size: 14px;
+            color: #273b57;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #8494af;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                padding: 16px 13px;
+            }
+
+            .main {
+                margin-left: 220px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                min-height: 75px;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .topbar h1 {
+                font-size: 17px;
+            }
+
+            .teacher-text strong {
+                max-width: 110px;
+                overflow-wrap: anywhere;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .page-header {
+                padding: 20px;
+            }
+
+            .page-header h2 {
+                font-size: 21px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">PE</div>
+        <div>
+            <h2>Paper Evaluation</h2>
+            <p>TEACHER PORTAL</p>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="profile-top">
+            <div class="profile-icon">👩‍🏫</div>
+            <div class="profile-info">
+                <strong>{{ teacher.name }}</strong>
+                <span>ID: {{ teacher.employee_id }}</span>
+            </div>
+        </div>
+
+        <div class="profile-department">
+            🏢 {{ teacher.department.name|default:"Department not assigned" }}
+        </div>
+    </div>
+
+    <nav class="menu">
+
+        <div class="menu-heading">MAIN</div>
+
+        <a href="{% url 'teacher_dashboard' %}">
+            <span class="menu-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <div class="menu-heading">ACADEMIC</div>
+
+        <a href="{% url 'teacher_subjects' %}">
+            <span class="menu-icon">▣</span>
+            My Subjects
+        </a>
+
+        <a href="{% url 'teacher_requests' %}">
+            <span class="menu-icon">✎</span>
+            Subject Requests
+        </a>
+
+        <div class="menu-heading">PAPER CHECKING</div>
+
+        <a href="{% url 'teacher_allocations' %}" class="active">
+            <span class="menu-icon">▤</span>
+            Paper Allocations
+        </a>
+
+        <a href="{% url 'teacher_allocations' %}">
+            <span class="menu-icon">✓</span>
+            Checking Records
+        </a>
+
+        <div class="menu-heading">ALLOWANCE</div>
+
+        <a href="{% url 'teacher_payments' %}">
+            <span class="menu-icon">₹</span>
+            Allowance &amp; Receipts
+        </a>
+
+        <a href="{% url 'teacher_payments' %}">
+            <span class="menu-icon">▤</span>
+            Payment History
+        </a>
+
+    </nav>
+
+    <div class="logout">
+        <a href="{% url 'teacher_logout' %}">
+            <span>↪</span>
+            Logout
+        </a>
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Paper Allocations</h1>
+            <p>Manage your assigned paper evaluation activities</p>
+        </div>
+
+        <div class="teacher-info">
+            <div class="teacher-text">
+                <strong>{{ teacher.name }}</strong>
+                <span>Employee ID: {{ teacher.employee_id }}</span>
+            </div>
+            <div class="avatar">T</div>
+        </div>
+    </header>
+
+
+    <section class="content">
+
+        <div class="page-header">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                TEACHER ACCESS
+            </div>
+
+            <h2>My Allocated Papers</h2>
+
+            <p>
+                View the examination papers assigned by the administrator,
+                track your checking progress, check pending papers and
+                monitor the allowance associated with each allocation.
+            </p>
+
+            <div class="department-tag">
+                🏢 Department:
+                {{ teacher.department.name|default:"Not assigned" }}
+            </div>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <div class="table-heading">
+                <div>
+                    <h3>Paper Allocation Details</h3>
+                    <p>Examination-wise details of your assigned papers.</p>
+                </div>
+
+                <div class="record-count">
+                    Total: {{ allocations|length }} allocation(s)
+                </div>
+            </div>
+
+
+            {% if allocations %}
+
+                <div class="table-wrap">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Exam</th>
+                                <th>Subject</th>
+                                <th>Semester</th>
+                                <th>Assigned</th>
+                                <th>Checked</th>
+                                <th>Pending</th>
+                                <th>Allowance</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for allocation in allocations %}
+
+                                <tr>
+                                    <td class="exam-name">
+                                        {{ allocation.paper.exam_name|default:"Examination" }}
+                                    </td>
+
+                                    <td class="subject-name">
+                                        {{ allocation.paper.subject.name|default:"—" }}
+                                    </td>
+
+                                    <td>
+                                        {{ allocation.paper.semester|default:"—" }}
+                                    </td>
+
+                                    <td class="number">
+                                        {{ allocation.assigned_papers }}
+                                    </td>
+
+                                    <td class="number">
+                                        {{ allocation.checked_papers }}
+                                    </td>
+
+                                    <td class="number">
+                                        {{ allocation.pending_papers }}
+                                    </td>
+
+                                    <td class="allowance">
+                                        ₹{{ allocation.allowance_amount|default:"0" }}
+                                    </td>
+
+                                    <td>
+                                        {% if allocation.deadline %}
+                                            {{ allocation.deadline|date:"d M Y" }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if allocation.status == "ALLOCATED" %}
+                                            <span class="status allocated">Allocated</span>
+
+                                        {% elif allocation.status == "IN_PROGRESS" %}
+                                            <span class="status progress-status">In Progress</span>
+
+                                        {% elif allocation.status == "SUBMITTED" %}
+                                            <span class="status submitted">Submitted</span>
+
+                                        {% elif allocation.status == "VERIFICATION" %}
+                                            <span class="status verification">Verification</span>
+
+                                        {% elif allocation.status == "APPROVED" %}
+                                            <span class="status completed">Approved</span>
+
+                                        {% elif allocation.status == "COMPLETED" %}
+                                            <span class="status completed">Completed</span>
+
+                                        {% elif allocation.status == "REJECTED" %}
+                                            <span class="status rejected">Rejected</span>
+
+                                        {% else %}
+                                            <span class="status allocated">
+                                                {{ allocation.status }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if allocation.status != "COMPLETED" and allocation.status != "APPROVED" %}
+
+                                            <a
+                                                href="{% url 'teacher_checking' allocation.id %}"
+                                                class="check-btn">
+                                                Check Papers →
+                                            </a>
+
+                                        {% else %}
+
+                                            <span class="completed-text">
+                                                ✓ Completed
+                                            </span>
+
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <div class="empty-icon">📚</div>
+
+                    <h3>No Paper Allocations</h3>
+
+                    <p>
+                        No papers have been assigned to you yet.<br>
+                        Your allocations will appear here when the
+                        administrator assigns examination papers.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
+```

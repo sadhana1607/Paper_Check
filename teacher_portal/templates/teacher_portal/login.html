@@ -1,0 +1,1771 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Login | Paper Evaluation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #ffffff;
+            color: #17233d;
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page {
+            width: 100%;
+            min-height: 100vh;
+
+            display: grid;
+            grid-template-columns: 50% 50%;
+
+            background: #ffffff;
+        }
+
+
+        /* =====================================================
+           LEFT PANEL
+        ===================================================== */
+
+        .left-panel {
+            position: relative;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 42px 6%;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #5d7fab 0%,
+                    #5476a3 45%,
+                    #466b99 100%
+                );
+
+            color: #ffffff;
+        }
+
+
+        /* Decorative circles */
+
+        .left-panel::before {
+            content: "";
+
+            position: absolute;
+
+            width: 410px;
+            height: 410px;
+
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 50%;
+
+            left: -210px;
+            top: 80px;
+
+            pointer-events: none;
+        }
+
+        .left-panel::after {
+            content: "";
+
+            position: absolute;
+
+            width: 390px;
+            height: 390px;
+
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 50%;
+
+            right: -200px;
+            bottom: -80px;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           LEFT CONTENT
+        ===================================================== */
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+
+            min-height: 100%;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* =====================================================
+           BRAND
+        ===================================================== */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 10px;
+
+            background: rgba(255,255,255,0.12);
+
+            color: #ffffff;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 25px rgba(20, 50, 90, 0.10);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            margin-top: 5px;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+
+            color: rgba(255,255,255,0.72);
+        }
+
+
+        /* =====================================================
+           LEFT HERO
+        ===================================================== */
+
+        .hero {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            max-width: 600px;
+
+            padding: 45px 0;
+        }
+
+
+        .hero-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 25px;
+
+            color: #dceaff;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-label::before {
+            content: "";
+
+            width: 34px;
+            height: 2px;
+
+            background: #d9e9ff;
+
+            border-radius: 20px;
+        }
+
+
+        .hero h1 {
+            max-width: 570px;
+
+            margin-bottom: 23px;
+
+            color: #ffffff;
+
+            font-size: clamp(42px, 4.5vw, 65px);
+            font-weight: 800;
+
+            line-height: 1.08;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            display: block;
+
+            color: #c7dcfb;
+        }
+
+
+        .hero-description {
+            max-width: 510px;
+
+            color: rgba(255,255,255,0.82);
+
+            font-size: 14px;
+            font-weight: 500;
+
+            line-height: 1.9;
+        }
+
+
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 28px;
+        }
+
+        .feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 14px;
+
+            border: 1px solid rgba(255,255,255,0.20);
+            border-radius: 7px;
+
+            background: rgba(255,255,255,0.09);
+
+            color: #f4f8ff;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            backdrop-filter: blur(8px);
+        }
+
+        .feature-icon {
+            color: #dceaff;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           LEFT BOTTOM
+        ===================================================== */
+
+        .left-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-top: 23px;
+
+            border-top: 1px solid rgba(255,255,255,0.20);
+        }
+
+        .left-bottom strong {
+            display: block;
+
+            color: #ffffff;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            letter-spacing: 1.4px;
+        }
+
+        .left-bottom p {
+            margin-top: 6px;
+
+            color: rgba(255,255,255,0.66);
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+        .year-badge {
+            padding: 9px 14px;
+
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 7px;
+
+            color: #e8f2ff;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            white-space: nowrap;
+
+            background: rgba(255,255,255,0.06);
+        }
+
+
+        /* =====================================================
+           RIGHT PANEL
+        ===================================================== */
+
+        .right-panel {
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            padding: 45px 7%;
+
+            position: relative;
+
+            background: #ffffff;
+
+            overflow: hidden;
+        }
+
+
+        /* Light blue background decoration */
+
+        .right-panel::before {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            top: -230px;
+            right: -180px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(78, 125, 183, 0.10),
+                    rgba(78, 125, 183, 0.00) 70%
+                );
+
+            pointer-events: none;
+        }
+
+        .right-panel::after {
+            content: "";
+
+            position: absolute;
+
+            width: 430px;
+            height: 430px;
+
+            bottom: -220px;
+            left: -180px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(78, 125, 183, 0.07),
+                    rgba(78, 125, 183, 0.00) 70%
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           LOGIN AREA
+        ===================================================== */
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 430px;
+
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           LOGIN HEADING
+        ===================================================== */
+
+        .login-heading {
+            margin-bottom: 31px;
+        }
+
+        .access-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 20px;
+
+            color: #2f6ce5;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .access-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #3f78e8;
+
+            box-shadow:
+                0 0 0 5px rgba(63,120,232,0.10);
+        }
+
+
+        .login-heading h2 {
+            margin-bottom: 11px;
+
+            color: #17233d;
+
+            font-size: clamp(34px, 3vw, 42px);
+            font-weight: 800;
+
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+        }
+
+        .login-heading p {
+            max-width: 410px;
+
+            color: #71819b;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =====================================================
+           ERROR MESSAGE
+        ===================================================== */
+
+        .error {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            margin-bottom: 22px;
+
+            padding: 13px 15px;
+
+            border: 1px solid #f2caca;
+            border-left: 3px solid #d95353;
+
+            border-radius: 7px;
+
+            background: #fff6f6;
+
+            color: #b33b3b;
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           FORM
+        ===================================================== */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #40506a;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+
+        .input-box {
+            position: relative;
+        }
+
+
+        .input-box input {
+            width: 100%;
+            height: 56px;
+
+            padding: 0 17px;
+
+            border: 1px solid #d5dfed;
+            border-radius: 9px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #17233d;
+
+            font-size: 14px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .input-box input::placeholder {
+            color: #a0aec0;
+
+            font-size: 13px;
+        }
+
+
+        .input-box input:hover {
+            border-color: #b9c9df;
+        }
+
+
+        .input-box input:focus {
+            border-color: #6e96d0;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 0 4px rgba(78,125,183,0.10);
+        }
+
+
+        /* =====================================================
+           USER ICON
+        ===================================================== */
+
+        .input-icon {
+            position: absolute;
+
+            right: 17px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #9aabc1;
+
+            font-size: 15px;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           PASSWORD
+        ===================================================== */
+
+        .password-box input {
+            padding-right: 72px;
+        }
+
+        .show-btn {
+            position: absolute;
+
+            right: 12px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            padding: 7px;
+
+            border: none;
+
+            background: transparent;
+
+            color: #3470df;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+        }
+
+        .show-btn:hover {
+            color: #2459bd;
+        }
+
+
+        /* =====================================================
+           OPTIONS
+        ===================================================== */
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: 2px;
+            margin-bottom: 26px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            color: #77869e;
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+
+            accent-color: #3972df;
+
+            cursor: pointer;
+        }
+
+        .secure-label {
+            color: #96a3b7;
+
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           LOGIN BUTTON
+        ===================================================== */
+
+        .login-btn {
+            width: 100%;
+            height: 57px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 20px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: #356fe0;
+
+            color: #ffffff;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px rgba(53,111,224,0.16);
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #2d64ce;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 12px 25px rgba(53,111,224,0.20);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+
+            cursor: wait;
+
+            transform: none;
+        }
+
+        .btn-arrow {
+            font-size: 22px;
+            font-weight: 400;
+
+            transition: transform 0.2s ease;
+        }
+
+        .login-btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+
+        /* =====================================================
+           DIVIDER
+        ===================================================== */
+
+        .divider {
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+
+            margin: 29px 0;
+
+            color: #9aa8bb;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: #e3e9f1;
+        }
+
+
+        /* =====================================================
+           ADMIN LOGIN BOX
+        ===================================================== */
+
+        .admin-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 17px 18px;
+
+            border: 1px solid #dce4ef;
+            border-radius: 9px;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 7px 20px rgba(32,60,100,0.05);
+
+            transition:
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .admin-box:hover {
+            border-color: #b9cce5;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 25px rgba(32,60,100,0.08);
+        }
+
+        .admin-info p {
+            margin-bottom: 5px;
+
+            color: #34445e;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .admin-info span {
+            color: #8b99ad;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+
+        .admin-link {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 6px;
+
+            color: #3470df;
+
+            text-decoration: none;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .admin-link:hover {
+            color: #2459bd;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .login-footer {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 430px;
+
+            margin-top: 31px;
+
+            text-align: center;
+
+            color: #a1adbd;
+
+            font-size: 10px;
+
+            line-height: 1.8;
+        }
+
+        .footer-security {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            margin-bottom: 5px;
+
+            color: #8090a7;
+
+            font-size: 10px;
+        }
+
+        .footer-security span {
+            color: #48a879;
+
+            font-weight: 800;
+        }
+
+        .login-footer strong {
+            color: #6d7c94;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE - TABLET
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .page {
+                grid-template-columns: 48% 52%;
+            }
+
+            .left-panel {
+                padding: 35px;
+            }
+
+            .right-panel {
+                padding: 40px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE - MOBILE
+        ===================================================== */
+
+        @media (max-width: 780px) {
+
+            body {
+                overflow-y: auto;
+            }
+
+            .page {
+                min-height: auto;
+
+                display: flex;
+                flex-direction: column;
+            }
+
+            .left-panel {
+                min-height: 520px;
+
+                padding: 30px 25px;
+            }
+
+            .hero {
+                padding: 55px 0 35px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .right-panel {
+                min-height: auto;
+
+                padding: 55px 25px 40px;
+            }
+
+            .login-container {
+                max-width: 500px;
+            }
+
+            .login-footer {
+                margin-top: 28px;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            .left-panel {
+                min-height: 500px;
+
+                padding: 23px 20px;
+            }
+
+            .brand-logo {
+                width: 48px;
+                height: 48px;
+
+                font-size: 18px;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-text p {
+                font-size: 8px;
+                letter-spacing: 1.2px;
+            }
+
+            .hero {
+                padding: 45px 0 30px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+
+                letter-spacing: -1px;
+            }
+
+            .hero-label {
+                font-size: 9px;
+
+                letter-spacing: 1.8px;
+            }
+
+            .hero-description {
+                font-size: 12px;
+
+                line-height: 1.8;
+            }
+
+            .feature-list {
+                gap: 7px;
+            }
+
+            .feature {
+                padding: 8px 10px;
+
+                font-size: 9px;
+            }
+
+            .left-bottom {
+                padding-top: 18px;
+            }
+
+            .left-bottom strong {
+                font-size: 9px;
+            }
+
+            .left-bottom p {
+                font-size: 9px;
+            }
+
+            .year-badge {
+                padding: 7px 9px;
+
+                font-size: 8px;
+            }
+
+            .right-panel {
+                padding: 45px 20px 30px;
+            }
+
+            .login-heading h2 {
+                font-size: 31px;
+            }
+
+            .login-heading p {
+                font-size: 12px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+
+                gap: 10px;
+
+                flex-direction: column;
+            }
+
+            .admin-box {
+                padding: 15px;
+            }
+
+            .admin-info span {
+                font-size: 9px;
+            }
+
+            .admin-link {
+                font-size: 10px;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =====================================================
+         LEFT SIDE - TEACHER INFORMATION
+    ===================================================== -->
+
+    <section class="left-panel">
+
+        <div class="left-content">
+
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    PE
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>
+                        Paper Evaluation
+                    </h2>
+
+                    <p>
+                        Teacher Evaluation Portal
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO -->
+
+            <div class="hero">
+
+                <div class="hero-label">
+                    Teacher Academic Portal
+                </div>
+
+
+                <h1>
+
+                    Manage Your
+
+                    <span>
+                        Evaluation Work.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    A dedicated teacher portal for managing assigned
+                    papers, updating checking records, requesting
+                    subjects and viewing allowance and receipt
+                    details in one place.
+
+                </p>
+
+
+                <!-- FEATURES -->
+
+                <div class="feature-list">
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">
+                            ✓
+                        </span>
+
+                        Assigned Papers
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">
+                            ✓
+                        </span>
+
+                        Checking Records
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">
+                            ✓
+                        </span>
+
+                        Subject Requests
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span class="feature-icon">
+                            ✓
+                        </span>
+
+                        Allowance & Receipts
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- LEFT BOTTOM -->
+
+            <div class="left-bottom">
+
+                <div>
+
+                    <strong>
+                        TEACHER EVALUATION PORTAL
+                    </strong>
+
+                    <p>
+                        Manage your academic evaluation activities efficiently.
+                    </p>
+
+                </div>
+
+
+                <div class="year-badge">
+                    EST. 2026
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RIGHT SIDE - LOGIN
+    ===================================================== -->
+
+    <section class="right-panel">
+
+
+        <div class="login-container">
+
+
+            <!-- LOGIN HEADING -->
+
+            <div class="login-heading">
+
+
+                <div class="access-label">
+
+                    <span class="access-dot"></span>
+
+                    Teacher Access
+
+                </div>
+
+
+                <h2>
+                    Welcome Back.
+                </h2>
+
+
+                <p>
+                    Sign in to your teacher account to continue
+                    to your evaluation dashboard.
+                </p>
+
+
+            </div>
+
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+                <div class="error">
+
+                    <span>
+                        &#9888;
+                    </span>
+
+                    <span>
+                        {{ error }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="error">
+
+                        <span>
+                            &#9888;
+                        </span>
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" id="teacherLoginForm">
+
+                {% csrf_token %}
+
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Teacher Username
+                    </label>
+
+
+                    <div class="input-box">
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+
+
+                        <span class="input-icon">
+                            &#9786;
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-box password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="show-btn"
+                            id="showPasswordBtn"
+                            onclick="togglePassword()"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- OPTIONS -->
+
+                <div class="form-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        Remember username
+
+                    </label>
+
+
+                    <div class="secure-label">
+                        &#128274; Secure Access
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+
+                    <span id="buttonText">
+                        SIGN IN AS TEACHER
+                    </span>
+
+
+                    <span class="btn-arrow">
+                        &#8594;
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+                Other Portal
+            </div>
+
+
+
+            <!-- ADMIN LOGIN -->
+
+            <div class="admin-box">
+
+
+                <div class="admin-info">
+
+                    <p>
+                        Are you an Administrator?
+                    </p>
+
+                    <span>
+                        Access the Paper Evaluation administration dashboard.
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{% url 'admin_login' %}"
+                    class="admin-link"
+                >
+
+                    Admin Login
+
+                    &#8594;
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================= -->
+
+        <div class="login-footer">
+
+
+            <div class="footer-security">
+
+                <span>
+                    &#10003;
+                </span>
+
+                Protected Teacher Access
+
+            </div>
+
+
+            <br>
+
+
+            <strong>
+                &copy; 2026 Paper Evaluation
+            </strong>
+
+
+            <br>
+
+
+            College Paper Evaluation System
+
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       SHOW / HIDE PASSWORD
+    ===================================================== */
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const button =
+            document.getElementById("showPasswordBtn");
+
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            button.innerText = "HIDE";
+
+        } else {
+
+            password.type = "password";
+
+            button.innerText = "SHOW";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       REMEMBER USERNAME
+    ===================================================== */
+
+    const usernameInput =
+        document.getElementById("username");
+
+    const rememberCheckbox =
+        document.getElementById("rememberMe");
+
+
+    window.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            try {
+
+                const savedUsername =
+                    localStorage.getItem(
+                        "paper_evaluation_teacher_username"
+                    );
+
+
+                if (savedUsername) {
+
+                    usernameInput.value =
+                        savedUsername;
+
+                    rememberCheckbox.checked =
+                        true;
+
+                }
+
+            } catch (error) {
+
+                // Browser storage unavailable.
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       LOGIN SUBMIT
+    ===================================================== */
+
+    document
+        .getElementById("teacherLoginForm")
+        .addEventListener(
+            "submit",
+            function (event) {
+
+
+                const username =
+                    usernameInput.value.trim();
+
+
+                const password =
+                    document.getElementById("password").value;
+
+
+                if (!username || !password) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Please enter username and password."
+                    );
+
+                    return;
+
+                }
+
+
+
+                /* Remember username only */
+
+                try {
+
+                    if (rememberCheckbox.checked) {
+
+                        localStorage.setItem(
+                            "paper_evaluation_teacher_username",
+                            username
+                        );
+
+                    } else {
+
+                        localStorage.removeItem(
+                            "paper_evaluation_teacher_username"
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    // Storage unavailable.
+
+                }
+
+
+
+                /* Loading state */
+
+                const loginButton =
+                    document.getElementById("loginButton");
+
+
+                loginButton.disabled = true;
+
+
+                document.getElementById(
+                    "buttonText"
+                ).innerText = "SIGNING IN...";
+
+
+            }
+        );
+
+
+</script>
+
+
+</body>
+</html>

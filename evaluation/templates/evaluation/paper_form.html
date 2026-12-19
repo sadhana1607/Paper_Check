@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if paper %}PaperCheck - Edit Paper{% else %}PaperCheck - Add Paper{% endif %}
+    </title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #17202a;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aeb6bf;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #85929e;
+            margin: 18px 10px 8px;
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d5dbdb;
+            padding: 12px 14px;
+            margin: 4px 0;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #273746;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #2980b9;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 25px !important;
+            background: #922b21;
+            color: white !important;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .topbar p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 900px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: #ebf5fb;
+            border-left: 4px solid #2980b9;
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            color: #21618c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .error-box {
+            background: #fadbd8;
+            border-left: 4px solid #c0392b;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #922b21;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .required {
+            color: #c0392b;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5d8dc;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2980b9;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 6px;
+        }
+
+        .subject-info {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 15px;
+            background: #f8f9f9;
+            border: 1px solid #e5e7e9;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .subject-info span {
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .badge-ug {
+            background: #d6eaf8;
+            color: #21618c;
+        }
+
+        .badge-pg {
+            background: #e8daef;
+            color: #6c3483;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #2980b9;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #21618c;
+        }
+
+        .btn-secondary {
+            background: #e5e7e9;
+            color: #34495e;
+        }
+
+        .btn-secondary:hover {
+            background: #d5d8dc;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+                width: calc(100% - 210px);
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            PaperCheck
+        </div>
+
+        <div class="subtitle">
+            Admin Panel
+        </div>
+
+        <div class="menu-title">
+            Main
+        </div>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="menu-title">
+            Academic
+        </div>
+
+        <a href="{% url 'departments' %}">
+            Departments
+        </a>
+
+        <a href="{% url 'subjects' %}">
+            Subjects
+        </a>
+
+        <a href="{% url 'teachers' %}">
+            Teachers
+        </a>
+
+        <a href="{% url 'subject_requests' %}">
+            Subject Requests
+        </a>
+
+        <div class="menu-title">
+            Paper Management
+        </div>
+
+        <a href="{% url 'papers' %}" class="active">
+            Papers
+        </a>
+
+        <a href="{% url 'allocations' %}">
+            Allocations
+        </a>
+
+        <a href="{% url 'verification' %}">
+            Verification
+        </a>
+
+        <div class="menu-title">
+            Payment
+        </div>
+
+        <a href="{% url 'allowances' %}">
+            Allowances
+        </a>
+
+        <a href="{% url 'payments' %}">
+            Payments
+        </a>
+
+        <a href="{% url 'admin_logout' %}" class="logout">
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>
+                {% if paper %}
+                    Edit Paper
+                {% else %}
+                    Add Question Paper
+                {% endif %}
+            </h1>
+
+            <p>
+                Create an examination paper for paper evaluation
+            </p>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <div class="form-title">
+                Examination Paper Information
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Paper Allocation Workflow</strong>
+
+                Pehle Admin paper create karega.
+                Uske baad sirf us teacher ko paper allocate kiya ja sakta hai
+                jiske paas us subject ki approved permission hai.
+
+            </div>
+
+
+            {% if error %}
+
+                <div class="error-box">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+                <!-- EXAM NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Exam Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="exam_name"
+                        placeholder="Example: BCA Semester VI University Examination 2026"
+                        value="{% if paper %}{{ paper.exam_name }}{% endif %}"
+                        required
+                    >
+
+                    <div class="help-text">
+                        Enter the examination name.
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Subject
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="subject"
+                        id="subjectSelect"
+                        required
+                        onchange="updateSubjectInfo()"
+                    >
+
+                        <option value="">
+                            -- Select Subject --
+                        </option>
+
+                        {% for subject in subjects %}
+
+                            <option
+                                value="{{ subject.id }}"
+                                data-course="{{ subject.course_type }}"
+                                data-semester="{{ subject.semester }}"
+                                data-department="{% if subject.department %}{{ subject.department.name }}{% endif %}"
+
+                                {% if paper and paper.subject_id == subject.id %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                {{ subject.name }}
+                                ({{ subject.code }})
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <div class="help-text">
+                        Select the subject for which this paper belongs.
+                    </div>
+
+
+                    <!-- SUBJECT INFORMATION -->
+
+                    <div
+                        class="subject-info"
+                        id="subjectInfo"
+                    >
+
+                        <div>
+                            Course:
+                            <span id="courseInfo"></span>
+                        </div>
+
+                        <div>
+                            Semester:
+                            <span id="semesterInfo"></span>
+                        </div>
+
+                        <div>
+                            Department:
+                            <span id="departmentInfo"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SEMESTER + EXAM DATE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Semester
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            name="semester"
+                            id="semesterSelect"
+                            required
+                        >
+
+                            <option value="">
+                                -- Select Subject First --
+                            </option>
+
+                        </select>
+
+                        <div class="help-text">
+                            Semester will automatically match the selected subject.
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Exam Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="exam_date"
+                            value="{% if paper and paper.exam_date %}{{ paper.exam_date|date:'Y-m-d' }}{% endif %}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL PAPERS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Total Papers
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="total_papers"
+                        id="totalPapers"
+                        min="1"
+                        placeholder="Example: 500"
+                        value="{% if paper %}{{ paper.total_papers }}{% endif %}"
+                        required
+                    >
+
+                    <div class="help-text">
+                        Enter the total number of answer papers available
+                        for checking.
+                    </div>
+
+                </div>
+
+
+                <!-- FILE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Question Paper File
+                    </label>
+
+                    <input
+                        type="file"
+                        name="uploaded_file"
+                        accept=".pdf,.doc,.docx"
+                    >
+
+                    <div class="help-text">
+                        Optional. PDF, DOC or DOCX file can be uploaded.
+                    </div>
+
+                    {% if paper and paper.uploaded_file %}
+
+                        <div style="margin-top:10px;font-size:13px;color:#196f3d;">
+                            ✓ Existing paper file is already uploaded.
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-row">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        {% if paper %}
+                            Update Paper
+                        {% else %}
+                            Create Paper
+                        {% endif %}
+                    </button>
+
+                    <a
+                        href="{% url 'papers' %}"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function updateSubjectInfo() {
+
+    const subjectSelect =
+        document.getElementById("subjectSelect");
+
+    const semesterSelect =
+        document.getElementById("semesterSelect");
+
+    const subjectInfo =
+        document.getElementById("subjectInfo");
+
+    const courseInfo =
+        document.getElementById("courseInfo");
+
+    const semesterInfo =
+        document.getElementById("semesterInfo");
+
+    const departmentInfo =
+        document.getElementById("departmentInfo");
+
+
+    const selectedOption =
+        subjectSelect.options[subjectSelect.selectedIndex];
+
+
+    semesterSelect.innerHTML = "";
+
+
+    if (!selectedOption || !selectedOption.value) {
+
+        semesterSelect.innerHTML =
+            '<option value="">-- Select Subject First --</option>';
+
+        subjectInfo.style.display = "none";
+
+        return;
+    }
+
+
+    const course =
+        selectedOption.getAttribute("data-course");
+
+    const semester =
+        selectedOption.getAttribute("data-semester");
+
+    const department =
+        selectedOption.getAttribute("data-department");
+
+
+    /* ================= SUBJECT INFO ================= */
+
+    courseInfo.innerHTML = "";
+
+    if (course === "UG") {
+
+        courseInfo.innerHTML =
+            '<span class="badge badge-ug">UG</span>';
+
+    } else {
+
+        courseInfo.innerHTML =
+            '<span class="badge badge-pg">PG</span>';
+
+    }
+
+
+    semesterInfo.innerText =
+        "Semester " + semester;
+
+    departmentInfo.innerText =
+        department || "-";
+
+
+    subjectInfo.style.display =
+        "block";
+
+
+    /* ================= SEMESTER OPTIONS ================= */
+
+    let maxSemester = 6;
+
+    if (course === "PG") {
+        maxSemester = 4;
+    }
+
+
+    for (let i = 1; i <= maxSemester; i++) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = i;
+
+        option.textContent =
+            "Semester " + i;
+
+        if (String(i) === String(semester)) {
+            option.selected = true;
+        }
+
+        semesterSelect.appendChild(option);
+    }
+
+}
+
+
+/* ================= PAGE LOAD ================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        updateSubjectInfo();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

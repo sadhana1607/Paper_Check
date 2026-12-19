@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ department.name }} - Department Details | PaperCheck</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f172a, #172554);
+            color: white;
+            padding: 25px 16px;
+            z-index: 1000;
+            box-shadow: 5px 0 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.10);
+            margin-bottom: 22px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.30);
+        }
+
+        .logo-text h2 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 13px;
+            margin: 20px 0 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .menu a.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+        }
+
+        .menu-icon {
+            width: 22px;
+            text-align: center;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           TOPBAR
+        ========================= */
+
+        .topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .breadcrumb strong {
+            color: #1e293b;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #6366f1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .profile-text {
+            line-height: 1.2;
+        }
+
+        .profile-text strong {
+            font-size: 13px;
+        }
+
+        .profile-text small {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+            padding: 32px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                #172554 0%,
+                #1d4ed8 55%,
+                #4f46e5 100%
+            );
+            border-radius: 20px;
+            padding: 32px;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.18);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            right: -80px;
+            top: -100px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            right: 150px;
+            bottom: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .department-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: white;
+            color: #1d4ed8;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+        }
+
+        /* =========================
+           INFO CARDS
+        ========================= */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 21px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: 0.25s;
+            box-shadow: 0 5px 18px rgba(15,23,42,0.04);
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15,23,42,0.08);
+        }
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            background: #eff6ff;
+        }
+
+        .info-card:nth-child(2) .info-icon {
+            background: #f5f3ff;
+        }
+
+        .info-card:nth-child(3) .info-icon {
+            background: #ecfdf5;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 24px;
+            font-weight: 750;
+            color: #0f172a;
+        }
+
+        /* =========================
+           SECTION HEADER
+        ========================= */
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .course-badge {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           SEMESTER GRID
+        ========================= */
+
+        .semester-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .semester-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(15,23,42,0.04);
+            transition: 0.25s;
+        }
+
+        .semester-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 32px rgba(15,23,42,0.09);
+        }
+
+        .semester-header {
+            padding: 17px 20px;
+            background: linear-gradient(135deg, #f8fafc, #eef4ff);
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .semester-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .semester-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .semester-title h3 {
+            font-size: 15px;
+            color: #0f172a;
+        }
+
+        .semester-title span {
+            display: block;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .subject-count {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           SUBJECT TABLE
+        ========================= */
+
+        .subjects-wrapper {
+            padding: 15px;
+        }
+
+        .subject-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .subject-table th {
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            padding: 9px 10px;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .subject-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .subject-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .subject-table tbody tr {
+            transition: 0.2s;
+        }
+
+        .subject-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .subject-name {
+            color: #1e293b;
+            font-weight: 650;
+        }
+
+        .code-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .marks-badge {
+            color: #047857;
+            background: #ecfdf5;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: #f1f5f9;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .empty-state h4 {
+            color: #334155;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 30px 0 10px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .semester-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .logo-text,
+            .menu-title,
+            .menu a span {
+                display: none;
+            }
+
+            .logo {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .hero-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .profile-text {
+                display: none;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .subject-table th:nth-child(3),
+            .subject-table td:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">📋</div>
+
+        <div class="logo-text">
+            <h2>PaperCheck</h2>
+            <span>College Paper System</span>
+        </div>
+    </div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <nav class="menu">
+
+        <a href="{% url 'dashboard' %}">
+            <div class="menu-icon">📊</div>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'departments' %}" class="active">
+            <div class="menu-icon">🏢</div>
+            <span>Departments</span>
+        </a>
+
+        <a href="{% url 'subjects' %}">
+            <div class="menu-icon">📚</div>
+            <span>Subjects</span>
+        </a>
+
+        <a href="{% url 'teachers' %}">
+            <div class="menu-icon">👨‍🏫</div>
+            <span>Teachers</span>
+        </a>
+
+        <a href="{% url 'subject_requests' %}">
+            <div class="menu-icon">📝</div>
+            <span>Subject Requests</span>
+        </a>
+
+        <div class="menu-title">Paper Management</div>
+
+        <a href="{% url 'papers' %}">
+            <div class="menu-icon">📄</div>
+            <span>Papers</span>
+        </a>
+
+        <a href="{% url 'allocations' %}">
+            <div class="menu-icon">📦</div>
+            <span>Allocations</span>
+        </a>
+
+        <a href="{% url 'verification' %}">
+            <div class="menu-icon">✅</div>
+            <span>Verification</span>
+        </a>
+
+        <div class="menu-title">Finance</div>
+
+        <a href="{% url 'allowances' %}">
+            <div class="menu-icon">💰</div>
+            <span>Allowances</span>
+        </a>
+
+        <a href="{% url 'payments' %}">
+            <div class="menu-icon">💳</div>
+            <span>Payments</span>
+        </a>
+
+        <div class="menu-title">Account</div>
+
+        <a href="{% url 'admin_logout' %}">
+            <div class="menu-icon">🚪</div>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="breadcrumb">
+            PaperCheck &nbsp; / &nbsp;
+            <strong>Department Details</strong>
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div class="profile-text">
+                <strong>{{ request.user.username }}</strong>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-top">
+
+                    <div>
+
+                        <div class="department-icon">
+                            🏢
+                        </div>
+
+                        <h1>{{ department.name }}</h1>
+
+                        <p>
+                            Department academic structure and semester-wise subjects
+                        </p>
+
+                    </div>
+
+                    <a href="{% url 'departments' %}" class="back-btn">
+                        ← Back to Departments
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION CARDS -->
+
+        <div class="info-grid">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🏢
+                </div>
+
+                <div>
+                    <div class="info-label">Department Code</div>
+
+                    <div class="info-value">
+                        {{ department.code }}
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    📚
+                </div>
+
+                <div>
+                    <div class="info-label">Total Subjects</div>
+
+                    <div class="info-value">
+                        {{ department.subjects.count }}
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🎓
+                </div>
+
+                <div>
+                    <div class="info-label">Course Structure</div>
+
+                    <div class="info-value">
+                        UG / PG
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEMESTERS -->
+
+        <div class="section-header">
+
+            <div class="section-title">
+                <h2>Semester-wise Subjects</h2>
+
+                <p>
+                    View all subjects organized according to semester
+                </p>
+            </div>
+
+            <div class="course-badge">
+                🎓 Academic Structure
+            </div>
+
+        </div>
+
+
+        <!-- SEMESTER CARDS -->
+
+        <div class="semester-grid">
+
+            {% for semester in semesters %}
+
+                <div class="semester-card">
+
+                    <!-- SEMESTER HEADER -->
+
+                    <div class="semester-header">
+
+                        <div class="semester-title">
+
+                            <div class="semester-number">
+                                {{ semester.number }}
+                            </div>
+
+                            <div>
+                                <h3>
+                                    Semester {{ semester.number }}
+                                </h3>
+
+                                <span>
+                                    Academic Subjects
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="subject-count">
+                            {{ semester.count }} Subjects
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECTS -->
+
+                    <div class="subjects-wrapper">
+
+                        {% if semester.subjects %}
+
+                            <table class="subject-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Code</th>
+                                        <th>Marks</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for subject in semester.subjects %}
+
+                                        <tr>
+
+                                            <td>
+                                                <div class="subject-name">
+                                                    {{ subject.name }}
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <span class="code-badge">
+                                                    {{ subject.code }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <span class="marks-badge">
+                                                    {{ subject.max_marks }}
+                                                </span>
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        {% else %}
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+                                    📚
+                                </div>
+
+                                <h4>
+                                    No subjects added
+                                </h4>
+
+                                <p>
+                                    Subjects for this semester are not available yet.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+            PaperCheck © 2026 · College Paper Evaluation System
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

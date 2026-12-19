@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if subject %}
+            Edit Subject
+        {% else %}
+            Add Subject
+        {% endif %}
+        - PaperCheck
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #111827;
+        }
+
+        .header {
+            height: 65px;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .container {
+            width: 750px;
+            max-width: 95%;
+            margin: 40px auto;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 28px;
+        }
+
+        .title p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        label span {
+            color: #ef4444;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+        }
+
+        .help {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #475569;
+            background: #e5e7eb;
+            padding: 12px 20px;
+            border-radius: 7px;
+        }
+
+        .save {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save:hover {
+            background: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <div class="logo">
+        Paper<span>Check</span>
+    </div>
+
+    <div>
+        Administrator
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+    <div class="title">
+
+        <h1>
+
+            {% if subject %}
+                Edit Subject
+            {% else %}
+                Add Subject
+            {% endif %}
+
+        </h1>
+
+        <p>
+            Create a subject and assign it to a department.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- SUBJECT NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Subject Name <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Example: Python Programming"
+                    value="{{ subject.name|default:'' }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- SUBJECT CODE -->
+
+            <div class="form-group">
+
+                <label>
+                    Subject Code <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="code"
+                    placeholder="Example: BCA601"
+                    value="{{ subject.code|default:'' }}"
+                    required
+                >
+
+                <div class="help">
+                    Subject code must be unique.
+                </div>
+
+            </div>
+
+
+            <!-- DEPARTMENT -->
+
+            <div class="form-group">
+
+                <label>
+                    Department <span>*</span>
+                </label>
+
+                <select
+                    name="department"
+                    required
+                >
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    {% for department in departments %}
+
+                    <option
+                        value="{{ department.id }}"
+                        {% if subject and subject.department_id == department.id %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ department.code }} - {{ department.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- SEMESTER -->
+
+            <div class="form-group">
+
+                <label>
+                    Semester <span>*</span>
+                </label>
+
+                <select
+                    name="semester"
+                    required
+                >
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                    {% for number in "123456" %}
+
+                    <option
+                        value="{{ number }}"
+                        {% if subject and subject.semester|stringformat:"s" == number %}
+                            selected
+                        {% endif %}
+                    >
+
+                        Semester {{ number }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- MAX MARKS -->
+
+            <div class="form-group">
+
+                <label>
+                    Maximum Marks
+                </label>
+
+                <input
+                    type="number"
+                    name="max_marks"
+                    value="{{ subject.max_marks|default:100 }}"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <a
+                    href="{% url 'subjects' %}"
+                    class="back"
+                >
+                    ← Back
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="save"
+                >
+
+                    {% if subject %}
+                        Update Subject
+                    {% else %}
+                        Add Subject
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

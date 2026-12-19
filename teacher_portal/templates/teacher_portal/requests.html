@@ -1,0 +1,1091 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subject Requests | Paper Evaluation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+    --primary: #2864ff;
+    --primary-light: #edf4ff;
+    --bg: #f4f8fe;
+    --white: #ffffff;
+    --text: #10284b;
+    --muted: #7087a9;
+    --border: #dfeafb;
+    --green: #16a05d;
+    --green-light: #e2f8eb;
+    --orange: #ed8900;
+    --orange-light: #fff2df;
+    --red: #e53945;
+    --red-light: #ffe8e9;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 20px 19px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 3px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 5px 12px rgba(40,100,255,.18);
+}
+
+.brand h2 {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.brand p {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.profile-card {
+    margin-top: 18px;
+    padding: 13px;
+    background: #f0f6ff;
+    border: 1px solid #dce9ff;
+    border-radius: 13px;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-small-avatar {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--primary);
+    border: 1px solid #d6e5ff;
+    font-weight: 700;
+}
+
+.profile-card strong {
+    display: block;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.profile-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.department-label {
+    border-top: 1px solid #dce8fb;
+    padding-top: 10px;
+    margin-top: 10px;
+    color: #3466ad;
+    font-size: 10px;
+}
+
+.menu {
+    margin-top: 25px;
+    padding-bottom: 95px;
+}
+
+.menu-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #8b9fbc;
+    padding: 0 9px;
+    margin: 22px 0 10px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #526b91;
+    font-size: 12px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.menu a .icon {
+    width: 17px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.menu a:hover {
+    background: #f2f6fd;
+    color: var(--primary);
+}
+
+.menu a.active {
+    background: #eaf2ff;
+    color: var(--primary);
+    font-weight: 750;
+}
+
+.menu a.active .icon {
+    color: var(--primary);
+}
+
+.logout {
+    position: fixed;
+    bottom: 17px;
+    left: 19px;
+    width: 207px;
+    padding-top: 15px;
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+.logout a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px;
+    border: 1px solid #ffd1d1;
+    border-radius: 9px;
+    color: #ed3535;
+    background: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.logout a:hover {
+    background: #fff0f0;
+}
+
+/* MAIN AREA */
+.main {
+    margin-left: 245px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.topbar-left h1 {
+    font-size: 19px;
+    font-weight: 750;
+    color: var(--text);
+}
+
+.topbar-left p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.teacher-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.teacher-info {
+    text-align: right;
+}
+
+.teacher-info strong {
+    display: block;
+    font-size: 11px;
+}
+
+.teacher-info span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.profile-avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eff5ff;
+    border: 1px solid #d9e7ff;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* CONTENT */
+.content {
+    padding: 27px 30px;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #ffffff, #f7faff);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 27px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    margin-bottom: 13px;
+}
+
+.hero-label::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.hero h2 {
+    font-size: 24px;
+    margin-bottom: 9px;
+    color: var(--text);
+}
+
+.hero p {
+    max-width: 750px;
+    color: #627da5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.department-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #edf4ff;
+    color: var(--primary);
+    border: 1px solid #dce9ff;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+/* SUMMARY */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    min-width: 0;
+    transition: .2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(25,65,120,.06);
+}
+
+.summary-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.summary-icon.blue {
+    background: #e8f1ff;
+    color: var(--primary);
+}
+
+.summary-icon.orange {
+    background: var(--orange-light);
+    color: var(--orange);
+}
+
+.summary-icon.green {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.summary-icon.red {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+.summary-info span {
+    display: block;
+    color: #7186a7;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.summary-info strong {
+    display: block;
+    color: var(--text);
+    font-size: 22px;
+}
+
+/* TABLE CARD */
+.table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.table-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.table-title-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #eaf2ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.table-header h2 {
+    font-size: 15px;
+}
+
+.table-header p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.request-count {
+    background: #edf4ff;
+    color: var(--primary);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* TABLE */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 920px;
+}
+
+thead th {
+    background: #f3f7fd;
+    color: #7187a9;
+    padding: 13px 12px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody td {
+    padding: 13px 12px;
+    font-size: 11px;
+    color: #567092;
+    border-bottom: 1px solid #edf2f9;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #fbfdff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.subject-cell {
+    min-width: 150px;
+}
+
+.subject-name {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.subject-code {
+    color: #8ba0be;
+    font-size: 10px;
+}
+
+.department {
+    color: #587191;
+}
+
+.course-badge,
+.semester {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.course-badge {
+    background: #e8f1ff;
+    color: #2463dc;
+}
+
+.semester {
+    background: #f0f4fa;
+    color: #637c9e;
+}
+
+.date {
+    white-space: nowrap;
+    font-size: 10px;
+    color: #587191;
+}
+
+/* STATUS */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status.pending {
+    background: var(--orange-light);
+    color: #bd7100;
+}
+
+.status.approved {
+    background: var(--green-light);
+    color: #13834c;
+}
+
+.status.rejected {
+    background: var(--red-light);
+    color: #d72e3a;
+}
+
+.status.other {
+    background: #edf2f8;
+    color: #526984;
+}
+
+.remark {
+    max-width: 190px;
+    color: #617a9d;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.no-remark {
+    color: #9aabc2;
+    font-size: 10px;
+}
+
+/* INFORMATION NOTE */
+.info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 12px 13px;
+    background: #f3f8ff;
+    border: 1px solid #e0edff;
+    border-radius: 9px;
+    color: #6b85aa;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.info-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #4388ff;
+    color: white;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.info-note strong {
+    color: #4f75ad;
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.empty-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #edf4ff;
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.empty h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.empty p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 215px;
+        padding: 17px 13px;
+    }
+
+    .main {
+        margin-left: 215px;
+    }
+
+    .logout {
+        left: 13px;
+        width: 189px;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .profile-card {
+        margin-top: 12px;
+    }
+
+    .menu {
+        margin-top: 15px;
+        padding-bottom: 0;
+    }
+
+    .menu-title {
+        margin-top: 15px;
+    }
+
+    .logout {
+        position: static;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        position: static;
+        height: auto;
+        min-height: 70px;
+        padding: 13px 16px;
+    }
+
+    .topbar-left h1 {
+        font-size: 16px;
+    }
+
+    .teacher-info {
+        display: none;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 21px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .table-card {
+        padding: 15px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">PE</div>
+        <div>
+            <h2>Paper Evaluation</h2>
+            <p>TEACHER PORTAL</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-top">
+            <div class="profile-small-avatar">
+                {% if teacher.name %}
+                    {{ teacher.name|first|upper }}
+                {% else %}
+                    T
+                {% endif %}
+            </div>
+            <div>
+                <strong>{{ teacher.name }}</strong>
+                <small>ID: {{ teacher.employee_id }}</small>
+            </div>
+        </div>
+
+        <div class="department-label">
+            ▣ &nbsp; {{ teacher.department.name }}
+        </div>
+    </div>
+
+    <nav class="menu">
+
+        <div class="menu-title">MAIN</div>
+
+        <a href="{% url 'teacher_dashboard' %}">
+            <span class="icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <div class="menu-title">ACADEMIC</div>
+
+        <a href="{% url 'teacher_subjects' %}">
+            <span class="icon">▣</span>
+            <span>My Subjects</span>
+        </a>
+
+        <a href="{% url 'teacher_requests' %}" class="active">
+            <span class="icon">✎</span>
+            <span>Subject Requests</span>
+        </a>
+
+        <div class="menu-title">PAPER CHECKING</div>
+
+        <a href="{% url 'teacher_allocations' %}">
+            <span class="icon">▤</span>
+            <span>Paper Allocations</span>
+        </a>
+
+        <a href="{% url 'teacher_allocations' %}">
+            <span class="icon">✓</span>
+            <span>Checking Records</span>
+        </a>
+
+        <div class="menu-title">ALLOWANCE</div>
+
+        <a href="{% url 'teacher_payments' %}">
+            <span class="icon">₹</span>
+            <span>Allowance &amp; Receipts</span>
+        </a>
+
+        <a href="{% url 'teacher_payments' %}">
+            <span class="icon">▤</span>
+            <span>Payment History</span>
+        </a>
+    </nav>
+
+    <div class="logout">
+        <a href="{% url 'teacher_logout' %}">
+            <span>↪</span>
+            Logout
+        </a>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1>Subject Requests</h1>
+            <p>Track your submitted subject applications</p>
+        </div>
+
+        <div class="teacher-profile">
+            <div class="teacher-info">
+                <strong>{{ teacher.name }}</strong>
+                <span>Employee ID: {{ teacher.employee_id }}</span>
+            </div>
+
+            <div class="profile-avatar">
+                {% if teacher.name %}
+                    {{ teacher.name|first|upper }}
+                {% else %}
+                    T
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-label">TEACHER SUBJECT MANAGEMENT</div>
+
+            <h2>My Subject Applications</h2>
+
+            <p>
+                Track the subjects you have requested for teaching and
+                paper checking. Approved subjects become available in
+                your teacher subject list.
+            </p>
+
+            <div class="department-pill">
+                ▣ &nbsp; Department: {{ teacher.department.name }}
+            </div>
+        </section>
+
+        <!-- SUMMARY -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <div class="summary-icon blue">#</div>
+                <div class="summary-info">
+                    <span>Total Requests</span>
+                    <strong>{{ requests.count }}</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon orange">◷</div>
+                <div class="summary-info">
+                    <span>Pending</span>
+                    <strong>{{ pending_count|default:"0" }}</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">✓</div>
+                <div class="summary-info">
+                    <span>Approved</span>
+                    <strong>{{ approved_count|default:"0" }}</strong>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon red">!</div>
+                <div class="summary-info">
+                    <span>Rejected</span>
+                    <strong>{{ rejected_count|default:"0" }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REQUEST HISTORY -->
+        <section class="table-card">
+
+            <div class="table-header">
+                <div class="table-title">
+                    <div class="table-title-icon">▤</div>
+                    <div>
+                        <h2>Subject Request History</h2>
+                        <p>Details and current status of your requests</p>
+                    </div>
+                </div>
+
+                <div class="request-count">
+                    {{ requests.count }} Requests
+                </div>
+            </div>
+
+            {% if requests %}
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Department</th>
+                                <th>Course</th>
+                                <th>Semester</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                                <th>Admin Remark</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in requests %}
+                                <tr>
+
+                                    <td class="subject-cell">
+                                        <span class="subject-name">
+                                            {{ item.subject.name }}
+                                        </span>
+                                        <span class="subject-code">
+                                            Code: {{ item.subject.code }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="department">
+                                            {{ item.subject.department.name }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="course-badge">
+                                            {{ item.subject.course_type }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="semester">
+                                            Semester {{ item.subject.semester }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="date">
+                                            {{ item.applied_at|date:"d M Y" }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {% if item.status == "PENDING" %}
+                                            <span class="status pending">
+                                                <span class="status-dot"></span>
+                                                Pending
+                                            </span>
+
+                                        {% elif item.status == "APPROVED" %}
+                                            <span class="status approved">
+                                                <span class="status-dot"></span>
+                                                Approved
+                                            </span>
+
+                                        {% elif item.status == "REJECTED" %}
+                                            <span class="status rejected">
+                                                <span class="status-dot"></span>
+                                                Rejected
+                                            </span>
+
+                                        {% else %}
+                                            <span class="status other">
+                                                <span class="status-dot"></span>
+                                                {{ item.status }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if item.admin_remark %}
+                                            <div class="remark">
+                                                {{ item.admin_remark }}
+                                            </div>
+                                        {% else %}
+                                            <span class="no-remark">
+                                                No remark
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-note">
+                    <div class="info-icon">i</div>
+                    <div>
+                        <strong>Request Information:</strong><br>
+                        Once a subject request is approved by the administrator,
+                        the subject can be added to your approved teacher subjects
+                        and may become available for paper allocation.
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <div class="empty-icon">✎</div>
+                    <h3>No Subject Requests</h3>
+                    <p>
+                        You have not submitted any subject request yet.
+                        Your submitted requests will appear here.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+</main>
+
+</body>
+</html>
+```

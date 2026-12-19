@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck | Edit Paper</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #93c5fd;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            background: #263b72;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #172554;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: bold;
+            color: #172554;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 13px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            color: #1e293b;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        input[readonly] {
+            background: #f1f5f9;
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .message.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px;
+            }
+
+            .container {
+                margin-top: 20px;
+                padding: 0 12px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        Paper<span>Check</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="{% url 'papers' %}">← Back to Papers</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Edit Question Paper</h1>
+        <p>Update the examination paper details below.</p>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card">
+
+        <div class="section-title">
+            Update Paper Information
+        </div>
+
+        <form method="POST"
+              action=""
+              id="editPaperForm">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="exam_name">
+                        Exam Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="exam_name"
+                        name="exam_name"
+                        value="{{ paper.exam_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="name">
+                        Paper Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ paper.paper_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="paper_code">
+                        Paper Code <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="paper_code"
+                        name="paper_code"
+                        value="{{ paper.paper_code }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="academic_year">
+                        Academic Year <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="academic_year"
+                        name="academic_year"
+                        value="{{ paper.academic_year }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="subject">
+                        Subject <span class="required">*</span>
+                    </label>
+
+                    <select id="subject" name="subject" required>
+
+                        <option value="">
+                            -- Select Subject --
+                        </option>
+
+                        {% for subject in subjects %}
+                            <option
+                                value="{{ subject.id }}"
+                                data-semester="{{ subject.semester }}"
+                                data-course="{{ subject.course_type }}"
+                                {% if paper.subject_id == subject.id %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ subject.department.code }} -
+                                {{ subject.name }}
+                                ({{ subject.course_type }} -
+                                Semester {{ subject.semester }})
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="course_type">
+                        Course Type
+                    </label>
+
+                    <input
+                        type="text"
+                        id="course_type"
+                        name="course_type"
+                        value="{{ paper.course_type }}"
+                        readonly
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">
+                        Semester <span class="required">*</span>
+                    </label>
+
+                    <select id="semester"
+                            name="semester"
+                            required>
+                        <option value="{{ paper.semester }}">
+                            Semester {{ paper.semester }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paper_type">
+                        Paper Type <span class="required">*</span>
+                    </label>
+
+                    <select id="paper_type"
+                            name="paper_type"
+                            required>
+
+                        <option value="">
+                            -- Select Paper Type --
+                        </option>
+
+                        <option value="THEORY"
+                            {% if paper.paper_type == "THEORY" %}selected{% endif %}>
+                            Theory
+                        </option>
+
+                        <option value="PRACTICAL"
+                            {% if paper.paper_type == "PRACTICAL" %}selected{% endif %}>
+                            Practical
+                        </option>
+
+                        <option value="PROJECT"
+                            {% if paper.paper_type == "PROJECT" %}selected{% endif %}>
+                            Project
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exam_type">
+                        Exam Type <span class="required">*</span>
+                    </label>
+
+                    <select id="exam_type"
+                            name="exam_type"
+                            required>
+
+                        <option value="">
+                            -- Select Exam Type --
+                        </option>
+
+                        <option value="SEMESTER"
+                            {% if paper.exam_type == "SEMESTER" %}selected{% endif %}>
+                            Semester
+                        </option>
+
+                        <option value="ANNUAL"
+                            {% if paper.exam_type == "ANNUAL" %}selected{% endif %}>
+                            Annual
+                        </option>
+
+                        <option value="SUPPLEMENTARY"
+                            {% if paper.exam_type == "SUPPLEMENTARY" %}selected{% endif %}>
+                            Supplementary
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="total_marks">
+                        Total Marks <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="total_marks"
+                        name="total_marks"
+                        min="1"
+                        value="{{ paper.total_marks }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="passing_marks">
+                        Passing Marks <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="passing_marks"
+                        name="passing_marks"
+                        min="0"
+                        value="{{ paper.passing_marks }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="total_papers">
+                        Total Physical Papers
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="total_papers"
+                        name="total_papers"
+                        min="1"
+                        value="{{ paper.total_papers }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="exam_date">
+                        Exam Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="exam_date"
+                        name="exam_date"
+                        value="{{ paper.exam_date|date:'Y-m-d' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="end_date">
+                        Checking Deadline
+                    </label>
+
+                    <input
+                        type="date"
+                        id="end_date"
+                        name="end_date"
+                        value="{{ paper.checking_deadline|date:'Y-m-d' }}"
+                    >
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'papers' %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    PaperCheck - College Paper Evaluation System
+</div>
+
+<script>
+    const subjectSelect = document.getElementById("subject");
+    const semesterSelect = document.getElementById("semester");
+    const courseTypeInput = document.getElementById("course_type");
+
+    const currentSemester = "{{ paper.semester }}";
+
+    function updateSubjectDetails() {
+
+        const selectedOption =
+            subjectSelect.options[subjectSelect.selectedIndex];
+
+        const courseType = selectedOption
+            ? selectedOption.getAttribute("data-course")
+            : "";
+
+        const subjectSemester = selectedOption
+            ? selectedOption.getAttribute("data-semester")
+            : "";
+
+        semesterSelect.innerHTML = "";
+
+        if (!subjectSelect.value || !courseType || !subjectSemester) {
+
+            courseTypeInput.value = "";
+
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = "-- Select Subject First --";
+
+            semesterSelect.appendChild(option);
+
+            return;
+        }
+
+        courseTypeInput.value = courseType;
+
+        const maxSemester = courseType === "UG" ? 6 : 4;
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "-- Select Semester --";
+
+        semesterSelect.appendChild(placeholder);
+
+        for (let i = 1; i <= maxSemester; i++) {
+
+            const option = document.createElement("option");
+
+            option.value = i;
+            option.textContent = "Semester " + i;
+
+            if (String(i) === String(subjectSemester)) {
+                option.selected = true;
+            }
+
+            semesterSelect.appendChild(option);
+        }
+
+        if (currentSemester) {
+            semesterSelect.value = subjectSemester;
+        }
+    }
+
+    subjectSelect.addEventListener("change", updateSubjectDetails);
+
+    updateSubjectDetails();
+
+    document.getElementById("editPaperForm").addEventListener(
+        "submit",
+        function(event) {
+
+            const totalMarks = parseInt(
+                document.getElementById("total_marks").value
+            );
+
+            const passingMarks = parseInt(
+                document.getElementById("passing_marks").value
+            );
+
+            const totalPapers = parseInt(
+                document.getElementById("total_papers").value
+            );
+
+            if (passingMarks > totalMarks) {
+                event.preventDefault();
+                alert("Passing marks cannot exceed total marks.");
+                return;
+            }
+
+            if (totalPapers <= 0) {
+                event.preventDefault();
+                alert("Total physical papers must be greater than zero.");
+                return;
+            }
+
+            if (!subjectSelect.value || !semesterSelect.value) {
+                event.preventDefault();
+                alert("Please select a valid subject and semester.");
+            }
+        }
+    );
+</script>
+
+</body>
+</html>

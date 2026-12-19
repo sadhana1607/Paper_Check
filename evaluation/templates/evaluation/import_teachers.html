@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck - Import Teachers</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .main {
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .topbar h1 {
+            font-size: 23px;
+            color: #172033;
+        }
+
+        .admin-info {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .card {
+            max-width: 850px;
+            margin: 20px auto;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .upload-box {
+            border: 2px dashed #315efb;
+            background: #f8f9ff;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button,
+        .back-btn {
+            padding: 12px 18px;
+            border-radius: 7px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #315efb;
+            color: white;
+        }
+
+        button:hover {
+            background: #244bd1;
+        }
+
+        .back-btn {
+            background: #eef0f3;
+            color: #333;
+        }
+
+        .back-btn:hover {
+            background: #e1e4e8;
+        }
+
+        .format-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fb;
+            border-radius: 8px;
+        }
+
+        .format-box h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #172033;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eef2ff;
+            color: #315efb;
+        }
+
+        .note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .messages {
+            max-width: 850px;
+            margin: 0 auto 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .message.success {
+            background: #e8f7ee;
+            color: #146c43;
+        }
+
+        .required {
+            color: #b42318;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <h1>
+            Import Teachers
+        </h1>
+
+        <div class="admin-info">
+
+            Logged in as
+
+            <strong>
+                {{ request.user.username }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+
+        <!-- MESSAGES -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- CARD -->
+
+        <div class="card">
+
+            <h2>
+                📥 Import Teachers from Excel
+            </h2>
+
+            <p>
+                Upload an Excel file to add multiple teachers
+                to the PaperCheck system.
+            </p>
+
+
+            <!-- FORM -->
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">
+                        👨‍🏫
+                    </div>
+
+                    <strong>
+                        Select Teacher Excel File
+                    </strong>
+
+                    <br>
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept=".xlsx,.xls"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="submit">
+                        📤 Upload & Import
+                    </button>
+
+                    <a
+                        href="{% url 'teachers' %}"
+                        class="back-btn"
+                    >
+                        ← Back to Teachers
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- FORMAT -->
+
+            <div class="format-box">
+
+                <h3>
+                    📋 Excel Format
+                </h3>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                name
+                            </th>
+
+                            <th>
+                                employee_id
+                            </th>
+
+                            <th>
+                                email
+                            </th>
+
+                            <th>
+                                department
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Rahul Patil
+                            </td>
+
+                            <td>
+                                TCH102
+                            </td>
+
+                            <td>
+                                rahulpatil@gmail.com
+                            </td>
+
+                            <td>
+                                Computer Science
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Sneha Jadhav
+                            </td>
+
+                            <td>
+                                TCH103
+                            </td>
+
+                            <td>
+                                snehajadhav@gmail.com
+                            </td>
+
+                            <td>
+                                Commerce
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Amit Shinde
+                            </td>
+
+                            <td>
+                                TCH104
+                            </td>
+
+                            <td>
+                                amitshinde@gmail.com
+                            </td>
+
+                            <td>
+                                Management
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="note">
+
+                    ⚠️ Excel column names must be exactly:
+
+                    <strong>name</strong>,
+                    <strong>employee_id</strong>,
+                    <strong>email</strong>,
+                    <strong>department</strong>.
+
+                    <br>
+
+                    ⚠️ Department ka naam PaperCheck mein
+                    already added Department ke naam se match hona chahiye.
+
+                    <br>
+
+                    ⚠️ <strong>Approved Subjects</strong> Excel se add nahi honge.
+                    Subjects ko Admin dashboard ke
+                    <strong>Subject Request / Approval</strong> flow se manage kiya jayega.
+
+                    <br>
+
+                    ⚠️ Agar department blank hai, teacher
+                    <strong>Not Assigned</strong> rahega.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

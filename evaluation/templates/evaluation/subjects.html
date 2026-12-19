@@ -1,0 +1,2155 @@
+```html
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck | Subjects</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #172033;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 255px;
+            height: 100vh;
+
+            background: #ffffff;
+
+            border-right: 1px solid #e5eaf2;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+        }
+
+
+        /* LOGO */
+
+        .logo-area {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 22px;
+
+            border-bottom: 1px solid #e7ebf2;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+
+            background: #2858e8;
+
+            color: white;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+            font-weight: 800;
+
+            margin-right: 12px;
+
+            box-shadow: 0 5px 14px rgba(40, 88, 232, 0.22);
+        }
+
+        .logo-text h2 {
+            font-size: 17px;
+            color: #2455d8;
+
+            margin-bottom: 3px;
+
+            font-weight: 750;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            color: #66748a;
+
+            font-weight: 600;
+        }
+
+
+        /* SIDEBAR CONTENT */
+
+        .sidebar-content {
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 18px 12px 12px;
+        }
+
+
+        /* MENU TITLE */
+
+        .menu-title {
+            font-size: 10px;
+
+            color: #8b98ad;
+
+            font-weight: 700;
+
+            letter-spacing: 1.4px;
+
+            text-transform: uppercase;
+
+            padding: 0 18px;
+
+            margin: 12px 0 9px;
+        }
+
+
+        /* SIDEBAR LINK */
+
+        .sidebar a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            width: 100%;
+
+            min-height: 45px;
+
+            padding: 11px 15px;
+
+            margin-bottom: 4px;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            color: #53647d;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: all 0.2s ease;
+        }
+
+        .sidebar a:hover {
+            background: #f1f5ff;
+
+            color: #2858e8;
+        }
+
+        .sidebar a.active {
+            background: #edf3ff;
+
+            color: #245eea;
+
+            border-left: 3px solid #2864f0;
+
+            padding-left: 12px;
+        }
+
+
+        /* ICON */
+
+        .menu-icon {
+            width: 22px;
+
+            text-align: center;
+
+            font-size: 16px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BOTTOM
+        ===================================================== */
+
+        .sidebar-bottom {
+            border-top: 1px solid #e5eaf2;
+
+            padding: 14px 12px 15px;
+
+            background: #ffffff;
+        }
+
+
+        /* ADMIN CARD */
+
+        .admin-card {
+            background: #f3f7ff;
+
+            border-radius: 12px;
+
+            padding: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 10px;
+        }
+
+        .admin-avatar {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 10px;
+
+            background: #dce8ff;
+
+            color: #2860e8;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+
+            font-weight: 700;
+        }
+
+        .admin-details {
+            min-width: 0;
+        }
+
+        .admin-details strong {
+            display: block;
+
+            font-size: 12px;
+
+            color: #172033;
+
+            margin-bottom: 3px;
+        }
+
+        .admin-details span {
+            font-size: 10px;
+
+            color: #718096;
+        }
+
+
+        /* LOGOUT */
+
+        .logout {
+            display: flex !important;
+
+            justify-content: center;
+
+            background: #fff3f3 !important;
+
+            color: #e53935 !important;
+
+            border: 1px solid #ffdede;
+
+            min-height: 43px !important;
+        }
+
+        .logout:hover {
+            background: #ffe7e7 !important;
+
+            color: #c62828 !important;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+            margin-left: 255px;
+
+            min-height: 100vh;
+        }
+
+
+        /* TOPBAR */
+
+        .topbar {
+            height: 72px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #e5eaf2;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 30px;
+        }
+
+        .topbar-left h1 {
+            font-size: 22px;
+
+            color: #14284a;
+
+            margin-bottom: 3px;
+        }
+
+        .topbar-left p {
+            font-size: 12px;
+
+            color: #728096;
+        }
+
+
+        /* ADMIN TOP INFO */
+
+        .top-admin {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .date-box {
+            background: #f3f7ff;
+
+            border: 1px solid #dbe6ff;
+
+            color: #245eea;
+
+            padding: 10px 15px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .top-divider {
+            width: 1px;
+            height: 35px;
+
+            background: #e1e6ef;
+        }
+
+        .top-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #2c64e9;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 700;
+        }
+
+        .top-admin-text strong {
+            display: block;
+
+            font-size: 12px;
+
+            color: #1b2b48;
+        }
+
+        .online {
+            display: block;
+
+            margin-top: 2px;
+
+            font-size: 10px;
+
+            color: #16a34a;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            padding: 28px 30px 40px;
+        }
+
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 23px;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+
+            color: #172c4f;
+
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            font-size: 12px;
+
+            color: #748197;
+        }
+
+
+        /* BUTTONS */
+
+        .header-buttons {
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+        }
+
+        .add-btn,
+        .import-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            padding: 11px 17px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .add-btn {
+            background: #2864ea;
+
+            color: white;
+
+            box-shadow: 0 5px 12px rgba(40, 100, 234, 0.18);
+        }
+
+        .add-btn:hover {
+            background: #1e4fc6;
+        }
+
+        .import-btn {
+            background: #e9f8f1;
+
+            color: #087a4c;
+
+            border: 1px solid #ccefe0;
+        }
+
+        .import-btn:hover {
+            background: #d8f3e6;
+        }
+
+
+        /* =====================================================
+           FILTER CARD
+        ===================================================== */
+
+        .filter-card {
+            background: white;
+
+            border: 1px solid #e3e9f2;
+
+            border-radius: 13px;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 4px 15px rgba(24, 48, 87, 0.04);
+        }
+
+        .filter-title {
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #1d3151;
+
+            margin-bottom: 16px;
+        }
+
+        .filter-bar {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #637189;
+
+            margin-bottom: 7px;
+        }
+
+        .filter-group select {
+            width: 100%;
+
+            height: 42px;
+
+            padding: 0 12px;
+
+            border: 1px solid #d7deea;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 12px;
+
+            color: #34445c;
+
+            background: white;
+
+            cursor: pointer;
+        }
+
+        .filter-group select:focus {
+            border-color: #3970ed;
+
+            box-shadow: 0 0 0 3px rgba(57, 112, 237, 0.10);
+        }
+
+
+        /* SELECTION */
+
+        .selection-info {
+            margin-top: 15px;
+
+            background: #f4f8ff;
+
+            border: 1px solid #dbe7ff;
+
+            border-radius: 8px;
+
+            padding: 11px 14px;
+
+            color: #3264d5;
+
+            font-size: 12px;
+
+            display: none;
+        }
+
+        .selection-info strong {
+            color: #203553;
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-card {
+            background: white;
+
+            border-radius: 13px;
+
+            border: 1px solid #e3e9f2;
+
+            overflow: hidden;
+
+            box-shadow: 0 4px 15px rgba(24, 48, 87, 0.04);
+        }
+
+        .table-header {
+            min-height: 62px;
+
+            padding: 15px 20px;
+
+            border-bottom: 1px solid #e7ebf2;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .table-header h3 {
+            font-size: 14px;
+
+            color: #203553;
+        }
+
+        .count {
+            background: #edf3ff;
+
+            color: #2864ea;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8faff;
+
+            color: #68778d;
+
+            font-size: 10px;
+
+            text-align: left;
+
+            padding: 13px 15px;
+
+            border-bottom: 1px solid #e5eaf1;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 15px;
+
+            font-size: 12px;
+
+            border-bottom: 1px solid #edf0f4;
+
+            color: #394960;
+
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background: #fafcff;
+        }
+
+
+        /* =====================================================
+           BADGES
+        ===================================================== */
+
+        .code-badge {
+            display: inline-block;
+
+            background: #f1f4f8;
+
+            color: #45536a;
+
+            padding: 5px 8px;
+
+            border-radius: 5px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .course-badge {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .ug {
+            background: #edf3ff;
+
+            color: #2864ea;
+        }
+
+        .pg {
+            background: #f4edff;
+
+            color: #7040bd;
+        }
+
+        .semester {
+            font-weight: 600;
+
+            color: #4d5c73;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .actions {
+            display: flex;
+
+            gap: 6px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            text-decoration: none;
+
+            padding: 7px 10px;
+
+            border-radius: 6px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            border: none;
+
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #edf3ff;
+
+            color: #2864ea;
+        }
+
+        .edit-btn:hover {
+            background: #dce8ff;
+        }
+
+        .delete-btn {
+            background: #fff0f0;
+
+            color: #b42318;
+        }
+
+        .delete-btn:hover {
+            background: #ffe0e0;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #7b8799;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #293b57;
+
+            font-size: 16px;
+
+            margin-bottom: 7px;
+        }
+
+        .empty p {
+            font-size: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           NO RESULT
+        ===================================================== */
+
+        .no-result {
+            display: none;
+
+            text-align: center;
+
+            padding: 55px 20px;
+
+            color: #7b8799;
+        }
+
+        .no-result-icon {
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+        .no-result h3 {
+            color: #293b57;
+
+            margin-bottom: 7px;
+        }
+
+        .no-result p {
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .filter-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .top-admin-text {
+                display: none;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main {
+                margin-left: 220px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .logo-area {
+                justify-content: center;
+            }
+
+            .page-header {
+                align-items: stretch;
+            }
+
+            .header-buttons {
+                width: 100%;
+            }
+
+            .add-btn,
+            .import-btn {
+                flex: 1;
+            }
+
+            .topbar-left h1 {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo-area">
+
+        <div class="logo-icon">
+            P
+        </div>
+
+        <div class="logo-text">
+
+            <h2>
+                Paper Evaluation
+            </h2>
+
+            <p>
+                COLLEGE MANAGEMENT
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SIDEBAR MENU -->
+
+    <div class="sidebar-content">
+
+
+        <!-- MAIN MENU -->
+
+        <div class="menu-title">
+            Main Menu
+        </div>
+
+
+        <a href="/dashboard/">
+
+            <span class="menu-icon">
+                ▦
+            </span>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+
+        <!-- ACADEMIC MANAGEMENT -->
+
+        <div class="menu-title">
+            Academic Management
+        </div>
+
+
+        <a href="/departments/">
+
+            <span class="menu-icon">
+                🏢
+            </span>
+
+            <span>
+                Departments
+            </span>
+
+        </a>
+
+
+        <a href="/subjects/"
+           class="active">
+
+            <span class="menu-icon">
+                📚
+            </span>
+
+            <span>
+                Subjects
+            </span>
+
+        </a>
+
+
+        <a href="/subject-requests/">
+
+            <span class="menu-icon">
+                📥
+            </span>
+
+            <span>
+                Subject Requests
+            </span>
+
+        </a>
+
+
+        <a href="/teachers/">
+
+            <span class="menu-icon">
+                👨‍🏫
+            </span>
+
+            <span>
+                Teachers
+            </span>
+
+        </a>
+
+
+
+        <!-- PAPER MANAGEMENT -->
+
+        <div class="menu-title">
+            Paper Management
+        </div>
+
+
+        <a href="/papers/">
+
+            <span class="menu-icon">
+                📄
+            </span>
+
+            <span>
+                Question Papers
+            </span>
+
+        </a>
+
+
+        <a href="/allocations/">
+
+            <span class="menu-icon">
+                📋
+            </span>
+
+            <span>
+                Paper Allocations
+            </span>
+
+        </a>
+
+
+        <a href="/verification/">
+
+            <span class="menu-icon">
+                ✓
+            </span>
+
+            <span>
+                Verification
+            </span>
+
+        </a>
+
+
+
+        <!-- FINANCE MANAGEMENT -->
+
+        <div class="menu-title">
+            Finance Management
+        </div>
+
+
+        <a href="/allowances/">
+
+            <span class="menu-icon">
+                💰
+            </span>
+
+            <span>
+                Allowances
+            </span>
+
+        </a>
+
+
+        <a href="/payments/">
+
+            <span class="menu-icon">
+                💳
+            </span>
+
+            <span>
+                Payments
+            </span>
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+
+        <!-- ADMIN CARD -->
+
+        <div class="admin-card">
+
+            <div class="admin-avatar">
+                A
+            </div>
+
+            <div class="admin-details">
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span>
+                    System Admin
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a href="/logout/"
+           class="logout">
+
+            <span class="menu-icon">
+                ↪
+            </span>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+
+        <div class="topbar-left">
+
+            <h1>
+                Subjects
+            </h1>
+
+            <p>
+                Manage college subjects and academic structure.
+            </p>
+
+        </div>
+
+
+        <div class="top-admin">
+
+
+            <div class="date-box">
+
+                📅 02 Oct 2026
+
+            </div>
+
+
+            <div class="top-divider"></div>
+
+
+            <div class="top-avatar">
+                A
+            </div>
+
+
+            <div class="top-admin-text">
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span class="online">
+                    ● Online
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+
+            <div>
+
+                <h2>
+                    Subject Management
+                </h2>
+
+                <p>
+                    View subjects separately by Course, Department and Semester.
+                </p>
+
+            </div>
+
+
+            <div class="header-buttons">
+
+
+                <a href="{% url 'import_subjects' %}"
+                   class="import-btn">
+
+                    📥 Import Subjects
+
+                </a>
+
+
+                <a href="{% url 'add_subject' %}"
+                   class="add-btn">
+
+                    + Add Subject
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FILTER CARD
+        ================================================== -->
+
+        <div class="filter-card">
+
+
+            <div class="filter-title">
+                🔎 Select Subject Group
+            </div>
+
+
+            <div class="filter-bar">
+
+
+                <!-- COURSE -->
+
+                <div class="filter-group">
+
+                    <label>
+                        Course Type
+                    </label>
+
+                    <select id="courseFilter"
+                            onchange="courseChanged()">
+
+                        <option value="ALL">
+                            Select Course
+                        </option>
+
+                        <option value="UG">
+                            UG - Undergraduate
+                        </option>
+
+                        <option value="PG">
+                            PG - Postgraduate
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="filter-group">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <select id="departmentFilter"
+                            onchange="departmentChanged()">
+
+                        <option value="ALL">
+                            Select Department
+                        </option>
+
+
+                        {% for department in departments %}
+
+                            <option value="{{ department.id }}">
+
+                                {{ department.code }} -
+                                {{ department.name }}
+
+                            </option>
+
+                        {% endfor %}
+
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- SEMESTER -->
+
+                <div class="filter-group">
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <select id="semesterFilter"
+                            onchange="filterSubjects()">
+
+                        <option value="ALL">
+                            All Semesters
+                        </option>
+
+                        <option value="1">
+                            Semester 1
+                        </option>
+
+                        <option value="2">
+                            Semester 2
+                        </option>
+
+                        <option value="3">
+                            Semester 3
+                        </option>
+
+                        <option value="4">
+                            Semester 4
+                        </option>
+
+                        <option value="5">
+                            Semester 5
+                        </option>
+
+                        <option value="6">
+                            Semester 6
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SELECTION INFO -->
+
+            <div class="selection-info"
+                 id="selectionInfo">
+
+                Showing:
+
+                <strong id="selectedCourse">
+                    -
+                </strong>
+
+                →
+
+                <strong id="selectedDepartment">
+                    -
+                </strong>
+
+                →
+
+                <strong id="selectedSemester">
+                    All Semesters
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SUBJECT TABLE
+        ================================================== -->
+
+        <div class="table-card">
+
+
+            <div class="table-header">
+
+                <h3>
+                    Subjects List
+                </h3>
+
+                <span class="count"
+                      id="subjectCount">
+
+                    0 Subjects
+
+                </span>
+
+            </div>
+
+
+
+            {% if subjects %}
+
+
+                <div class="table-wrapper">
+
+
+                    <table id="subjectTable">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Subject
+                                </th>
+
+                                <th>
+                                    Code
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Course
+                                </th>
+
+                                <th>
+                                    Semester
+                                </th>
+
+                                <th>
+                                    Max Marks
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                            {% for subject in subjects %}
+
+
+                                <tr
+                                    data-course="{{ subject.course_type }}"
+                                    data-department="{{ subject.department.id }}"
+                                    data-semester="{{ subject.semester }}"
+                                >
+
+
+                                    <td>
+                                        {{ forloop.counter }}
+                                    </td>
+
+
+                                    <td>
+
+                                        <strong>
+                                            {{ subject.name }}
+                                        </strong>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="code-badge">
+
+                                            {{ subject.code }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <strong>
+                                            {{ subject.department.code }}
+                                        </strong>
+
+                                        <br>
+
+                                        {{ subject.department.name }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        {% if subject.course_type == "UG" %}
+
+                                            <span class="course-badge ug">
+                                                UG
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="course-badge pg">
+                                                PG
+                                            </span>
+
+                                        {% endif %}
+
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="semester">
+
+                                            Semester
+                                            {{ subject.semester }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ subject.max_marks }}
+
+                                    </td>
+
+
+                                    <td>
+
+
+                                        <div class="actions">
+
+
+                                            <a href="{% url 'edit_subject' subject.id %}"
+                                               class="edit-btn">
+
+                                                Edit
+
+                                            </a>
+
+
+                                            <form
+                                                method="POST"
+                                                action="{% url 'delete_subject' subject.id %}"
+                                                class="delete-form"
+                                                onsubmit="return confirmDelete('{{ subject.name|escapejs }}');"
+                                            >
+
+                                                {% csrf_token %}
+
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-btn"
+                                                >
+
+                                                    Delete
+
+                                                </button>
+
+
+                                            </form>
+
+
+                                        </div>
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+
+                <!-- NO RESULT -->
+
+                <div class="no-result"
+                     id="noResult">
+
+
+                    <div class="no-result-icon">
+                        📚
+                    </div>
+
+
+                    <h3>
+                        No Subjects Found
+                    </h3>
+
+
+                    <p>
+                        No subjects match the selected course, department and semester.
+                    </p>
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY -->
+
+                <div class="empty">
+
+
+                    <div class="empty-icon">
+                        📚
+                    </div>
+
+
+                    <h3>
+                        No Subjects Found
+                    </h3>
+
+
+                    <p>
+                        Start by adding your first UG or PG subject.
+                    </p>
+
+
+                    <div class="header-buttons"
+                         style="justify-content:center;">
+
+
+                        <a href="{% url 'import_subjects' %}"
+                           class="import-btn">
+
+                            📥 Import Subjects
+
+                        </a>
+
+
+                        <a href="{% url 'add_subject' %}"
+                           class="add-btn">
+
+                            + Add Subject
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       COURSE CHANGE
+    ===================================================== */
+
+    function courseChanged() {
+
+        const course =
+            document.getElementById("courseFilter").value;
+
+        const departmentSelect =
+            document.getElementById("departmentFilter");
+
+
+        /*
+         * Department model mein course_type nahi hai.
+         * Isliye department dropdown ko course ke
+         * according hide nahi kar rahe hain.
+         */
+
+        departmentSelect.value = "ALL";
+
+
+        filterSubjects();
+
+    }
+
+
+
+    /* =====================================================
+       DEPARTMENT CHANGE
+    ===================================================== */
+
+    function departmentChanged() {
+
+        filterSubjects();
+
+    }
+
+
+
+    /* =====================================================
+       FILTER SUBJECTS
+    ===================================================== */
+
+    function filterSubjects() {
+
+
+        const course =
+            document.getElementById("courseFilter").value;
+
+
+        const department =
+            document.getElementById("departmentFilter").value;
+
+
+        const semester =
+            document.getElementById("semesterFilter").value;
+
+
+        const rows =
+            document.querySelectorAll(
+                "#subjectTable tbody tr"
+            );
+
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function(row) {
+
+
+            const rowCourse =
+                row.getAttribute("data-course");
+
+
+            const rowDepartment =
+                row.getAttribute("data-department");
+
+
+            const rowSemester =
+                row.getAttribute("data-semester");
+
+
+            const courseMatch =
+                course === "ALL" ||
+                rowCourse === course;
+
+
+            const departmentMatch =
+                department === "ALL" ||
+                rowDepartment === department;
+
+
+            const semesterMatch =
+                semester === "ALL" ||
+                rowSemester === semester;
+
+
+            if (
+                courseMatch &&
+                departmentMatch &&
+                semesterMatch
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+
+        });
+
+
+
+        /* COUNT */
+
+        document.getElementById(
+            "subjectCount"
+        ).innerText =
+            visibleCount + " Subjects";
+
+
+
+        /* NO RESULT */
+
+        const noResult =
+            document.getElementById("noResult");
+
+
+        if (noResult) {
+
+
+            if (visibleCount === 0) {
+
+                noResult.style.display = "block";
+
+            } else {
+
+                noResult.style.display = "none";
+
+            }
+
+
+        }
+
+
+
+        /* SELECTION INFO */
+
+        updateSelectionInfo();
+
+    }
+
+
+
+    /* =====================================================
+       SELECTION INFO
+    ===================================================== */
+
+    function updateSelectionInfo() {
+
+
+        const course =
+            document.getElementById("courseFilter").value;
+
+
+        const departmentSelect =
+            document.getElementById("departmentFilter");
+
+
+        const department =
+            departmentSelect.value;
+
+
+        const semester =
+            document.getElementById("semesterFilter").value;
+
+
+        const info =
+            document.getElementById("selectionInfo");
+
+
+        if (
+            course === "ALL" &&
+            department === "ALL"
+        ) {
+
+            info.style.display = "none";
+
+            return;
+
+        }
+
+
+        info.style.display = "block";
+
+
+
+        /* COURSE */
+
+        let courseText = "-";
+
+
+        if (course === "UG") {
+
+            courseText = "UG";
+
+        }
+
+
+        if (course === "PG") {
+
+            courseText = "PG";
+
+        }
+
+
+        document.getElementById(
+            "selectedCourse"
+        ).innerText =
+            courseText;
+
+
+
+        /* DEPARTMENT */
+
+        let departmentText =
+            "All Departments";
+
+
+        if (department !== "ALL") {
+
+
+            const selectedOption =
+                departmentSelect.options[
+                    departmentSelect.selectedIndex
+                ];
+
+
+            departmentText =
+                selectedOption.text;
+
+
+        }
+
+
+        document.getElementById(
+            "selectedDepartment"
+        ).innerText =
+            departmentText;
+
+
+
+        /* SEMESTER */
+
+        let semesterText =
+            "All Semesters";
+
+
+        if (semester !== "ALL") {
+
+            semesterText =
+                "Semester " + semester;
+
+        }
+
+
+        document.getElementById(
+            "selectedSemester"
+        ).innerText =
+            semesterText;
+
+
+    }
+
+
+
+    /* =====================================================
+       DELETE CONFIRMATION
+    ===================================================== */
+
+    function confirmDelete(name) {
+
+        return confirm(
+            "Are you sure you want to delete the subject \"" +
+            name +
+            "\"?"
+        );
+
+    }
+
+
+
+    /* =====================================================
+       PAGE LOAD
+    ===================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+
+            const rows =
+                document.querySelectorAll(
+                    "#subjectTable tbody tr"
+                );
+
+
+            /*
+             * Initially subjects hidden rahenge.
+             * Course + Department + Semester select
+             * karne ke baad matching subjects show honge.
+             */
+
+            rows.forEach(function(row) {
+
+                row.style.display = "none";
+
+            });
+
+
+            document.getElementById(
+                "subjectCount"
+            ).innerText =
+                "0 Subjects";
+
+
+            const departmentSelect =
+                document.getElementById(
+                    "departmentFilter"
+                );
+
+
+            if (departmentSelect) {
+
+                departmentSelect.value = "ALL";
+
+            }
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
+```

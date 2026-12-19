@@ -1,0 +1,2887 @@
+```html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allocations | PaperCheck Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --sidebar-width: 270px;
+
+            --primary: #635bff;
+            --primary-dark: #4f46e5;
+            --primary-soft: #eef2ff;
+
+            --green: #059669;
+            --orange: #d97706;
+            --blue: #2563eb;
+            --red: #dc2626;
+
+            --dark: #111827;
+            --text: #374151;
+            --muted: #6b7280;
+
+            --bg: #f5f7fb;
+            --white: #ffffff;
+            --border: #e5e7eb;
+
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #4b5563;
+            --sidebar-hover: #f5f3ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           SIDEBAR - WHITE
+        ===================================================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: var(--sidebar-width);
+            height: 100vh;
+
+            z-index: 2000;
+
+            background: #ffffff;
+
+            color: var(--sidebar-text);
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 22px 15px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            border-right: 1px solid #e5e7eb;
+
+            box-shadow: 4px 0 18px rgba(15,23,42,.035);
+
+            transition: transform .25s ease;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+
+        /* =====================================================
+           BRAND
+        ===================================================== */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 5px 10px 25px;
+
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            color: white;
+
+            font-size: 21px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+
+            box-shadow:
+                0 10px 25px rgba(99,102,241,.20);
+        }
+
+        .brand h2 {
+            color: #111827;
+
+            font-size: 20px;
+            font-weight: 800;
+
+            letter-spacing: -.7px;
+        }
+
+        .brand small {
+            display: block;
+
+            margin-top: 3px;
+
+            color: #8b5cf6;
+
+            font-size: 9px;
+            font-weight: 700;
+
+            letter-spacing: 1.3px;
+
+            text-transform: uppercase;
+        }
+
+        /* =====================================================
+           NAV HEADING
+        ===================================================== */
+
+        .nav-heading {
+            padding: 22px 12px 9px;
+
+            color: #9ca3af;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+        }
+
+        /* =====================================================
+           NAV
+        ===================================================== */
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .sidebar nav a {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            min-height: 44px;
+
+            padding: 11px 13px;
+
+            border-radius: 11px;
+
+            color: #6b7280;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition:
+                background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+        }
+
+        .sidebar nav a i {
+            width: 20px;
+
+            text-align: center;
+
+            font-size: 15px;
+
+            color: #9ca3af;
+
+            transition: color .2s ease;
+        }
+
+        .sidebar nav a:hover {
+            background: #f5f3ff;
+
+            color: #4f46e5;
+
+            transform: translateX(2px);
+        }
+
+        .sidebar nav a:hover i {
+            color: #635bff;
+        }
+
+        /* =====================================================
+           ACTIVE MENU
+        ===================================================== */
+
+        .sidebar nav a.active {
+            color: #4f46e5;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            box-shadow:
+                0 5px 15px rgba(99,102,241,.07);
+        }
+
+        .sidebar nav a.active i {
+            color: #635bff;
+        }
+
+        .sidebar nav a.active::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 9px;
+            bottom: 9px;
+
+            width: 3px;
+
+            border-radius: 0 5px 5px 0;
+
+            background: #635bff;
+        }
+
+        /* =====================================================
+           SIDEBAR FOOTER
+        ===================================================== */
+
+        .sidebar-footer {
+            margin-top: auto;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #eef0f4;
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 12px 14px;
+
+            border-radius: 11px;
+
+            color: #dc2626;
+
+            background: #fef2f2;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .2s;
+        }
+
+        .sidebar-footer a:hover {
+            color: #b91c1c;
+
+            background: #fee2e2;
+        }
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+
+            min-height: 100vh;
+
+            padding: 28px 34px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1700px;
+
+            margin: auto;
+        }
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .page-heading-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            color: var(--primary);
+
+            background: var(--primary-soft);
+
+            font-size: 20px;
+        }
+
+        .page-title h1 {
+            color: var(--dark);
+
+            font-size: 27px;
+            font-weight: 800;
+
+            letter-spacing: -.9px;
+        }
+
+        .page-title p {
+            margin-top: 5px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 8px 13px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 13px;
+
+            box-shadow:
+                0 4px 15px rgba(15,23,42,.04);
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+        }
+
+        .profile strong {
+            display: block;
+
+            color: var(--dark);
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .profile small {
+            display: block;
+
+            margin-top: 2px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+        }
+
+        .menu-toggle {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: 0;
+
+            border-radius: 11px;
+
+            color: white;
+
+            background: var(--primary);
+
+            font-size: 17px;
+        }
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 25px;
+
+            padding: 27px 29px;
+
+            border-radius: 20px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #3730a3,
+                    #5b5ff1 55%,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 16px 35px rgba(79,70,229,.18);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            right: -80px;
+            top: -150px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.08);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            right: 220px;
+            bottom: -140px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.06);
+        }
+
+        .hero-content {
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 25px;
+        }
+
+        .hero h2 {
+            color: white;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            letter-spacing: -.5px;
+        }
+
+        .hero h2 i {
+            margin-right: 7px;
+        }
+
+        .hero p {
+            max-width: 690px;
+
+            margin-top: 8px;
+
+            color: #e0e7ff;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 40px;
+
+            padding: 10px 16px;
+
+            border: 1px solid transparent;
+
+            border-radius: 10px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            transition: .2s;
+        }
+
+        .btn-primary {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 6px 15px rgba(99,102,241,.18);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 24px rgba(99,102,241,.25);
+        }
+
+        .hero .btn-primary {
+            color: #4f46e5;
+
+            background: white;
+
+            box-shadow: none;
+        }
+
+        .hero .btn-primary:hover {
+            background: #f5f3ff;
+        }
+
+        .btn-secondary {
+            color: #4b5563;
+
+            background: white;
+
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            color: var(--primary);
+
+            border-color: #c7d2fe;
+
+            background: #f8f7ff;
+        }
+
+        /* =====================================================
+           MESSAGES
+        ===================================================== */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 13px 16px;
+
+            margin-bottom: 9px;
+
+            border-radius: 11px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .message.success {
+            color: #065f46;
+
+            background: #ecfdf5;
+
+            border: 1px solid #a7f3d0;
+        }
+
+        .message.error {
+            color: #991b1b;
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+        }
+
+        .message.warning {
+            color: #92400e;
+
+            background: #fffbeb;
+
+            border: 1px solid #fde68a;
+        }
+
+        .message.info {
+            color: #1e40af;
+
+            background: #eff6ff;
+
+            border: 1px solid #bfdbfe;
+        }
+
+        /* =====================================================
+           STATS
+        ===================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 20px;
+
+            background: white;
+
+            border: 1px solid #edf0f7;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 4px 15px rgba(15,23,42,.035);
+
+            transition: .25s;
+        }
+
+        .stat-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+            height: 70px;
+
+            right: -25px;
+            bottom: -30px;
+
+            border-radius: 50%;
+
+            background: #6366f108;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 14px 30px rgba(15,23,42,.08);
+
+            border-color: #dfe3ff;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            font-size: 18px;
+        }
+
+        .stat-icon.purple {
+            color: #6366f1;
+
+            background: #eef2ff;
+        }
+
+        .stat-icon.green {
+            color: #059669;
+
+            background: #d1fae5;
+        }
+
+        .stat-icon.orange {
+            color: #d97706;
+
+            background: #fef3c7;
+        }
+
+        .stat-icon.blue {
+            color: #2563eb;
+
+            background: #dbeafe;
+        }
+
+        .stat-label {
+            color: var(--muted);
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+        .stat-value {
+            margin-top: 5px;
+
+            color: var(--dark);
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+        .stat-footer {
+            margin-top: 7px;
+
+            color: #9ca3af;
+
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section-card {
+            margin-bottom: 25px;
+
+            overflow: hidden;
+
+            background: white;
+
+            border: 1px solid #edf0f7;
+
+            border-radius: 17px;
+
+            box-shadow:
+                0 4px 15px rgba(15,23,42,.035);
+        }
+
+        .section-header {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .section-header h3 {
+            color: var(--dark);
+
+            font-size: 15px;
+
+            font-weight: 800;
+        }
+
+        .section-header h3 i {
+            color: var(--primary);
+
+            margin-right: 7px;
+        }
+
+        .section-header p {
+            margin-top: 4px;
+
+            color: var(--muted);
+
+            font-size: 10px;
+        }
+
+        .section-body {
+            padding: 20px 22px;
+        }
+
+        /* =====================================================
+           FILTER
+        ===================================================== */
+
+        .filter-bar {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            position: relative;
+
+            flex: 1;
+
+            min-width: 230px;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #9ca3af;
+
+            font-size: 13px;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            height: 42px;
+
+            padding: 0 14px 0 40px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #f9fafb;
+
+            color: var(--dark);
+
+            font-size: 11px;
+
+            transition: .2s;
+        }
+
+        .search-box input:focus {
+            background: white;
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(99,102,241,.08);
+        }
+
+        .filter-select {
+            height: 42px;
+
+            min-width: 155px;
+
+            padding: 0 13px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #f9fafb;
+
+            color: var(--text);
+
+            font-size: 11px;
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+
+            border: 1px solid #edf0f5;
+
+            border-radius: 13px;
+        }
+
+        .allocation-table {
+            width: 100%;
+
+            min-width: 1120px;
+
+            border-collapse: separate;
+
+            border-spacing: 0;
+        }
+
+        .allocation-table thead th {
+            padding: 13px 15px;
+
+            text-align: left;
+
+            background: #f8fafc;
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: .6px;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .allocation-table tbody td {
+            padding: 14px 15px;
+
+            color: #374151;
+
+            font-size: 11px;
+
+            vertical-align: middle;
+
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .allocation-table tbody tr {
+            transition: background .15s;
+        }
+
+        .allocation-table tbody tr:hover {
+            background: #fafbff;
+        }
+
+        .allocation-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        /* =====================================================
+           PAPER / TEACHER
+        ===================================================== */
+
+        .paper-info,
+        .teacher-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 185px;
+        }
+
+        .paper-icon,
+        .teacher-avatar {
+            width: 39px;
+            height: 39px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            color: #6366f1;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #e0e7ff
+                );
+
+            font-size: 15px;
+        }
+
+        .teacher-avatar {
+            color: #7c3aed;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f3e8ff,
+                    #ede9fe
+                );
+        }
+
+        .paper-info h4,
+        .teacher-info h4 {
+            color: var(--dark);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            margin-bottom: 3px;
+        }
+
+        .paper-info p,
+        .teacher-info p {
+            color: var(--muted);
+
+            font-size: 9px;
+        }
+
+        .code-label {
+            display: inline-block;
+
+            margin-top: 4px;
+
+            padding: 3px 6px;
+
+            border-radius: 5px;
+
+            color: #4f46e5;
+
+            background: #eef2ff;
+
+            font-size: 8px;
+
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           COUNTERS
+        ===================================================== */
+
+        .count-box {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 35px;
+
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            color: #374151;
+
+            background: #f3f4f6;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+        .count-box.checked {
+            color: #047857;
+
+            background: #d1fae5;
+        }
+
+        .count-box.pending {
+            color: #92400e;
+
+            background: #fef3c7;
+        }
+
+        /* =====================================================
+           PROGRESS
+        ===================================================== */
+
+        .progress-wrapper {
+            width: 125px;
+        }
+
+        .progress-info {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 6px;
+        }
+
+        .progress-info span {
+            color: var(--muted);
+
+            font-size: 8px;
+        }
+
+        .progress-info strong {
+            color: var(--primary);
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+        .progress-track {
+            width: 100%;
+
+            height: 6px;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            background: #e5e7eb;
+        }
+
+        .progress-fill {
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+        }
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 6px 9px;
+
+            border-radius: 30px;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .status-badge::before {
+            content: "";
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: currentColor;
+        }
+
+        .status-allocated {
+            color: #1d4ed8;
+
+            background: #dbeafe;
+        }
+
+        .status-in-progress {
+            color: #b45309;
+
+            background: #fef3c7;
+        }
+
+        .status-submitted {
+            color: #7e22ce;
+
+            background: #f3e8ff;
+        }
+
+        .status-verification {
+            color: #0369a1;
+
+            background: #e0f2fe;
+        }
+
+        .status-approved,
+        .status-completed {
+            color: #047857;
+
+            background: #d1fae5;
+        }
+
+        .status-rejected {
+            color: #b91c1c;
+
+            background: #fee2e2;
+        }
+
+        /* =====================================================
+           ALLOWANCE
+        ===================================================== */
+
+        .allowance {
+            color: #047857;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .action-buttons {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+        .action-btn {
+            width: 31px;
+            height: 31px;
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            background: white;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .action-btn.edit:hover {
+            color: #4f46e5;
+
+            background: #eef2ff;
+
+            border-color: #c7d2fe;
+        }
+
+        .action-btn.update:hover {
+            color: #047857;
+
+            background: #d1fae5;
+
+            border-color: #a7f3d0;
+        }
+
+        .action-btn.delete:hover {
+            color: #dc2626;
+
+            background: #fee2e2;
+
+            border-color: #fecaca;
+        }
+
+        .checked-form {
+            display: flex;
+
+            align-items: center;
+
+            gap: 4px;
+        }
+
+        .checked-form input {
+            width: 58px;
+            height: 31px;
+
+            padding: 0 5px;
+
+            text-align: center;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 10px;
+        }
+
+        .checked-form input:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(99,102,241,.08);
+        }
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+            padding: 55px 20px;
+
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 20px;
+
+            color: var(--primary);
+
+            background: var(--primary-soft);
+
+            font-size: 25px;
+        }
+
+        .empty-state h3 {
+            color: var(--dark);
+
+            font-size: 17px;
+
+            font-weight: 800;
+        }
+
+        .empty-state p {
+            max-width: 500px;
+
+            margin: 7px auto 18px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .page-footer {
+            padding: 17px 0;
+
+            text-align: center;
+
+            color: #9ca3af;
+
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           MOBILE OVERLAY
+        ===================================================== */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1900;
+
+            background: rgba(15,23,42,.45);
+
+            backdrop-filter: blur(3px);
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1250px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .main-content {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+
+                padding: 20px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+
+                align-items: center;
+
+                justify-content: center;
+            }
+
+            .page-heading {
+                gap: 10px;
+            }
+
+            .page-heading-icon {
+                display: none;
+            }
+
+            .hero-content {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .main-content {
+                padding: 15px 12px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .profile {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .section-header .btn {
+                width: 100%;
+            }
+
+            .section-body {
+                padding: 14px;
+            }
+
+            .filter-bar {
+                align-items: stretch;
+
+                flex-direction: column;
+            }
+
+            .search-box,
+            .filter-select,
+            .filter-bar .btn {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 22px 19px;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =====================================================
+           PRINT
+        ===================================================== */
+
+        @media print {
+
+            .sidebar,
+            .top-actions,
+            .filter-bar,
+            .action-buttons,
+            .checked-form,
+            .menu-toggle,
+            .sidebar-overlay,
+            .hero .btn {
+                display: none !important;
+            }
+
+            .main-content {
+                margin: 0;
+
+                padding: 0;
+            }
+
+            body {
+                background: white;
+            }
+
+            .section-card,
+            .stat-card {
+                box-shadow: none;
+
+                border: 1px solid #ddd;
+            }
+
+            .allocation-table {
+                min-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- ==========================================================
+     MOBILE OVERLAY
+=========================================================== -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+    onclick="toggleSidebar()">
+</div>
+
+
+<!-- ==========================================================
+     WHITE SIDEBAR
+=========================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <div>
+
+            <h2>
+                PaperCheck
+            </h2>
+
+            <small>
+                College Management
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="nav-heading">
+        Main Menu
+    </div>
+
+    <nav>
+
+        <a href="{% url 'dashboard' %}">
+            <i class="fas fa-chart-pie"></i>
+            <span>Dashboard</span>
+        </a>
+
+
+        <a href="{% url 'departments' %}">
+            <i class="fas fa-building"></i>
+            <span>Departments</span>
+        </a>
+
+
+        <a href="{% url 'subjects' %}">
+            <i class="fas fa-book-open"></i>
+            <span>Subjects</span>
+        </a>
+
+
+        <a href="{% url 'teachers' %}">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>Teachers</span>
+        </a>
+
+
+        <a href="{% url 'subject_requests' %}">
+            <i class="fas fa-inbox"></i>
+            <span>Subject Requests</span>
+        </a>
+
+    </nav>
+
+
+    <!-- EXAMINATION -->
+
+    <div class="nav-heading">
+        Examination
+    </div>
+
+    <nav>
+
+        <a href="{% url 'papers' %}">
+            <i class="fas fa-file-alt"></i>
+            <span>Papers</span>
+        </a>
+
+
+        <a
+            href="{% url 'allocations' %}"
+            class="active">
+
+            <i class="fas fa-tasks"></i>
+
+            <span>
+                Allocations
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'verification' %}">
+            <i class="fas fa-check-double"></i>
+            <span>Verification</span>
+        </a>
+
+    </nav>
+
+
+    <!-- FINANCE -->
+
+    <div class="nav-heading">
+        Finance
+    </div>
+
+    <nav>
+
+        <a href="{% url 'allowances' %}">
+            <i class="fas fa-wallet"></i>
+            <span>Allowances</span>
+        </a>
+
+
+        <a href="{% url 'payments' %}">
+            <i class="fas fa-receipt"></i>
+            <span>Payments</span>
+        </a>
+
+    </nav>
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-footer">
+
+        <a href="{% url 'admin_logout' %}">
+
+            <i class="fas fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- ==========================================================
+     MAIN CONTENT
+=========================================================== -->
+
+<main class="main-content">
+
+<div class="container">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="page-heading">
+
+
+            <button
+                class="menu-toggle"
+                onclick="toggleSidebar()">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+
+            <div class="page-heading-icon">
+
+                <i class="fas fa-tasks"></i>
+
+            </div>
+
+
+            <div class="page-title">
+
+                <h1>
+                    Paper Allocations
+                </h1>
+
+                <p>
+                    Manage teacher assignments and paper checking progress.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <div class="profile">
+
+                <div class="profile-icon">
+
+                    <i class="fas fa-user-shield"></i>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        PaperCheck Admin
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         HERO
+    ======================================================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div>
+
+                <h2>
+
+                    <i class="fas fa-clipboard-list"></i>
+
+                    Allocation Management
+
+                </h2>
+
+                <p>
+
+                    Assign examination papers to teachers, track checked
+                    answer papers, monitor pending work and manage
+                    allocation progress from one professional dashboard.
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'add_allocation' %}"
+                class="btn btn-primary">
+
+                <i class="fas fa-plus"></i>
+
+                Create Allocation
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         DJANGO MESSAGES
+    ======================================================= -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    <i class="fas fa-circle-info"></i>
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ======================================================
+         STATISTICS
+    ======================================================= -->
+
+    <section class="stats-grid">
+
+
+        <!-- TOTAL -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon purple">
+
+                    <i class="fas fa-file-alt"></i>
+
+                </div>
+
+            </div>
+
+            <div class="stat-label">
+                Total Assigned Papers
+            </div>
+
+            <div class="stat-value">
+                {{ total_assigned|default:0 }}
+            </div>
+
+            <div class="stat-footer">
+
+                <i class="fas fa-layer-group"></i>
+
+                Total papers assigned to teachers
+
+            </div>
+
+        </div>
+
+
+        <!-- CHECKED -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon green">
+
+                    <i class="fas fa-check-circle"></i>
+
+                </div>
+
+            </div>
+
+            <div class="stat-label">
+                Checked Papers
+            </div>
+
+            <div class="stat-value">
+                {{ total_checked|default:0 }}
+            </div>
+
+            <div class="stat-footer">
+
+                <i class="fas fa-check"></i>
+
+                Papers checked by teachers
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon orange">
+
+                    <i class="fas fa-hourglass-half"></i>
+
+                </div>
+
+            </div>
+
+            <div class="stat-label">
+                Pending Papers
+            </div>
+
+            <div class="stat-value">
+                {{ total_pending|default:0 }}
+            </div>
+
+            <div class="stat-footer">
+
+                <i class="fas fa-clock"></i>
+
+                Papers remaining to be checked
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETION -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-icon blue">
+
+                    <i class="fas fa-chart-line"></i>
+
+                </div>
+
+            </div>
+
+            <div class="stat-label">
+                Overall Completion
+            </div>
+
+            <div class="stat-value">
+
+                {% if total_assigned %}
+
+                    {% widthratio total_checked total_assigned 100 %}%
+
+                {% else %}
+
+                    0%
+
+                {% endif %}
+
+            </div>
+
+            <div class="stat-footer">
+
+                <i class="fas fa-chart-pie"></i>
+
+                Checking completion rate
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         ALLOCATIONS
+    ======================================================= -->
+
+    <section class="section-card">
+
+
+        <!-- HEADER -->
+
+        <div class="section-header">
+
+            <div>
+
+                <h3>
+
+                    <i class="fas fa-list-check"></i>
+
+                    All Allocations
+
+                </h3>
+
+                <p>
+                    View, search, update and manage paper assignments.
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'add_allocation' %}"
+                class="btn btn-primary">
+
+                <i class="fas fa-plus"></i>
+
+                New Allocation
+
+            </a>
+
+        </div>
+
+
+        <div class="section-body">
+
+
+            <!-- FILTER -->
+
+            <div class="filter-bar">
+
+
+                <div class="search-box">
+
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="allocationSearch"
+                        placeholder="Search teacher, subject, exam..."
+                        onkeyup="filterAllocations()">
+
+                </div>
+
+
+                <select
+                    class="filter-select"
+                    id="statusFilter"
+                    onchange="filterAllocations()">
+
+                    <option value="">
+                        All Statuses
+                    </option>
+
+                    <option value="ALLOCATED">
+                        Allocated
+                    </option>
+
+                    <option value="IN_PROGRESS">
+                        In Progress
+                    </option>
+
+                    <option value="SUBMITTED">
+                        Submitted
+                    </option>
+
+                    <option value="VERIFICATION">
+                        Verification
+                    </option>
+
+                    <option value="APPROVED">
+                        Approved
+                    </option>
+
+                    <option value="REJECTED">
+                        Rejected
+                    </option>
+
+                    <option value="COMPLETED">
+                        Completed
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="resetFilters()">
+
+                    <i class="fas fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="window.print()">
+
+                    <i class="fas fa-print"></i>
+
+                    Print
+
+                </button>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table
+                    class="allocation-table"
+                    id="allocationTable">
+
+
+                    <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>
+                            Examination Paper
+                        </th>
+
+                        <th>
+                            Assigned Teacher
+                        </th>
+
+                        <th>
+                            Assigned
+                        </th>
+
+                        <th>
+                            Checked
+                        </th>
+
+                        <th>
+                            Pending
+                        </th>
+
+                        <th>
+                            Progress
+                        </th>
+
+                        <th>
+                            Allowance
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for allocation in allocations %}
+
+
+                    <tr
+                        class="allocation-row"
+                        data-status="{{ allocation.status|upper }}">
+
+
+                        <!-- NUMBER -->
+
+                        <td>
+
+                            <span class="count-box">
+
+                                {{ forloop.counter }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- PAPER -->
+
+                        <td>
+
+                            <div class="paper-info">
+
+                                <div class="paper-icon">
+
+                                    <i class="fas fa-file-lines"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4>
+                                        {{ allocation.paper.exam_name }}
+                                    </h4>
+
+                                    <p>
+                                        {{ allocation.paper.subject.name }}
+                                    </p>
+
+                                    <span class="code-label">
+                                        {{ allocation.paper.subject.code }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- TEACHER -->
+
+                        <td>
+
+                            <div class="teacher-info">
+
+                                <div class="teacher-avatar">
+
+                                    <i class="fas fa-user-tie"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h4>
+                                        {{ allocation.teacher.name }}
+                                    </h4>
+
+                                    <p>
+                                        ID:
+                                        {{ allocation.teacher.employee_id }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- ASSIGNED -->
+
+                        <td>
+
+                            <span class="count-box">
+
+                                {{ allocation.assigned_papers }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- CHECKED -->
+
+                        <td>
+
+                            <span class="count-box checked">
+
+                                {{ allocation.checked_papers }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- PENDING -->
+
+                        <td>
+
+                            <span class="count-box pending">
+
+                                {{ allocation.pending_papers }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- PROGRESS -->
+
+                        <td>
+
+                            <div class="progress-wrapper">
+
+                                <div class="progress-info">
+
+                                    <span>
+                                        Completion
+                                    </span>
+
+                                    <strong>
+                                        {{ allocation.progress|default:0 }}%
+                                    </strong>
+
+                                </div>
+
+                                <div class="progress-track">
+
+                                    <div
+                                        class="progress-fill"
+                                        style="width:{{ allocation.progress|default:0 }}%;">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- ALLOWANCE -->
+
+                        <td>
+
+                            <span class="allowance">
+
+                                ₹{{ allocation.allowance_amount|default:0 }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% with current_status=allocation.status|upper %}
+
+                                <span
+                                    class="status-badge
+
+                                    {% if current_status == 'ALLOCATED' %}
+                                        status-allocated
+
+                                    {% elif current_status == 'IN_PROGRESS' %}
+                                        status-in-progress
+
+                                    {% elif current_status == 'SUBMITTED' %}
+                                        status-submitted
+
+                                    {% elif current_status == 'VERIFICATION' %}
+                                        status-verification
+
+                                    {% elif current_status == 'APPROVED' %}
+                                        status-approved
+
+                                    {% elif current_status == 'REJECTED' %}
+                                        status-rejected
+
+                                    {% elif current_status == 'COMPLETED' %}
+                                        status-completed
+
+                                    {% endif %}
+                                    ">
+
+                                    {{ allocation.get_status_display|default:allocation.status }}
+
+                                </span>
+
+                            {% endwith %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <div class="action-buttons">
+
+
+                                <!-- EDIT -->
+
+                                <a
+                                    href="{% url 'edit_allocation' allocation.id %}"
+                                    class="action-btn edit"
+                                    title="Edit Allocation">
+
+                                    <i class="fas fa-pen"></i>
+
+                                </a>
+
+
+                                <!-- UPDATE CHECKED -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'update_checked_papers' allocation.id %}"
+                                    class="checked-form">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="number"
+                                        name="checked_papers"
+                                        min="0"
+                                        max="{{ allocation.assigned_papers }}"
+                                        value="{{ allocation.checked_papers }}"
+                                        required
+                                        title="Checked Papers">
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn update"
+                                        title="Update Checked Papers">
+
+                                        <i class="fas fa-check"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- DELETE -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_allocation' allocation.id %}"
+                                    onsubmit="return confirm('Are you sure you want to delete this allocation?');">
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn delete"
+                                        title="Delete Allocation">
+
+                                        <i class="fas fa-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+
+                    <tr>
+
+                        <td colspan="10">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">
+
+                                    <i class="fas fa-clipboard-list"></i>
+
+                                </div>
+
+                                <h3>
+                                    No Allocations Found
+                                </h3>
+
+                                <p>
+
+                                    You have not created any paper allocations yet.
+                                    Create an allocation to assign papers to teachers.
+
+                                </p>
+
+                                <a
+                                    href="{% url 'add_allocation' %}"
+                                    class="btn btn-primary">
+
+                                    <i class="fas fa-plus"></i>
+
+                                    Create First Allocation
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- SEARCH EMPTY -->
+
+                <div
+                    id="noSearchResults"
+                    class="empty-state"
+                    style="display:none;">
+
+                    <div class="empty-icon">
+
+                        <i class="fas fa-search"></i>
+
+                    </div>
+
+                    <h3>
+                        No Matching Allocations
+                    </h3>
+
+                    <p>
+                        Try another search term or reset the filters.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+
+        © 2026 PaperCheck
+
+        <span>•</span>
+
+        College Paper Evaluation System
+
+    </footer>
+
+
+</div>
+
+</main>
+
+
+<!-- ==========================================================
+     JAVASCRIPT
+=========================================================== -->
+
+<script>
+
+    /* =====================================================
+       MOBILE SIDEBAR
+    ===================================================== */
+
+    function toggleSidebar() {
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+        const overlay =
+            document.getElementById("sidebarOverlay");
+
+        sidebar.classList.toggle("open");
+
+        overlay.classList.toggle("show");
+
+    }
+
+
+    /* =====================================================
+       SEARCH + STATUS FILTER
+    ===================================================== */
+
+    function filterAllocations() {
+
+        const searchInput =
+            document.getElementById("allocationSearch");
+
+        const statusFilter =
+            document.getElementById("statusFilter");
+
+        const searchText =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+        const selectedStatus =
+            statusFilter.value
+                .toUpperCase();
+
+        const rows =
+            document.querySelectorAll(
+                ".allocation-row"
+            );
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function(row) {
+
+            const rowText =
+                row.innerText.toLowerCase();
+
+            const rowStatus =
+                (
+                    row.dataset.status || ""
+                ).toUpperCase();
+
+
+            const matchesSearch =
+                rowText.includes(searchText);
+
+            const matchesStatus =
+                selectedStatus === "" ||
+                rowStatus === selectedStatus;
+
+
+            if (
+                matchesSearch &&
+                matchesStatus
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        const noResults =
+            document.getElementById(
+                "noSearchResults"
+            );
+
+
+        if (noResults) {
+
+            noResults.style.display =
+                (
+                    visibleCount === 0 &&
+                    rows.length > 0
+                )
+                ? "block"
+                : "none";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       RESET FILTERS
+    ===================================================== */
+
+    function resetFilters() {
+
+        document.getElementById(
+            "allocationSearch"
+        ).value = "";
+
+        document.getElementById(
+            "statusFilter"
+        ).value = "";
+
+        filterAllocations();
+
+    }
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU
+    ===================================================== */
+
+    document
+        .querySelectorAll(".sidebar nav a")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    if (window.innerWidth <= 900) {
+
+                        document
+                            .getElementById("sidebar")
+                            .classList.remove("open");
+
+                        document
+                            .getElementById("sidebarOverlay")
+                            .classList.remove("show");
+
+                    }
+
+                }
+            );
+
+        });
+
+</script>
+
+</body>
+</html>
+```

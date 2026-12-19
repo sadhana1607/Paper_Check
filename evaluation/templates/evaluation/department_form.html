@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        PaperCheck -
+        {% if department %}
+            Edit Department
+        {% else %}
+            Add Department
+        {% endif %}
+    </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background: #172033;
+            color: white;
+
+            padding: 25px 15px;
+
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h2 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #bfc7d5;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #8f9bad;
+
+            margin: 20px 10px 8px;
+
+            text-transform: uppercase;
+        }
+
+        .sidebar a {
+            display: block;
+
+            text-decoration: none;
+
+            color: #dce2ec;
+
+            padding: 12px 14px;
+
+            border-radius: 7px;
+
+            margin-bottom: 5px;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #26344e;
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: #315efb;
+            color: white;
+        }
+
+        .logout {
+            margin-top: 25px;
+            background: #a83232 !important;
+            text-align: center;
+        }
+
+        .logout:hover {
+            background: #c43c3c !important;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 30px;
+        }
+
+        .topbar h1 {
+            font-size: 23px;
+        }
+
+        .admin-info {
+            font-size: 14px;
+            color: #555;
+        }
+
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+            padding: 30px;
+
+            max-width: 850px;
+        }
+
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+            color: #172033;
+        }
+
+        .page-header p {
+            margin-top: 6px;
+
+            color: #777;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 10px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+
+        /* =========================
+           FORM GROUP
+        ========================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #333;
+
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #c62828;
+        }
+
+        .form-control {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d7dbe2;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #315efb;
+
+            box-shadow:
+                0 0 0 3px rgba(49, 94, 251, 0.10);
+        }
+
+        .help-text {
+            font-size: 11px;
+
+            color: #888;
+
+            margin-top: 6px;
+        }
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .error-box {
+            background: #fff0f0;
+
+            border: 1px solid #efb5b5;
+
+            color: #b42318;
+
+            padding: 12px 14px;
+
+            border-radius: 7px;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .form-actions {
+            display: flex;
+
+            gap: 10px;
+
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #edf0f3;
+        }
+
+        .btn {
+            border: none;
+
+            padding: 12px 20px;
+
+            border-radius: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #315efb;
+
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #244bd1;
+        }
+
+        .btn-secondary {
+            background: #eef0f3;
+
+            color: #444;
+        }
+
+        .btn-secondary:hover {
+            background: #e1e4e8;
+        }
+
+
+        /* =========================
+           INFO BOX
+        ========================= */
+
+        .info-box {
+            background: #f5f7ff;
+
+            border: 1px solid #dce3ff;
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-bottom: 25px;
+
+            font-size: 12px;
+
+            color: #555;
+
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: #315efb;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+            PaperCheck
+        </h2>
+
+        <p>
+            Admin Panel
+        </p>
+
+    </div>
+
+
+    <div class="menu-title">
+        Main
+    </div>
+
+    <a href="{% url 'dashboard' %}">
+        Dashboard
+    </a>
+
+
+    <div class="menu-title">
+        Academic
+    </div>
+
+    <a href="{% url 'departments' %}"
+       class="active">
+        Departments
+    </a>
+
+    <a href="{% url 'subjects' %}">
+        Subjects
+    </a>
+
+
+    <div class="menu-title">
+        Teachers
+    </div>
+
+    <a href="{% url 'teachers' %}">
+        Teachers
+    </a>
+
+    <a href="{% url 'subject_requests' %}">
+        Subject Requests
+    </a>
+
+
+    <div class="menu-title">
+        Paper Checking
+    </div>
+
+    <a href="{% url 'papers' %}">
+        Papers
+    </a>
+
+    <a href="{% url 'allocations' %}">
+        Allocations
+    </a>
+
+    <a href="{% url 'verification' %}">
+        Verification
+    </a>
+
+
+    <div class="menu-title">
+        Finance
+    </div>
+
+    <a href="{% url 'allowances' %}">
+        Allowances
+    </a>
+
+    <a href="{% url 'payments' %}">
+        Payments
+    </a>
+
+
+    <a href="{% url 'admin_logout' %}"
+       class="logout">
+
+        Logout
+
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<div class="main">
+
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <h1>
+
+            {% if department %}
+                Edit Department
+            {% else %}
+                Add Department
+            {% endif %}
+
+        </h1>
+
+        <div class="admin-info">
+
+            Logged in as
+
+            <strong>
+                {{ request.user.username }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <h2>
+
+                {% if department %}
+                    Edit Department
+                {% else %}
+                    Add New Department
+                {% endif %}
+
+            </h2>
+
+            <p>
+                Manage college department information
+            </p>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+
+        <div class="form-card">
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+                <div class="error-box">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- INFO -->
+
+            <div class="info-box">
+
+                <strong>Department Information:</strong>
+
+                Enter a unique department name and department
+                code. The department can then be used while
+                creating subjects and teachers.
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- DEPARTMENT NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+
+                        Department Name
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="form-control"
+                        placeholder="Example: Computer Applications"
+                        value="{{ department.name|default:'' }}"
+                        required
+                    >
+
+                    <div class="help-text">
+                        Enter the full department name.
+                    </div>
+
+                </div>
+
+
+                <!-- DEPARTMENT CODE -->
+
+                <div class="form-group">
+
+                    <label for="code">
+
+                        Department Code
+
+                        <span class="required">
+                            *
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="code"
+                        name="code"
+                        class="form-control"
+                        placeholder="Example: BCA"
+                        value="{{ department.code|default:'' }}"
+                        maxlength="20"
+                        required
+                    >
+
+                    <div class="help-text">
+                        Department code must be unique.
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+
+                        {% if department %}
+                            Update Department
+                        {% else %}
+                            Add Department
+                        {% endif %}
+
+                    </button>
+
+
+                    <a
+                        href="{% url 'departments' %}"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

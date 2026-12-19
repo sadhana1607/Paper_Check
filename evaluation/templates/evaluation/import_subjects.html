@@ -1,0 +1,562 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck - Import Subjects</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #172033;
+            color: white;
+
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+
+            background: #334155;
+
+            padding: 9px 16px;
+
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 850px;
+
+            margin: 40px auto;
+
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h3 {
+            color: #172033;
+
+            margin-bottom: 10px;
+
+            font-size: 22px;
+        }
+
+        .description {
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .error {
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 12px;
+
+            border-radius: 6px;
+
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #dcfce7;
+
+            color: #166534;
+
+            padding: 12px;
+
+            border-radius: 6px;
+
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+
+            border: 2px dashed #cbd5e1;
+
+            border-radius: 10px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            background: #f8fafc;
+
+            margin-bottom: 25px;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+        .upload-box input {
+
+            margin-top: 15px;
+
+            font-size: 14px;
+
+        }
+
+        .format-title {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            color: #172033;
+
+            margin-bottom: 12px;
+
+        }
+
+        .table-wrapper {
+
+            overflow-x: auto;
+
+            margin-bottom: 25px;
+
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+        }
+
+        th {
+
+            background: #172033;
+
+            color: white;
+
+            padding: 12px;
+
+            font-size: 12px;
+
+            text-align: left;
+
+        }
+
+        td {
+
+            padding: 12px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            font-size: 12px;
+
+        }
+
+        .note {
+
+            background: #eff6ff;
+
+            color: #1e40af;
+
+            padding: 14px;
+
+            border-radius: 7px;
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+
+            line-height: 1.6;
+
+        }
+
+        .buttons {
+
+            display: flex;
+
+            gap: 10px;
+
+        }
+
+        .import-btn {
+
+            flex: 1;
+
+            border: none;
+
+            background: #059669;
+
+            color: white;
+
+            padding: 13px;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        .import-btn:hover {
+
+            background: #047857;
+
+        }
+
+        .cancel-btn {
+
+            flex: 1;
+
+            background: #64748b;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px;
+
+            border-radius: 7px;
+
+            text-align: center;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+        }
+
+        .cancel-btn:hover {
+
+            background: #475569;
+
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h2>
+        PaperCheck - Import Subjects
+    </h2>
+
+    <a
+        href="{% url 'subjects' %}"
+        class="back-btn"
+    >
+        ← Back
+    </a>
+
+</div>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h3>
+            📥 Import Subjects from Excel
+        </h3>
+
+        <p class="description">
+            Upload an Excel file to add multiple subjects at once.
+        </p>
+
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+                    📊
+                </div>
+
+                <strong>
+                    Select Excel File
+                </strong>
+
+                <br>
+
+                <input
+                    type="file"
+                    name="file"
+                    accept=".xlsx,.xls"
+                    required
+                >
+
+            </div>
+
+
+            <div class="format-title">
+                Excel Format
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>name</th>
+
+                            <th>code</th>
+
+                            <th>course_type</th>
+
+                            <th>department</th>
+
+                            <th>semester</th>
+
+                            <th>max_marks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Python Programming
+                            </td>
+
+                            <td>
+                                BCA301
+                            </td>
+
+                            <td>
+                                UG
+                            </td>
+
+                            <td>
+                                Computer Science
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+                                100
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Advanced Java
+                            </td>
+
+                            <td>
+                                BCA302
+                            </td>
+
+                            <td>
+                                UG
+                            </td>
+
+                            <td>
+                                Computer Science
+                            </td>
+
+                            <td>
+                                5
+                            </td>
+
+                            <td>
+                                100
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Data Analytics
+                            </td>
+
+                            <td>
+                                MCA401
+                            </td>
+
+                            <td>
+                                PG
+                            </td>
+
+                            <td>
+                                Computer Science
+                            </td>
+
+                            <td>
+                                1
+                            </td>
+
+                            <td>
+                                100
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="note">
+
+                <strong>Important:</strong>
+
+                <br>
+
+                • Column names Excel mein exactly same hone chahiye.
+
+                <br>
+
+                • UG ke liye Semester 1–6 allowed hai.
+
+                <br>
+
+                • PG ke liye Semester 1–4 allowed hai.
+
+                <br>
+
+                • Department Excel mein existing Department ke
+                <strong>name</strong> se match hoga.
+
+                <br>
+
+                • Duplicate Subject Code automatically skip hoga.
+
+                <br>
+
+                • Invalid records automatically skip honge.
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="import-btn"
+                >
+
+                    📥 Import Subjects
+
+                </button>
+
+
+                <a
+                    href="{% url 'subjects' %}"
+                    class="cancel-btn"
+                >
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
+```

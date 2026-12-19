@@ -1,0 +1,1499 @@
+```html
+{% load static %}
+
+<!-- =========================================================
+     PAPERCHECK CONSTANT ADMIN SIDEBAR
+
+     Use this file on:
+     Dashboard
+     Departments
+     Subjects
+     Teachers
+     Subject Requests
+     Papers
+     Allocations
+     Verification
+     Allowances
+     Payments
+========================================================= -->
+
+<style>
+
+    /* =========================================================
+       SIDEBAR VARIABLES
+    ========================================================= */
+
+    :root {
+        --pc-sidebar-width: 270px;
+
+        --pc-sidebar-bg: #10142b;
+        --pc-sidebar-bg-2: #171b3a;
+
+        --pc-sidebar-text: #b8c1df;
+        --pc-sidebar-muted: #818bad;
+
+        --pc-sidebar-active-1: #6366f1;
+        --pc-sidebar-active-2: #7c3aed;
+
+        --pc-sidebar-border: rgba(255,255,255,.07);
+
+        --pc-sidebar-hover: rgba(255,255,255,.06);
+    }
+
+
+    /* =========================================================
+       SIDEBAR
+    ========================================================= */
+
+    .pc-sidebar {
+
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: var(--pc-sidebar-width);
+        height: 100vh;
+
+        z-index: 9999;
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 20px 14px;
+
+        color: white;
+
+        background:
+            linear-gradient(
+                180deg,
+                #10142b 0%,
+                #151936 48%,
+                #211f55 100%
+            );
+
+        border-right:
+            1px solid
+            rgba(255,255,255,.06);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        box-sizing: border-box;
+
+        /* IMPORTANT:
+           Desktop sidebar does NOT move/change */
+        transform: translateX(0);
+
+        transition:
+            transform .25s ease;
+    }
+
+
+    /* =========================================================
+       SIDEBAR SCROLLBAR
+    ========================================================= */
+
+    .pc-sidebar::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .pc-sidebar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .pc-sidebar::-webkit-scrollbar-thumb {
+
+        background:
+            rgba(255,255,255,.15);
+
+        border-radius: 20px;
+    }
+
+    .pc-sidebar::-webkit-scrollbar-thumb:hover {
+
+        background:
+            rgba(255,255,255,.25);
+    }
+
+
+    /* =========================================================
+       BRAND
+    ========================================================= */
+
+    .pc-sidebar-brand {
+
+        display: flex;
+        align-items: center;
+
+        gap: 12px;
+
+        padding:
+            4px 9px 21px;
+
+        margin-bottom: 4px;
+
+        border-bottom:
+            1px solid
+            var(--pc-sidebar-border);
+
+        flex-shrink: 0;
+    }
+
+
+    .pc-brand-icon {
+
+        width: 46px;
+        height: 46px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 14px;
+
+        color: white;
+
+        font-size: 21px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #6366f1,
+                #8b5cf6
+            );
+
+        box-shadow:
+            0 10px 25px
+            rgba(99,102,241,.28);
+    }
+
+
+    .pc-brand-text h2 {
+
+        margin: 0;
+
+        color: white;
+
+        font-size: 20px;
+
+        font-weight: 800;
+
+        line-height: 1.1;
+
+        letter-spacing: -.7px;
+    }
+
+
+    .pc-brand-text span {
+
+        display: block;
+
+        margin-top: 5px;
+
+        color: #a5b4fc;
+
+        font-size: 9px;
+
+        font-weight: 600;
+
+        letter-spacing: 1.4px;
+
+        text-transform: uppercase;
+    }
+
+
+    /* =========================================================
+       NAV SECTION TITLE
+    ========================================================= */
+
+    .pc-nav-title {
+
+        padding:
+            20px 12px 8px;
+
+        color:
+            var(--pc-sidebar-muted);
+
+        font-size: 9px;
+
+        font-weight: 800;
+
+        letter-spacing: 1.5px;
+
+        text-transform: uppercase;
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+
+    .pc-nav {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 3px;
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       NAV LINK
+    ========================================================= */
+
+    .pc-nav-link {
+
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+
+        width: 100%;
+
+        min-height: 44px;
+
+        padding:
+            10px 12px;
+
+        gap: 12px;
+
+        border-radius: 11px;
+
+        color:
+            var(--pc-sidebar-text);
+
+        background: transparent;
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        text-decoration: none;
+
+        box-sizing: border-box;
+
+        transition:
+            background .2s ease,
+            color .2s ease,
+            transform .2s ease;
+    }
+
+
+    /* =========================================================
+       ICON
+    ========================================================= */
+
+    .pc-nav-link > i {
+
+        width: 21px;
+
+        flex-shrink: 0;
+
+        text-align: center;
+
+        color: #929bc4;
+
+        font-size: 15px;
+
+        transition:
+            color .2s ease;
+    }
+
+
+    /* =========================================================
+       LINK TEXT
+    ========================================================= */
+
+    .pc-nav-link span {
+
+        flex: 1;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+
+
+    /* =========================================================
+       HOVER
+    ========================================================= */
+
+    .pc-nav-link:hover {
+
+        color: white;
+
+        background:
+            var(--pc-sidebar-hover);
+
+        transform:
+            translateX(2px);
+    }
+
+
+    .pc-nav-link:hover > i {
+
+        color:
+            #c4b5fd;
+    }
+
+
+    /* =========================================================
+       ACTIVE MENU
+
+       JS automatically adds .pc-active
+       according to current page URL
+    ========================================================= */
+
+    .pc-nav-link.pc-active {
+
+        color: white;
+
+        background:
+            linear-gradient(
+                135deg,
+                var(--pc-sidebar-active-1),
+                var(--pc-sidebar-active-2)
+            );
+
+        box-shadow:
+            0 8px 22px
+            rgba(99,102,241,.24);
+    }
+
+
+    .pc-nav-link.pc-active > i {
+
+        color: white;
+    }
+
+
+    /* Active left line */
+
+    .pc-nav-link.pc-active::before {
+
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+
+        top: 9px;
+
+        bottom: 9px;
+
+        width: 3px;
+
+        border-radius:
+            0 5px 5px 0;
+
+        background: white;
+    }
+
+
+    /* =========================================================
+       ACTIVE ARROW
+    ========================================================= */
+
+    .pc-active-arrow {
+
+        display: none;
+
+        font-size: 9px;
+
+        color: rgba(255,255,255,.8);
+    }
+
+
+    .pc-nav-link.pc-active .pc-active-arrow {
+
+        display: block;
+    }
+
+
+    /* =========================================================
+       SIDEBAR BOTTOM
+    ========================================================= */
+
+    .pc-sidebar-bottom {
+
+        margin-top: auto;
+
+        padding-top: 18px;
+
+        border-top:
+            1px solid
+            var(--pc-sidebar-border);
+
+        flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       ADMIN INFO
+    ========================================================= */
+
+    .pc-admin-mini {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding:
+            10px 9px 13px;
+
+        margin-bottom: 7px;
+    }
+
+
+    .pc-admin-avatar {
+
+        width: 34px;
+        height: 34px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 10px;
+
+        color: white;
+
+        background:
+            linear-gradient(
+                135deg,
+                #6366f1,
+                #8b5cf6
+            );
+
+        font-size: 13px;
+    }
+
+
+    .pc-admin-mini strong {
+
+        display: block;
+
+        color: #eef2ff;
+
+        font-size: 10px;
+
+        font-weight: 700;
+    }
+
+
+    .pc-admin-mini small {
+
+        display: block;
+
+        margin-top: 2px;
+
+        color: #858eb5;
+
+        font-size: 8px;
+    }
+
+
+    /* =========================================================
+       LOGOUT
+    ========================================================= */
+
+    .pc-logout {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        width: 100%;
+
+        min-height: 43px;
+
+        padding:
+            10px 13px;
+
+        border-radius: 11px;
+
+        color: #fca5a5;
+
+        background:
+            rgba(239,68,68,.08);
+
+        font-size: 12px;
+
+        font-weight: 600;
+
+        text-decoration: none;
+
+        box-sizing: border-box;
+
+        transition:
+            background .2s ease,
+            color .2s ease;
+    }
+
+
+    .pc-logout i {
+
+        width: 20px;
+
+        text-align: center;
+
+        font-size: 14px;
+    }
+
+
+    .pc-logout:hover {
+
+        color: white;
+
+        background:
+            rgba(239,68,68,.18);
+    }
+
+
+    /* =========================================================
+       MOBILE OVERLAY
+    ========================================================= */
+
+    .pc-sidebar-overlay {
+
+        display: none;
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 9998;
+
+        background:
+            rgba(15,23,42,.55);
+
+        backdrop-filter:
+            blur(3px);
+    }
+
+
+    .pc-sidebar-overlay.pc-show {
+
+        display: block;
+    }
+
+
+    /* =========================================================
+       MOBILE MENU BUTTON
+    ========================================================= */
+
+    .pc-sidebar-mobile-btn {
+
+        display: none;
+
+        width: 42px;
+        height: 42px;
+
+        border: 0;
+
+        border-radius: 11px;
+
+        color: white;
+
+        background:
+            linear-gradient(
+                135deg,
+                #6366f1,
+                #7c3aed
+            );
+
+        font-size: 17px;
+
+        cursor: pointer;
+
+        box-shadow:
+            0 6px 16px
+            rgba(99,102,241,.2);
+    }
+
+
+    /* =========================================================
+       MAIN CONTENT HELPER
+
+       Add class "pc-main-content" to page main.
+    ========================================================= */
+
+    .pc-main-content {
+
+        margin-left:
+            var(--pc-sidebar-width);
+
+        min-height: 100vh;
+
+        width:
+            calc(
+                100% - var(--pc-sidebar-width)
+            );
+
+        box-sizing: border-box;
+    }
+
+
+    /* =========================================================
+       DESKTOP
+
+       Sidebar remains CONSTANT.
+    ========================================================= */
+
+    @media (min-width: 901px) {
+
+        .pc-sidebar {
+
+            transform:
+                translateX(0) !important;
+        }
+
+        .pc-sidebar-overlay {
+
+            display: none !important;
+        }
+
+    }
+
+
+    /* =========================================================
+       TABLET / MOBILE
+    ========================================================= */
+
+    @media (max-width: 900px) {
+
+        .pc-sidebar {
+
+            transform:
+                translateX(-100%);
+        }
+
+
+        .pc-sidebar.pc-open {
+
+            transform:
+                translateX(0);
+        }
+
+
+        .pc-sidebar-mobile-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .pc-main-content {
+
+            margin-left: 0;
+
+            width: 100%;
+        }
+
+    }
+
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 600px) {
+
+        .pc-sidebar {
+
+            width: 265px;
+        }
+
+    }
+
+
+    /* =========================================================
+       PRINT
+    ========================================================= */
+
+    @media print {
+
+        .pc-sidebar,
+        .pc-sidebar-overlay,
+        .pc-sidebar-mobile-btn {
+
+            display: none !important;
+        }
+
+
+        .pc-main-content {
+
+            margin-left: 0 !important;
+
+            width: 100% !important;
+        }
+
+    }
+
+</style>
+
+
+<!-- =========================================================
+     MOBILE OVERLAY
+========================================================= -->
+
+<div
+    class="pc-sidebar-overlay"
+    id="pcSidebarOverlay"
+    onclick="PaperCheckSidebar.toggle()">
+</div>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside
+    class="pc-sidebar"
+    id="pcSidebar">
+
+
+    <!-- =====================================================
+         BRAND
+    ====================================================== -->
+
+    <div class="pc-sidebar-brand">
+
+        <div class="pc-brand-icon">
+
+            <i class="fas fa-graduation-cap"></i>
+
+        </div>
+
+
+        <div class="pc-brand-text">
+
+            <h2>
+                PaperCheck
+            </h2>
+
+            <span>
+                College Management
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN MENU
+    ====================================================== -->
+
+    <div class="pc-nav-title">
+        Main Menu
+    </div>
+
+
+    <nav class="pc-nav">
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="pc-nav-link"
+            data-page="dashboard">
+
+            <i class="fas fa-chart-pie"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- DEPARTMENTS -->
+
+        <a
+            href="{% url 'departments' %}"
+            class="pc-nav-link"
+            data-page="departments">
+
+            <i class="fas fa-building"></i>
+
+            <span>
+                Departments
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- SUBJECTS -->
+
+        <a
+            href="{% url 'subjects' %}"
+            class="pc-nav-link"
+            data-page="subjects">
+
+            <i class="fas fa-book-open"></i>
+
+            <span>
+                Subjects
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- TEACHERS -->
+
+        <a
+            href="{% url 'teachers' %}"
+            class="pc-nav-link"
+            data-page="teachers">
+
+            <i class="fas fa-chalkboard-teacher"></i>
+
+            <span>
+                Teachers
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- SUBJECT REQUESTS -->
+
+        <a
+            href="{% url 'subject_requests' %}"
+            class="pc-nav-link"
+            data-page="subject_requests">
+
+            <i class="fas fa-inbox"></i>
+
+            <span>
+                Subject Requests
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         EXAMINATION
+    ====================================================== -->
+
+    <div class="pc-nav-title">
+        Examination
+    </div>
+
+
+    <nav class="pc-nav">
+
+
+        <!-- PAPERS -->
+
+        <a
+            href="{% url 'papers' %}"
+            class="pc-nav-link"
+            data-page="papers">
+
+            <i class="fas fa-file-alt"></i>
+
+            <span>
+                Papers
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- ALLOCATIONS -->
+
+        <a
+            href="{% url 'allocations' %}"
+            class="pc-nav-link"
+            data-page="allocations">
+
+            <i class="fas fa-tasks"></i>
+
+            <span>
+                Allocations
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- VERIFICATION -->
+
+        <a
+            href="{% url 'verification' %}"
+            class="pc-nav-link"
+            data-page="verification">
+
+            <i class="fas fa-check-double"></i>
+
+            <span>
+                Verification
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         FINANCE
+    ====================================================== -->
+
+    <div class="pc-nav-title">
+        Finance
+    </div>
+
+
+    <nav class="pc-nav">
+
+
+        <!-- ALLOWANCES -->
+
+        <a
+            href="{% url 'allowances' %}"
+            class="pc-nav-link"
+            data-page="allowances">
+
+            <i class="fas fa-wallet"></i>
+
+            <span>
+                Allowances
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+
+        <!-- PAYMENTS -->
+
+        <a
+            href="{% url 'payments' %}"
+            class="pc-nav-link"
+            data-page="payments">
+
+            <i class="fas fa-receipt"></i>
+
+            <span>
+                Payments
+            </span>
+
+            <i class="fas fa-chevron-right pc-active-arrow"></i>
+
+        </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         SIDEBAR BOTTOM
+    ====================================================== -->
+
+    <div class="pc-sidebar-bottom">
+
+
+        <!-- ADMIN -->
+
+        <div class="pc-admin-mini">
+
+            <div class="pc-admin-avatar">
+
+                <i class="fas fa-user-shield"></i>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <small>
+                    PaperCheck Admin
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a
+            href="{% url 'admin_logout' %}"
+            class="pc-logout">
+
+            <i class="fas fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     SIDEBAR JAVASCRIPT
+========================================================= -->
+
+<script>
+
+(function () {
+
+    "use strict";
+
+
+    window.PaperCheckSidebar = {
+
+
+        /* =====================================================
+           TOGGLE MOBILE SIDEBAR
+        ====================================================== */
+
+        toggle: function () {
+
+            const sidebar =
+                document.getElementById(
+                    "pcSidebar"
+                );
+
+            const overlay =
+                document.getElementById(
+                    "pcSidebarOverlay"
+                );
+
+
+            if (!sidebar || !overlay) {
+                return;
+            }
+
+
+            sidebar.classList.toggle(
+                "pc-open"
+            );
+
+            overlay.classList.toggle(
+                "pc-show"
+            );
+
+        },
+
+
+        /* =====================================================
+           CLOSE MOBILE SIDEBAR
+        ====================================================== */
+
+        close: function () {
+
+            const sidebar =
+                document.getElementById(
+                    "pcSidebar"
+                );
+
+            const overlay =
+                document.getElementById(
+                    "pcSidebarOverlay"
+                );
+
+
+            if (sidebar) {
+
+                sidebar.classList.remove(
+                    "pc-open"
+                );
+
+            }
+
+
+            if (overlay) {
+
+                overlay.classList.remove(
+                    "pc-show"
+                );
+
+            }
+
+        },
+
+
+        /* =====================================================
+           SET ACTIVE MENU
+        ====================================================== */
+
+        setActive: function () {
+
+            const links =
+                document.querySelectorAll(
+                    ".pc-nav-link"
+                );
+
+
+            if (!links.length) {
+                return;
+            }
+
+
+            let currentPath =
+                window.location.pathname;
+
+
+            /* Remove trailing slash */
+
+            if (
+                currentPath.length > 1 &&
+                currentPath.endsWith("/")
+            ) {
+
+                currentPath =
+                    currentPath.slice(0, -1);
+
+            }
+
+
+            links.forEach(function (link) {
+
+                link.classList.remove(
+                    "pc-active"
+                );
+
+            });
+
+
+            /* =================================================
+               Exact URL matching
+            ================================================= */
+
+            links.forEach(function (link) {
+
+                try {
+
+                    const linkUrl =
+                        new URL(
+                            link.href,
+                            window.location.origin
+                        );
+
+                    let linkPath =
+                        linkUrl.pathname;
+
+
+                    if (
+                        linkPath.length > 1 &&
+                        linkPath.endsWith("/")
+                    ) {
+
+                        linkPath =
+                            linkPath.slice(0, -1);
+
+                    }
+
+
+                    if (
+                        linkPath === currentPath
+                    ) {
+
+                        link.classList.add(
+                            "pc-active"
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(
+                        "PaperCheck sidebar URL error:",
+                        error
+                    );
+
+                }
+
+            });
+
+
+            /* =================================================
+               Special handling for child pages
+
+               Example:
+               /departments/9/edit/
+               should keep Departments active.
+            ================================================= */
+
+            if (
+                currentPath.startsWith(
+                    "/departments/"
+                )
+            ) {
+
+                this.activateByName(
+                    "departments"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/subjects/"
+                )
+            ) {
+
+                this.activateByName(
+                    "subjects"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/teachers/"
+                )
+            ) {
+
+                this.activateByName(
+                    "teachers"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/papers/"
+                )
+            ) {
+
+                this.activateByName(
+                    "papers"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/allocations/"
+                )
+            ) {
+
+                this.activateByName(
+                    "allocations"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/verification/"
+                )
+            ) {
+
+                this.activateByName(
+                    "verification"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/allowances/"
+                )
+            ) {
+
+                this.activateByName(
+                    "allowances"
+                );
+
+            }
+
+
+            if (
+                currentPath.startsWith(
+                    "/payments/"
+                )
+            ) {
+
+                this.activateByName(
+                    "payments"
+                );
+
+            }
+
+        },
+
+
+        /* =====================================================
+           ACTIVATE BY DATA-PAGE
+        ====================================================== */
+
+        activateByName: function (pageName) {
+
+            const link =
+                document.querySelector(
+                    '.pc-nav-link[data-page="' +
+                    pageName +
+                    '"]'
+                );
+
+
+            if (link) {
+
+                document
+                    .querySelectorAll(
+                        ".pc-nav-link"
+                    )
+                    .forEach(function (item) {
+
+                        item.classList.remove(
+                            "pc-active"
+                        );
+
+                    });
+
+
+                link.classList.add(
+                    "pc-active"
+                );
+
+            }
+
+        }
+
+    };
+
+
+    /* =========================================================
+       INITIALIZE
+    ========================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            PaperCheckSidebar.setActive();
+
+
+            /* =================================================
+               CLOSE AFTER MOBILE NAVIGATION
+            ================================================= */
+
+            document
+                .querySelectorAll(
+                    ".pc-nav-link"
+                )
+                .forEach(function (link) {
+
+                    link.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                window.innerWidth <= 900
+                            ) {
+
+                                PaperCheckSidebar.close();
+
+                            }
+
+                        }
+                    );
+
+                });
+
+        }
+    );
+
+
+    /* =========================================================
+       ESCAPE KEY
+    ========================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                PaperCheckSidebar.close();
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       RESIZE
+
+       When moving from mobile to desktop,
+       sidebar is automatically normalized.
+    ========================================================= */
+
+    window.addEventListener(
+        "resize",
+        function () {
+
+            if (
+                window.innerWidth > 900
+            ) {
+
+                PaperCheckSidebar.close();
+
+            }
+
+        }
+    );
+
+
+})();
+
+</script>
+```

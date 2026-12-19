@@ -1,0 +1,2110 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PaperCheck | Subject Requests</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f5f8ff;
+            color: #172033;
+        }
+
+
+        /* =====================================================
+           LAYOUT
+        ===================================================== */
+
+        .layout {
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 255px;
+
+            background: #ffffff;
+
+            border-right: 1px solid #e3e9f5;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+        }
+
+
+        /* =====================================================
+           SIDEBAR LOGO
+        ===================================================== */
+
+        .brand {
+            height: 88px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 20px;
+
+            border-bottom: 1px solid #e8edf5;
+        }
+
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 11px;
+
+            background: #2463eb;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+            font-weight: 700;
+
+            margin-right: 12px;
+
+            box-shadow: 0 5px 14px rgba(36, 99, 235, 0.25);
+        }
+
+
+        .brand-text h2 {
+            color: #1f5ddd;
+
+            font-size: 18px;
+
+            line-height: 1.2;
+
+            font-weight: 700;
+        }
+
+
+        .brand-text p {
+            color: #60708a;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           SIDEBAR MENU
+        ===================================================== */
+
+        .sidebar-menu {
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 20px 14px 15px;
+        }
+
+
+        .menu-heading {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #91a0b8;
+
+            letter-spacing: 1.5px;
+
+            margin: 10px 16px 9px;
+
+            text-transform: uppercase;
+        }
+
+
+        .menu-link {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            min-height: 45px;
+
+            padding: 10px 15px;
+
+            margin-bottom: 3px;
+
+            text-decoration: none;
+
+            color: #52647f;
+
+            border-radius: 11px;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .menu-link:hover {
+            background: #f1f5fc;
+
+            color: #1f5ddd;
+        }
+
+
+        .menu-link.active {
+            background: #edf4ff;
+
+            color: #1f5ddd;
+
+            font-weight: 700;
+        }
+
+
+        .menu-link.active::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 3px;
+
+            background: #2463eb;
+
+            border-radius: 0 5px 5px 0;
+        }
+
+
+        .menu-icon {
+            width: 21px;
+
+            text-align: center;
+
+            font-size: 16px;
+        }
+
+
+        .menu-text {
+            flex: 1;
+        }
+
+
+        /* =====================================================
+           SIDEBAR BOTTOM
+        ===================================================== */
+
+        .sidebar-bottom {
+            border-top: 1px solid #e3e9f5;
+
+            padding: 14px;
+        }
+
+
+        .admin-card {
+            background: #f3f7ff;
+
+            border-radius: 12px;
+
+            padding: 10px 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+
+            background: #dce9ff;
+
+            color: #2463eb;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-right: 10px;
+        }
+
+
+        .admin-details {
+            min-width: 0;
+        }
+
+
+        .admin-details strong {
+            display: block;
+
+            font-size: 12px;
+
+            color: #172033;
+
+            white-space: nowrap;
+        }
+
+
+        .admin-details span {
+            display: block;
+
+            font-size: 10px;
+
+            color: #75849b;
+
+            margin-top: 3px;
+        }
+
+
+        .logout-link {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            width: 100%;
+
+            padding: 11px;
+
+            border-radius: 10px;
+
+            background: #fff3f3;
+
+            color: #dc2626;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            border: 1px solid #ffe0e0;
+
+            transition: 0.2s;
+        }
+
+
+        .logout-link:hover {
+            background: #ffe8e8;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+            margin-left: 255px;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+
+        .topbar {
+            height: 72px;
+
+            background: white;
+
+            border-bottom: 1px solid #e3e9f5;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+        }
+
+
+        .topbar-left h1 {
+            font-size: 22px;
+
+            color: #172033;
+
+            margin-bottom: 3px;
+        }
+
+
+        .topbar-left p {
+            font-size: 12px;
+
+            color: #73829a;
+        }
+
+
+        .topbar-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .date-box {
+            background: #f2f6ff;
+
+            border: 1px solid #dbe7ff;
+
+            color: #1f5ddd;
+
+            padding: 10px 15px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .top-admin {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding-left: 15px;
+
+            border-left: 1px solid #e3e9f5;
+        }
+
+
+        .top-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #2463eb;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 700;
+        }
+
+
+        .top-admin-text strong {
+            display: block;
+
+            font-size: 12px;
+
+            color: #172033;
+        }
+
+
+        .online {
+            font-size: 10px;
+
+            color: #16a34a;
+
+            margin-top: 2px;
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            padding: 28px 30px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+        }
+
+
+        .page-title h2 {
+            font-size: 22px;
+
+            color: #172033;
+
+            margin-bottom: 5px;
+        }
+
+
+        .page-title p {
+            font-size: 13px;
+
+            color: #718096;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .message {
+            padding: 13px 16px;
+
+            border-radius: 9px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+        }
+
+
+        .message.success {
+            background: #ecfdf3;
+
+            color: #15803d;
+
+            border: 1px solid #bbf7d0;
+        }
+
+
+        .message.error {
+            background: #fff1f2;
+
+            color: #b91c1c;
+
+            border: 1px solid #fecdd3;
+        }
+
+
+        .message.warning {
+            background: #fffbeb;
+
+            color: #92400e;
+
+            border: 1px solid #fde68a;
+        }
+
+
+        .message.info {
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            border: 1px solid #bfdbfe;
+        }
+
+
+        /* =====================================================
+           INFO CARD
+        ===================================================== */
+
+        .info-box {
+            background: #ffffff;
+
+            border: 1px solid #e0e8f5;
+
+            border-left: 4px solid #2463eb;
+
+            border-radius: 10px;
+
+            padding: 17px 19px;
+
+            margin-bottom: 20px;
+
+            color: #60708a;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            box-shadow: 0 3px 12px rgba(20, 40, 80, 0.04);
+        }
+
+
+        .info-box strong {
+            display: block;
+
+            color: #172033;
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+
+        /* =====================================================
+           FILTER CARD
+        ===================================================== */
+
+        .filter-card {
+            background: white;
+
+            border: 1px solid #e0e7f2;
+
+            border-radius: 11px;
+
+            padding: 18px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            box-shadow: 0 3px 12px rgba(20, 40, 80, 0.04);
+        }
+
+
+        .filter-card input,
+        .filter-card select {
+            height: 42px;
+
+            padding: 0 13px;
+
+            border: 1px solid #d8e0ec;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background: white;
+
+            color: #34445c;
+
+            font-size: 13px;
+        }
+
+
+        .filter-card input {
+            flex: 1;
+
+            min-width: 280px;
+        }
+
+
+        .filter-card select {
+            min-width: 165px;
+        }
+
+
+        .filter-card input:focus,
+        .filter-card select:focus {
+            border-color: #2463eb;
+
+            box-shadow: 0 0 0 3px rgba(36, 99, 235, 0.09);
+        }
+
+
+        /* =====================================================
+           TABLE CARD
+        ===================================================== */
+
+        .table-card {
+            background: white;
+
+            border: 1px solid #e0e7f2;
+
+            border-radius: 11px;
+
+            overflow: hidden;
+
+            box-shadow: 0 3px 12px rgba(20, 40, 80, 0.04);
+        }
+
+
+        .table-header {
+            padding: 18px 20px;
+
+            border-bottom: 1px solid #e8edf5;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .table-header h3 {
+            font-size: 15px;
+
+            color: #172033;
+        }
+
+
+        .request-count {
+            background: #edf4ff;
+
+            color: #2463eb;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+
+            min-width: 1050px;
+
+            border-collapse: collapse;
+        }
+
+
+        th {
+            background: #f8faff;
+
+            color: #61718a;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-align: left;
+
+            padding: 14px 15px;
+
+            border-bottom: 1px solid #e5eaf2;
+
+            white-space: nowrap;
+        }
+
+
+        td {
+            padding: 14px 15px;
+
+            border-bottom: 1px solid #edf1f6;
+
+            font-size: 12px;
+
+            color: #3f4d63;
+
+            vertical-align: middle;
+        }
+
+
+        tbody tr:hover td {
+            background: #fbfcff;
+        }
+
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        .teacher-name,
+        .subject-name {
+            color: #172033;
+
+            font-weight: 600;
+        }
+
+
+        .small-text {
+            color: #8793a7;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           BADGES
+        ===================================================== */
+
+        .badge {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .badge-pending {
+            background: #fff7db;
+
+            color: #a16207;
+        }
+
+
+        .badge-approved {
+            background: #e8f8ee;
+
+            color: #15803d;
+        }
+
+
+        .badge-rejected {
+            background: #fff0f0;
+
+            color: #b91c1c;
+        }
+
+
+        .badge-ug {
+            background: #edf4ff;
+
+            color: #2463eb;
+        }
+
+
+        .badge-pg {
+            background: #f4edff;
+
+            color: #7141c1;
+        }
+
+
+        /* =====================================================
+           ACTIONS
+        ===================================================== */
+
+        .actions {
+            display: flex;
+
+            gap: 6px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .btn {
+            border: none;
+
+            border-radius: 6px;
+
+            padding: 7px 10px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .btn-approve {
+            background: #16a34a;
+
+            color: white;
+        }
+
+
+        .btn-approve:hover {
+            background: #15803d;
+        }
+
+
+        .btn-reject {
+            background: #dc2626;
+
+            color: white;
+        }
+
+
+        .btn-reject:hover {
+            background: #b91c1c;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty {
+            text-align: center;
+
+            padding: 65px 20px;
+
+            color: #7a879b;
+        }
+
+
+        .empty-icon {
+            font-size: 40px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .empty h3 {
+            font-size: 17px;
+
+            color: #34445c;
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty p {
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .sidebar {
+                width: 225px;
+            }
+
+            .main {
+                margin-left: 225px;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+            }
+
+
+            .sidebar-menu {
+                max-height: none;
+            }
+
+
+            .main {
+                margin-left: 0;
+            }
+
+
+            .topbar {
+                height: auto;
+
+                padding: 15px;
+
+                gap: 15px;
+
+                flex-wrap: wrap;
+            }
+
+
+            .content {
+                padding: 20px 15px;
+            }
+
+
+            .page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .topbar-right {
+                width: 100%;
+            }
+
+
+            .date-box {
+                flex: 1;
+
+                text-align: center;
+            }
+
+
+            .filter-card {
+                flex-direction: column;
+            }
+
+
+            .filter-card input,
+            .filter-card select {
+                width: 100%;
+
+                min-width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                P
+            </div>
+
+
+            <div class="brand-text">
+
+                <h2>
+                    Paper Evaluation
+                </h2>
+
+                <p>
+                    COLLEGE MANAGEMENT
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MENU -->
+
+        <div class="sidebar-menu">
+
+
+            <!-- MAIN MENU -->
+
+            <div class="menu-heading">
+                Main Menu
+            </div>
+
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    ▦
+                </span>
+
+                <span class="menu-text">
+                    Dashboard
+                </span>
+
+            </a>
+
+
+
+            <!-- ACADEMIC MANAGEMENT -->
+
+            <div class="menu-heading">
+                Academic Management
+            </div>
+
+
+            <a
+                href="{% url 'departments' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    🏢
+                </span>
+
+                <span class="menu-text">
+                    Departments
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'subjects' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    📚
+                </span>
+
+                <span class="menu-text">
+                    Subjects
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'subject_requests' %}"
+                class="menu-link active"
+            >
+
+                <span class="menu-icon">
+                    📥
+                </span>
+
+                <span class="menu-text">
+                    Subject Requests
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'teachers' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    👨‍🏫
+                </span>
+
+                <span class="menu-text">
+                    Teachers
+                </span>
+
+            </a>
+
+
+
+            <!-- PAPER MANAGEMENT -->
+
+            <div class="menu-heading">
+                Paper Management
+            </div>
+
+
+            <a
+                href="{% url 'papers' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    📄
+                </span>
+
+                <span class="menu-text">
+                    Question Papers
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'allocations' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    📋
+                </span>
+
+                <span class="menu-text">
+                    Paper Allocations
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'verification' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    ✓
+                </span>
+
+                <span class="menu-text">
+                    Verification
+                </span>
+
+            </a>
+
+
+
+            <!-- FINANCE MANAGEMENT -->
+
+            <div class="menu-heading">
+                Finance Management
+            </div>
+
+
+            <a
+                href="{% url 'allowances' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    💰
+                </span>
+
+                <span class="menu-text">
+                    Allowances
+                </span>
+
+            </a>
+
+
+            <a
+                href="{% url 'payments' %}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    💳
+                </span>
+
+                <span class="menu-text">
+                    Payments
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SIDEBAR BOTTOM
+        ================================================== -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="admin-card">
+
+                <div class="admin-avatar">
+                    A
+                </div>
+
+
+                <div class="admin-details">
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <span>
+                        System Admin
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="{% url 'admin_logout' %}"
+                class="logout-link"
+            >
+
+                ↪
+
+                Logout
+
+            </a>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+                <h1>
+                    Subject Requests
+                </h1>
+
+                <p>
+                    Review and manage teacher subject applications.
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <div class="date-box">
+
+                    📅
+
+                    <span id="currentDate">
+                        02 Oct 2026
+                    </span>
+
+                </div>
+
+
+                <div class="top-admin">
+
+                    <div class="top-avatar">
+                        A
+                    </div>
+
+
+                    <div class="top-admin-text">
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <span class="online">
+                            ● Online
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div class="page-title">
+
+                    <h2>
+                        Subject Requests
+                    </h2>
+
+                    <p>
+                        Review teacher requests for subject approval.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+
+            <!-- INFO -->
+
+            <div class="info-box">
+
+                <strong>
+                    Teacher Subject Approval Workflow
+                </strong>
+
+                Teacher Teacher Portal se subject ke liye
+                apply karega. Request yahan Admin ko dikhegi.
+                Admin approve karega to subject teacher ke
+                approved subjects mein add ho jayega.
+
+            </div>
+
+
+
+            <!-- FILTER -->
+
+            <div class="filter-card">
+
+
+                <input
+                    type="text"
+                    id="requestSearch"
+                    placeholder="Search teacher, subject or department..."
+                    onkeyup="filterRequests()"
+                >
+
+
+                <select
+                    id="statusFilter"
+                    onchange="filterRequests()"
+                >
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="approved">
+                        Approved
+                    </option>
+
+                    <option value="rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="courseFilter"
+                    onchange="filterRequests()"
+                >
+
+                    <option value="all">
+                        All Courses
+                    </option>
+
+                    <option value="ug">
+                        UG
+                    </option>
+
+                    <option value="pg">
+                        PG
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-card">
+
+
+                <div class="table-header">
+
+                    <h3>
+                        Teacher Subject Requests
+                    </h3>
+
+
+                    <span
+                        class="request-count"
+                        id="requestCount"
+                    >
+                        0 Requests
+                    </span>
+
+                </div>
+
+
+
+                {% if requests %}
+
+
+                    <div class="table-wrapper">
+
+
+                        <table id="requestsTable">
+
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        #
+                                    </th>
+
+                                    <th>
+                                        Teacher
+                                    </th>
+
+                                    <th>
+                                        Employee ID
+                                    </th>
+
+                                    <th>
+                                        Subject
+                                    </th>
+
+                                    <th>
+                                        Course
+                                    </th>
+
+                                    <th>
+                                        Semester
+                                    </th>
+
+                                    <th>
+                                        Department
+                                    </th>
+
+                                    <th>
+                                        Applied On
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                {% for request in requests %}
+
+
+                                    <tr
+                                        data-status="{{ request.status|lower }}"
+                                        data-course="{{ request.subject.course_type|lower }}"
+                                    >
+
+
+                                        <td>
+
+                                            {{ forloop.counter }}
+
+                                        </td>
+
+
+
+                                        <td>
+
+                                            <span class="teacher-name">
+
+                                                {{ request.teacher.name }}
+
+                                            </span>
+
+
+                                            {% if request.teacher.user %}
+
+                                                <span class="small-text">
+
+                                                    {{ request.teacher.user.username }}
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+
+                                        <td>
+
+                                            {{ request.teacher.employee_id }}
+
+                                        </td>
+
+
+
+                                        <td>
+
+                                            <span class="subject-name">
+
+                                                {{ request.subject.name }}
+
+                                            </span>
+
+
+                                            <span class="small-text">
+
+                                                {{ request.subject.code }}
+
+                                            </span>
+
+                                        </td>
+
+
+
+                                        <td>
+
+
+                                            {% if request.subject.course_type == "UG" %}
+
+                                                <span class="badge badge-ug">
+                                                    UG
+                                                </span>
+
+                                            {% elif request.subject.course_type == "PG" %}
+
+                                                <span class="badge badge-pg">
+                                                    PG
+                                                </span>
+
+                                            {% endif %}
+
+
+                                        </td>
+
+
+
+                                        <td>
+
+                                            Semester
+                                            {{ request.subject.semester }}
+
+                                        </td>
+
+
+
+                                        <td>
+
+
+                                            {% if request.subject.department %}
+
+                                                {{ request.subject.department.name }}
+
+                                            {% else %}
+
+                                                -
+
+                                            {% endif %}
+
+
+                                        </td>
+
+
+
+                                        <td>
+
+
+                                            {% if request.applied_at %}
+
+                                                {{ request.applied_at|date:"d M Y" }}
+
+                                            {% else %}
+
+                                                -
+
+                                            {% endif %}
+
+
+                                        </td>
+
+
+
+                                        <td>
+
+
+                                            {% if request.status == "PENDING" %}
+
+                                                <span class="badge badge-pending">
+                                                    Pending
+                                                </span>
+
+
+                                            {% elif request.status == "APPROVED" %}
+
+                                                <span class="badge badge-approved">
+                                                    Approved
+                                                </span>
+
+
+                                            {% elif request.status == "REJECTED" %}
+
+                                                <span class="badge badge-rejected">
+                                                    Rejected
+                                                </span>
+
+
+                                            {% else %}
+
+                                                <span class="badge">
+                                                    {{ request.status }}
+                                                </span>
+
+                                            {% endif %}
+
+
+                                        </td>
+
+
+
+                                        <td>
+
+
+                                            {% if request.status == "PENDING" %}
+
+
+                                                <div class="actions">
+
+
+                                                    <form
+                                                        method="POST"
+                                                        action="{% url 'approve_subject_request' request.id %}"
+                                                        style="display:inline;"
+                                                    >
+
+                                                        {% csrf_token %}
+
+
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-approve"
+                                                            onclick="return confirm('Approve this subject request?');"
+                                                        >
+
+                                                            ✓ Approve
+
+                                                        </button>
+
+                                                    </form>
+
+
+
+                                                    <form
+                                                        method="POST"
+                                                        action="{% url 'reject_subject_request' request.id %}"
+                                                        style="display:inline;"
+                                                    >
+
+                                                        {% csrf_token %}
+
+
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-reject"
+                                                            onclick="return confirm('Reject this subject request?');"
+                                                        >
+
+                                                            ✕ Reject
+
+                                                        </button>
+
+                                                    </form>
+
+
+                                                </div>
+
+
+                                            {% elif request.status == "APPROVED" %}
+
+                                                <span
+                                                    style="
+                                                        color:#15803d;
+                                                        font-size:11px;
+                                                        font-weight:600;
+                                                    "
+                                                >
+
+                                                    ✓ Approved
+
+                                                </span>
+
+
+                                            {% elif request.status == "REJECTED" %}
+
+                                                <span
+                                                    style="
+                                                        color:#b91c1c;
+                                                        font-size:11px;
+                                                        font-weight:600;
+                                                    "
+                                                >
+
+                                                    ✕ Rejected
+
+                                                </span>
+
+                                            {% endif %}
+
+
+                                        </td>
+
+
+                                    </tr>
+
+
+                                {% endfor %}
+
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty">
+
+                        <div class="empty-icon">
+                            📋
+                        </div>
+
+
+                        <h3>
+                            No Subject Requests
+                        </h3>
+
+
+                        <p>
+                            Abhi kisi teacher ne subject ke liye
+                            apply nahi kiya hai.
+                        </p>
+
+
+                        <p style="margin-top:10px;">
+
+                            Teacher Portal → Subjects →
+                            Select Subject → Apply
+
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       DATE
+    ===================================================== */
+
+    function updateDate() {
+
+        const dateElement =
+            document.getElementById("currentDate");
+
+        if (!dateElement) {
+            return;
+        }
+
+
+        const today = new Date();
+
+
+        const months = [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+        ];
+
+
+        const day =
+            String(today.getDate()).padStart(2, "0");
+
+
+        const month =
+            months[today.getMonth()];
+
+
+        const year =
+            today.getFullYear();
+
+
+        dateElement.innerText =
+            day + " " + month + " " + year;
+
+    }
+
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    function filterRequests() {
+
+
+        const searchInput =
+            document.getElementById("requestSearch");
+
+
+        const statusFilter =
+            document.getElementById("statusFilter");
+
+
+        const courseFilter =
+            document.getElementById("courseFilter");
+
+
+        const table =
+            document.getElementById("requestsTable");
+
+
+        if (!table) {
+            return;
+        }
+
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        const status =
+            statusFilter.value
+                .toLowerCase();
+
+
+        const course =
+            courseFilter.value
+                .toLowerCase();
+
+
+        const rows =
+            table
+                .querySelector("tbody")
+                .querySelectorAll("tr");
+
+
+        let visibleCount = 0;
+
+
+        rows.forEach(function(row) {
+
+
+            const rowText =
+                row.innerText.toLowerCase();
+
+
+            const rowStatus =
+                row.getAttribute("data-status");
+
+
+            const rowCourse =
+                row.getAttribute("data-course");
+
+
+            const searchMatch =
+                rowText.includes(search);
+
+
+            const statusMatch =
+                status === "all" ||
+                rowStatus === status;
+
+
+            const courseMatch =
+                course === "all" ||
+                rowCourse === course;
+
+
+            if (
+                searchMatch &&
+                statusMatch &&
+                courseMatch
+            ) {
+
+                row.style.display = "";
+
+                visibleCount++;
+
+            }
+
+            else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        const countElement =
+            document.getElementById("requestCount");
+
+
+        if (countElement) {
+
+            countElement.innerText =
+                visibleCount + " Requests";
+
+        }
+
+    }
+
+
+
+    /* =====================================================
+       PAGE LOAD
+    ===================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            updateDate();
+
+            filterRequests();
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
+```

@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Receipts - PaperCheck</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #172033;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            background: #334155;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #475569;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            color: #172033;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-left: 4px solid #2563eb;
+        }
+
+        .summary-card:nth-child(2) {
+            border-left-color: #16a34a;
+        }
+
+        .summary-card:nth-child(3) {
+            border-left-color: #9333ea;
+        }
+
+        .summary-card h4 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            color: #172033;
+            font-size: 27px;
+        }
+
+        .receipt-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            padding: 22px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-header h3 {
+            color: #172033;
+            font-size: 19px;
+        }
+
+        .section-header p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .receipt-list {
+            padding: 22px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .receipt-card {
+            border: 1px solid #dbe3ef;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .receipt-top {
+            background: #172033;
+            color: white;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .receipt-top h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .receipt-top p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .receipt-icon {
+            font-size: 28px;
+        }
+
+        .receipt-body {
+            padding: 20px;
+        }
+
+        .receipt-number {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .receipt-number span:first-child {
+            color: #64748b;
+        }
+
+        .receipt-number strong {
+            color: #172033;
+            overflow-wrap: anywhere;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 12px;
+            margin-bottom: 22px;
+        }
+
+        .detail label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail p {
+            color: #172033;
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .amount-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 9px;
+            padding: 17px;
+            margin-bottom: 18px;
+        }
+
+        .amount-box .amount-label {
+            color: #166534;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .amount-box h2 {
+            color: #166534;
+            font-size: 28px;
+        }
+
+        .calculation {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .approved {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .receipt-footer {
+            padding: 15px 20px;
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .receipt-footer small {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 55px 20px;
+            color: #64748b;
+        }
+
+        .empty .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            color: #172033;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 15px 18px;
+            border-radius: 9px;
+            margin-bottom: 25px;
+            color: #1e40af;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .receipt-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .header h2 {
+                font-size: 17px;
+            }
+
+            .container {
+                margin-top: 25px;
+                padding: 0 12px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .receipt-list {
+                padding: 12px;
+            }
+
+            .receipt-body {
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            .header,
+            .summary,
+            .section-header,
+            .receipt-footer,
+            .notice {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                margin: 0;
+                padding: 0;
+            }
+
+            .receipt-list {
+                display: block;
+                padding: 0;
+            }
+
+            .receipt-card {
+                margin-bottom: 20px;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h2>PaperCheck - Receipts</h2>
+
+    {% if request.user.is_superuser %}
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Admin Dashboard
+        </a>
+    {% else %}
+        <a href="{% url 'teacher_dashboard' %}" class="back-btn">
+            ← Teacher Dashboard
+        </a>
+    {% endif %}
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="page-title">
+
+        <h1>Payment Receipt History</h1>
+
+        <p>
+            View and download paper-checking allowance receipts.
+            All receipt records are maintained in PaperCheck.
+        </p>
+
+    </div>
+
+
+    <div class="notice">
+
+        <strong>Receipt Information:</strong>
+
+        Allowance is calculated at ₹6 per verified paper.
+        Each receipt displays the teacher's details, checked papers,
+        allowance amount, payment date and payment status.
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <h4>Total Receipts</h4>
+
+            <h2>{{ payments|length }}</h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h4>Rate Per Paper</h4>
+
+            <h2>₹6</h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <h4>Total Allowance</h4>
+
+            <h2>
+                ₹{{ total_amount|default:"0" }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECEIPT HISTORY -->
+
+    <div class="receipt-section">
+
+        <div class="section-header">
+
+            <div>
+                <h3>Receipt History</h3>
+
+                <p>
+                    All available allowance receipts and their status.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="receipt-list">
+
+            {% for payment in payments %}
+
+            <div class="receipt-card">
+
+                <!-- RECEIPT HEADER -->
+
+                <div class="receipt-top">
+
+                    <div>
+                        <h3>PaperCheck</h3>
+
+                        <p>Paper Checking Allowance Receipt</p>
+                    </div>
+
+                    <div class="receipt-icon">
+                        🧾
+                    </div>
+
+                </div>
+
+
+                <div class="receipt-body">
+
+                    <!-- RECEIPT NUMBER -->
+
+                    <div class="receipt-number">
+
+                        <span>Receipt Number</span>
+
+                        <strong>
+                            {% if payment.receipt_number %}
+                                {{ payment.receipt_number }}
+                            {% else %}
+                                PC-{{ payment.pk|stringformat:"06d" }}
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- TEACHER AND PAYMENT DETAILS -->
+
+                    <div class="details">
+
+                        <div class="detail">
+
+                            <label>Teacher Name</label>
+
+                            <p>
+                                {% if payment.teacher %}
+                                    {{ payment.teacher.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <label>Employee ID</label>
+
+                            <p>
+                                {% if payment.teacher %}
+                                    {{ payment.teacher.employee_id }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <label>Subject</label>
+
+                            <p>
+                                {% if payment.subject %}
+                                    {{ payment.subject.name }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <label>Checked Papers</label>
+
+                            <p>
+                                {% if payment.checked_papers != None %}
+                                    {{ payment.checked_papers }}
+                                {% elif payment.number_of_papers != None %}
+                                    {{ payment.number_of_papers }}
+                                {% elif payment.total_papers != None %}
+                                    {{ payment.total_papers }}
+                                {% else %}
+                                    0
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <label>Payment Date</label>
+
+                            <p>
+                                {% if payment.payment_date %}
+                                    {{ payment.payment_date|date:"d M Y" }}
+                                {% elif payment.date %}
+                                    {{ payment.date|date:"d M Y" }}
+                                {% elif payment.created_at %}
+                                    {{ payment.created_at|date:"d M Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <label>Payment Status</label>
+
+                            <p>
+
+                                {% if payment.status == "PAID" or payment.status == "paid" %}
+
+                                    <span class="status paid">
+                                        Paid
+                                    </span>
+
+                                {% elif payment.status == "APPROVED" or payment.status == "approved" %}
+
+                                    <span class="status approved">
+                                        Approved
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status pending">
+                                        {{ payment.status|default:"Pending" }}
+                                    </span>
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+
+                    <div class="amount-box">
+
+                        <div class="amount-label">
+                            Total Allowance Amount
+                        </div>
+
+                        <h2>
+
+                            {% if payment.amount != None %}
+                                ₹{{ payment.amount }}
+                            {% elif payment.total_amount != None %}
+                                ₹{{ payment.total_amount }}
+                            {% else %}
+                                ₹0
+                            {% endif %}
+
+                        </h2>
+
+                        <div class="calculation">
+                            Paper checking rate: ₹6 per paper
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOWNLOAD RECEIPT -->
+
+                <div class="receipt-footer">
+
+                    <small>
+                        PaperCheck Receipt #{{ payment.pk }}
+                    </small>
+
+                    <a
+                        href="{% url 'download_payment_receipt' payment.pk %}"
+                        class="download-btn">
+
+                        ⬇ Download Receipt PDF
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <div class="empty">
+
+                <div class="icon">🧾</div>
+
+                <h3>No Receipt Records Found</h3>
+
+                <p>
+                    No allowance receipts have been generated yet.
+                    Receipts will appear here after payment records
+                    are created in PaperCheck.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

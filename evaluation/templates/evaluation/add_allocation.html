@@ -1,0 +1,3128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allocate Papers | PaperCheck</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sidebar-width: 265px;
+            --sidebar-collapsed: 82px;
+
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #eef2ff;
+
+            --background: #f5f7fc;
+            --card: #ffffff;
+
+            --border: #e5e7eb;
+            --text: #1e293b;
+            --muted: #64748b;
+
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+
+            --sidebar-bg: #111827;
+            --sidebar-secondary: #1e1b4b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: var(--sidebar-width);
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(79, 70, 229, 0.22),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    180deg,
+                    #111827 0%,
+                    #111827 55%,
+                    #17134a 100%
+                );
+
+            color: white;
+
+            z-index: 1000;
+
+            display: flex;
+            flex-direction: column;
+
+            border-right: 1px solid rgba(255,255,255,0.06);
+
+            transition:
+                width 0.3s ease,
+                transform 0.3s ease;
+
+            overflow: hidden;
+        }
+
+
+        /* SIDEBAR BRAND */
+
+        .sidebar-brand {
+            min-height: 82px;
+
+            padding: 17px 18px;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .sidebar-logo {
+            width: 45px;
+            height: 45px;
+
+            flex-shrink: 0;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #3730a3
+                );
+
+            box-shadow:
+                0 7px 20px rgba(79,70,229,0.35);
+        }
+
+        .sidebar-brand-text {
+            min-width: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar-brand-text h2 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .sidebar-brand-text p {
+            color: #a5b4fc;
+            font-size: 10px;
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+
+
+        /* SIDEBAR NAV */
+
+        .sidebar-nav {
+            flex: 1;
+
+            padding: 18px 12px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+        }
+
+        .nav-section-title {
+            padding: 12px 13px 8px;
+
+            color: #64748b;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 1.1px;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-item {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            min-height: 46px;
+
+            padding: 10px 13px;
+
+            margin-bottom: 4px;
+
+            color: #cbd5e1;
+
+            border-radius: 11px;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.07);
+            color: white;
+            transform: translateX(2px);
+        }
+
+        .nav-item.active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79,70,229,0.95),
+                    rgba(55,48,163,0.95)
+                );
+
+            box-shadow:
+                0 6px 18px rgba(79,70,229,0.25);
+        }
+
+        .nav-item.active::before {
+            content: "";
+
+            position: absolute;
+
+            left: -12px;
+
+            width: 3px;
+            height: 24px;
+
+            background: #818cf8;
+
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-icon {
+            width: 23px;
+            height: 23px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+        .nav-text {
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            padding: 13px;
+
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 10px;
+
+            margin-bottom: 8px;
+
+            background: rgba(255,255,255,0.05);
+
+            border-radius: 11px;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #312e81;
+
+            font-size: 15px;
+        }
+
+        .admin-info {
+            min-width: 0;
+        }
+
+        .admin-info strong {
+            display: block;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+        .admin-info span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            margin-top: 2px;
+
+            white-space: nowrap;
+        }
+
+        .logout-btn {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 40px;
+
+            color: #fca5a5;
+
+            background: rgba(220,38,38,0.08);
+
+            border: 1px solid rgba(248,113,113,0.12);
+
+            border-radius: 10px;
+
+            font-family: inherit;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            color: white;
+            background: rgba(220,38,38,0.2);
+        }
+
+
+        /* =========================================================
+           TOP BAR
+        ========================================================= */
+
+        .main-area {
+            margin-left: var(--sidebar-width);
+
+            min-height: 100vh;
+
+            transition:
+                margin-left 0.3s ease;
+        }
+
+        .topbar {
+            height: 72px;
+
+            padding: 0 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: white;
+
+            border-bottom: 1px solid var(--border);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 900;
+
+            box-shadow: 0 3px 15px rgba(15,23,42,0.03);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            width: 40px;
+            height: 40px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            background: white;
+
+            color: #475569;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition: 0.2s;
+        }
+
+        .menu-toggle:hover {
+            color: var(--primary);
+            border-color: #c7d2fe;
+            background: #eef2ff;
+        }
+
+        .topbar-title h1 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .topbar-title p {
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 12px;
+
+            border-radius: 30px;
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            background: #10b981;
+
+            border-radius: 50%;
+
+            box-shadow: 0 0 0 4px rgba(16,185,129,0.12);
+        }
+
+
+        /* =========================================================
+           PAGE
+        ========================================================= */
+
+        .page-container {
+            max-width: 1450px;
+
+            margin: 0 auto;
+
+            padding: 30px 30px 50px;
+        }
+
+
+        /* BREADCRUMB */
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .heading-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            background: #eef2ff;
+            color: #4338ca;
+
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            margin-bottom: 11px;
+        }
+
+        .page-heading h1 {
+            font-size: 29px;
+            font-weight: 800;
+
+            color: #0f172a;
+
+            letter-spacing: -0.8px;
+
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           CONTENT GRID
+        ========================================================= */
+
+        .content-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                315px;
+
+            gap: 25px;
+
+            align-items: start;
+        }
+
+
+        /* =========================================================
+           FORM CARD
+        ========================================================= */
+
+        .form-card {
+            background: white;
+
+            border: 1px solid #e8edf5;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 35px rgba(15,23,42,0.05);
+
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 24px 28px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            display: flex;
+            align-items: center;
+
+            gap: 14px;
+        }
+
+        .card-header-icon {
+            width: 46px;
+            height: 46px;
+
+            border-radius: 13px;
+
+            background: #eef2ff;
+            color: var(--primary);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+        }
+
+        .card-header h3 {
+            font-size: 16px;
+            font-weight: 800;
+
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .form-body {
+            padding: 28px;
+        }
+
+
+        /* =========================================================
+           INFO
+        ========================================================= */
+
+        .info-box {
+            display: flex;
+
+            gap: 12px;
+
+            padding: 16px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #eff6ff,
+                    #eef2ff
+                );
+
+            border: 1px solid #dbeafe;
+
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-box strong {
+            display: block;
+
+            color: #3730a3;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+        }
+
+        .info-box p {
+            color: #475569;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .section-label {
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            margin-bottom: 19px;
+
+            color: #1e293b;
+        }
+
+        .section-number {
+            width: 26px;
+            height: 26px;
+
+            border-radius: 8px;
+
+            background: #eef2ff;
+
+            color: var(--primary);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 9px;
+
+            color: #334155;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 3px;
+        }
+
+        .optional {
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            font-weight: 500;
+
+            margin-left: 4px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 16px;
+
+            pointer-events: none;
+        }
+
+        select,
+        input {
+            width: 100%;
+
+            min-height: 50px;
+
+            padding: 13px 14px;
+
+            border: 1px solid #dce3ed;
+
+            border-radius: 10px;
+
+            background: white;
+
+            color: #1e293b;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            font-weight: 500;
+
+            outline: none;
+
+            transition: all 0.25s ease;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .with-icon select,
+        .with-icon input {
+            padding-left: 43px;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 4px rgba(79,70,229,0.09);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+            font-weight: 400;
+        }
+
+        .field-help {
+            font-size: 10px;
+
+            color: #94a3b8;
+
+            margin-top: 8px;
+
+            line-height: 1.6;
+        }
+
+        .two-columns {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        /* =========================================================
+           BUTTONS
+        ========================================================= */
+
+        .form-actions {
+            display: flex;
+
+            gap: 12px;
+
+            padding-top: 23px;
+
+            border-top: 1px solid #edf0f5;
+
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 14px 21px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-family: inherit;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            color: white;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #4f46e5,
+                    #3730a3
+                );
+
+            box-shadow:
+                0 5px 15px rgba(79,70,229,0.22);
+
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px rgba(79,70,229,0.3);
+        }
+
+        .btn-secondary {
+            color: #475569;
+
+            background: #f1f5f9;
+
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+
+        /* =========================================================
+           RIGHT INFORMATION PANEL
+        ========================================================= */
+
+        .right-panel {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+        .side-card {
+            background: white;
+
+            border: 1px solid #e8edf5;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 30px rgba(15,23,42,0.04);
+        }
+
+        .side-card h3 {
+            font-size: 14px;
+            font-weight: 800;
+
+            margin-bottom: 17px;
+        }
+
+
+        /* PREVIEW */
+
+        .preview-empty {
+            background: #f8fafc;
+
+            border: 1px dashed #cbd5e1;
+
+            padding: 22px 14px;
+
+            border-radius: 12px;
+
+            text-align: center;
+        }
+
+        .preview-empty .big-icon {
+            font-size: 29px;
+
+            margin-bottom: 9px;
+        }
+
+        .preview-empty p {
+            font-size: 11px;
+
+            color: #64748b;
+
+            line-height: 1.7;
+        }
+
+        .preview-details {
+            display: none;
+        }
+
+        .preview-item {
+            padding: 12px 0;
+
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-label {
+            font-size: 9px;
+
+            font-weight: 800;
+
+            color: #94a3b8;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.6px;
+
+            margin-bottom: 5px;
+        }
+
+        .preview-value {
+            font-size: 12px;
+
+            color: #1e293b;
+
+            font-weight: 700;
+
+            line-height: 1.5;
+
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            border-radius: 30px;
+
+            padding: 6px 10px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        /* WORKFLOW */
+
+        .workflow {
+            position: relative;
+        }
+
+        .workflow-step {
+            display: flex;
+
+            gap: 12px;
+
+            position: relative;
+
+            padding-bottom: 20px;
+        }
+
+        .workflow-step:last-child {
+            padding-bottom: 0;
+        }
+
+        .workflow-step:not(:last-child)::after {
+            content: "";
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 32px;
+
+            height: calc(100% - 31px);
+
+            width: 2px;
+
+            background: #e2e8f0;
+        }
+
+        .step-icon {
+            width: 31px;
+            height: 31px;
+
+            flex-shrink: 0;
+
+            border-radius: 9px;
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            z-index: 1;
+        }
+
+        .step-content h4 {
+            font-size: 11px;
+
+            font-weight: 700;
+
+            margin: 2px 0 5px;
+        }
+
+        .step-content p {
+            font-size: 10px;
+
+            color: #94a3b8;
+
+            line-height: 1.6;
+        }
+
+
+        /* RATE CARD */
+
+        .rate-card {
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(79,70,229,0.2);
+        }
+
+        .rate-card .rate-icon {
+            font-size: 24px;
+
+            margin-bottom: 13px;
+        }
+
+        .rate-card p {
+            color: #c7d2fe;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+        }
+
+        .rate-card h2 {
+            font-size: 27px;
+
+            font-weight: 800;
+
+            margin-bottom: 7px;
+        }
+
+        .rate-card small {
+            color: #c7d2fe;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+        .empty-state {
+            padding: 45px 25px;
+
+            text-align: center;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 45px;
+
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #9a3412;
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+            margin-bottom: 20px;
+        }
+
+        .empty-links {
+            display: flex;
+
+            gap: 10px;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =========================================================
+           MESSAGES
+        ========================================================= */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 16px;
+
+            border-radius: 10px;
+
+            margin-bottom: 9px;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+        .message.success {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .message.warning {
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+        }
+
+        .message.info {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            padding: 18px;
+
+            border-top: 1px solid #e8edf5;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================================
+           COLLAPSED SIDEBAR
+        ========================================================= */
+
+        body.sidebar-collapsed .sidebar {
+            width: var(--sidebar-collapsed);
+        }
+
+        body.sidebar-collapsed .main-area {
+            margin-left: var(--sidebar-collapsed);
+        }
+
+        body.sidebar-collapsed .sidebar-brand {
+            justify-content: center;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        body.sidebar-collapsed .sidebar-brand-text,
+        body.sidebar-collapsed .nav-text,
+        body.sidebar-collapsed .nav-section-title,
+        body.sidebar-collapsed .admin-info {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        body.sidebar-collapsed .nav-item {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        body.sidebar-collapsed .nav-item.active::before {
+            left: -12px;
+        }
+
+        body.sidebar-collapsed .admin-profile {
+            justify-content: center;
+        }
+
+
+        /* =========================================================
+           MOBILE OVERLAY
+        ========================================================= */
+
+        .sidebar-overlay {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(15,23,42,0.45);
+
+            z-index: 999;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) 280px;
+            }
+
+            .page-container {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                display: grid;
+
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .rate-card {
+                grid-column: 1 / -1;
+            }
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+
+                width: 265px !important;
+            }
+
+            body.mobile-sidebar-open .sidebar {
+                transform: translateX(0);
+            }
+
+            body.mobile-sidebar-open .sidebar-overlay {
+                display: block;
+            }
+
+            .main-area {
+                margin-left: 0 !important;
+            }
+
+            body.sidebar-collapsed .main-area {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: 65px;
+
+                padding: 0 16px;
+            }
+
+            .topbar-title h1 {
+                font-size: 14px;
+            }
+
+            .topbar-title p {
+                display: none;
+            }
+
+            .system-status {
+                display: none;
+            }
+
+            .page-container {
+                padding: 24px 15px 35px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .right-panel {
+                display: flex;
+            }
+
+            .form-body {
+                padding: 20px;
+            }
+
+            .card-header {
+                padding: 20px;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .empty-links {
+                flex-direction: column;
+            }
+
+            .empty-links .btn {
+                width: 100%;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- BRAND -->
+
+    <div class="sidebar-brand">
+
+        <div class="sidebar-logo">
+            📚
+        </div>
+
+        <div class="sidebar-brand-text">
+
+            <h2>PaperCheck</h2>
+
+            <p>
+                College Paper Evaluation
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-section-title">
+            MAIN MENU
+        </div>
+
+
+        <a href="{% url 'dashboard' %}"
+           class="nav-item">
+
+            <span class="nav-icon">📊</span>
+
+            <span class="nav-text">
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <div class="nav-section-title">
+            ACADEMIC MANAGEMENT
+        </div>
+
+
+        <a href="{% url 'departments' %}"
+           class="nav-item">
+
+            <span class="nav-icon">🏢</span>
+
+            <span class="nav-text">
+                Departments
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'subjects' %}"
+           class="nav-item">
+
+            <span class="nav-icon">📚</span>
+
+            <span class="nav-text">
+                Subjects
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'teachers' %}"
+           class="nav-item">
+
+            <span class="nav-icon">👨‍🏫</span>
+
+            <span class="nav-text">
+                Teachers
+            </span>
+
+        </a>
+
+
+        <div class="nav-section-title">
+            PAPER MANAGEMENT
+        </div>
+
+
+        <a href="{% url 'papers' %}"
+           class="nav-item">
+
+            <span class="nav-icon">📄</span>
+
+            <span class="nav-text">
+                Examination Papers
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'allocations' %}"
+           class="nav-item active">
+
+            <span class="nav-icon">📋</span>
+
+            <span class="nav-text">
+                Allocations
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'verification' %}"
+           class="nav-item">
+
+            <span class="nav-icon">✅</span>
+
+            <span class="nav-text">
+                Verification
+            </span>
+
+        </a>
+
+
+        <div class="nav-section-title">
+            FINANCE
+        </div>
+
+
+        <a href="{% url 'allowances' %}"
+           class="nav-item">
+
+            <span class="nav-icon">💰</span>
+
+            <span class="nav-text">
+                Allowances
+            </span>
+
+        </a>
+
+
+        <a href="{% url 'payments' %}"
+           class="nav-item">
+
+            <span class="nav-icon">🧾</span>
+
+            <span class="nav-text">
+                Payments
+            </span>
+
+        </a>
+
+
+        <div class="nav-section-title">
+            REQUESTS
+        </div>
+
+
+        <a href="{% url 'subject_requests' %}"
+           class="nav-item">
+
+            <span class="nav-icon">📨</span>
+
+            <span class="nav-text">
+                Subject Requests
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- SIDEBAR BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                👤
+            </div>
+
+            <div class="admin-info">
+
+                <strong>
+                    Administrator
+                </strong>
+
+                <span>
+                    PaperCheck Admin
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'admin_logout' %}"
+           class="logout-btn">
+
+            <span>🚪</span>
+
+            <span class="nav-text">
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- MOBILE OVERLAY -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay">
+</div>
+
+
+<!-- =========================================================
+     MAIN AREA
+========================================================= -->
+
+<div class="main-area">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle Sidebar">
+
+                ☰
+
+            </button>
+
+
+            <div class="topbar-title">
+
+                <h1>
+                    Allocate Papers
+                </h1>
+
+                <p>
+                    Examination Paper Management
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                System Active
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         PAGE CONTENT
+    ===================================================== -->
+
+    <main class="page-container">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'allocations' %}">
+                Allocations
+            </a>
+
+            <span>›</span>
+
+            <span>
+                New Allocation
+            </span>
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div class="heading-badge">
+                ✦ ADMIN PANEL
+            </div>
+
+            <h1>
+                Allocate Examination Papers
+            </h1>
+
+            <p>
+                Assign physical examination papers to approved teachers
+                and manage the checking schedule.
+            </p>
+
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+
+        {% if papers and teachers %}
+
+
+        <!-- CONTENT GRID -->
+
+        <div class="content-grid">
+
+
+            <!-- =================================================
+                 LEFT FORM
+            ================================================= -->
+
+            <section class="form-card">
+
+
+                <div class="card-header">
+
+                    <div class="card-header-icon">
+                        📝
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Allocation Details
+                        </h3>
+
+                        <p>
+                            Fill in the required information below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-body">
+
+
+                    <!-- INFO -->
+
+                    <div class="info-box">
+
+                        <div class="info-icon">
+                            ℹ️
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Before you allocate
+                            </strong>
+
+                            <p>
+                                Select an examination paper and an
+                                approved teacher. Enter the number of
+                                physical papers and checking schedule.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST"
+                          id="allocationForm">
+
+                        {% csrf_token %}
+
+
+                        <!-- SECTION 1 -->
+
+                        <div class="section-label">
+
+                            <span class="section-number">
+                                1
+                            </span>
+
+                            Examination Paper
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="paper">
+
+                                Select Examination Paper
+
+                                <span class="required">
+                                    *
+                                </span>
+
+                            </label>
+
+
+                            <div class="input-wrapper with-icon">
+
+                                <span class="input-icon">
+                                    📄
+                                </span>
+
+
+                                <select
+                                    name="paper"
+                                    id="paper"
+                                    required>
+
+                                    <option value="">
+                                        -- Select Examination Paper --
+                                    </option>
+
+
+                                    {% for paper in papers %}
+
+                                    <option
+                                        value="{{ paper.id }}"
+                                        data-exam="{{ paper.exam_name|escape }}"
+                                        data-subject="{{ paper.subject.name|escape }}"
+                                        data-semester="{{ paper.semester }}"
+                                        data-total="{{ paper.total_papers }}"
+                                    >
+
+                                        {{ paper.exam_name }}
+
+                                        -
+                                        {{ paper.subject.name }}
+
+                                        -
+                                        Semester
+                                        {{ paper.semester }}
+
+                                        -
+                                        {{ paper.total_papers }}
+                                        Papers
+
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+
+                            <p class="field-help">
+
+                                Choose the examination paper that
+                                you want to allocate to a teacher.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- SECTION 2 -->
+
+                        <div class="section-label">
+
+                            <span class="section-number">
+                                2
+                            </span>
+
+                            Teacher Assignment
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="teacher">
+
+                                Select Teacher
+
+                                <span class="required">
+                                    *
+                                </span>
+
+                            </label>
+
+
+                            <div class="input-wrapper with-icon">
+
+                                <span class="input-icon">
+                                    👨‍🏫
+                                </span>
+
+
+                                <select
+                                    name="teacher"
+                                    id="teacher"
+                                    required>
+
+                                    <option value="">
+                                        -- Select Approved Teacher --
+                                    </option>
+
+
+                                    {% for teacher in teachers %}
+
+                                    <option
+                                        value="{{ teacher.id }}"
+                                        data-name="{{ teacher.name|escape }}"
+                                        data-employee="{{ teacher.employee_id|escape }}"
+                                    >
+
+                                        {{ teacher.name }}
+
+                                        ({{ teacher.employee_id }})
+
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+
+                            <p class="field-help">
+
+                                Only teachers included in the approved
+                                teacher list are shown.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- SECTION 3 -->
+
+                        <div class="section-label">
+
+                            <span class="section-number">
+                                3
+                            </span>
+
+                            Papers & Schedule
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="assigned_papers">
+
+                                Number of Papers to Assign
+
+                                <span class="required">
+                                    *
+                                </span>
+
+                            </label>
+
+
+                            <div class="input-wrapper with-icon">
+
+                                <span class="input-icon">
+                                    🔢
+                                </span>
+
+
+                                <input
+                                    type="number"
+                                    name="assigned_papers"
+                                    id="assigned_papers"
+                                    min="1"
+                                    step="1"
+                                    placeholder="Enter number of papers"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <p class="field-help"
+                               id="paperHelp">
+
+                                Enter the number of physical answer
+                                papers assigned to this teacher.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- DATES -->
+
+                        <div class="two-columns">
+
+
+                            <div class="form-group">
+
+                                <label for="start_date">
+
+                                    Start Date
+
+                                    <span class="optional">
+                                        (Optional)
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    name="start_date"
+                                    id="start_date"
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="deadline">
+
+                                    Checking Deadline
+
+                                    <span class="optional">
+                                        (Optional)
+                                    </span>
+
+                                </label>
+
+
+                                <input
+                                    type="date"
+                                    name="deadline"
+                                    id="deadline"
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="form-actions">
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="submitBtn">
+
+                                <span>
+                                    ✓
+                                </span>
+
+                                Allocate Papers
+
+                            </button>
+
+
+                            <a
+                                href="{% url 'allocations' %}"
+                                class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 RIGHT INFORMATION PANEL
+            ================================================= -->
+
+            <aside class="right-panel">
+
+
+                <!-- PREVIEW -->
+
+                <div class="side-card">
+
+                    <h3>
+                        📋 Allocation Preview
+                    </h3>
+
+
+                    <div
+                        class="preview-empty"
+                        id="previewEmpty">
+
+                        <div class="big-icon">
+                            📑
+                        </div>
+
+                        <p>
+                            Select a paper and teacher to see
+                            the allocation summary here.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="preview-details"
+                        id="previewDetails">
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Examination
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewExam">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Subject
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewSubject">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Semester
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewSemester">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Teacher
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewTeacher">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Employee ID
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewEmployee">
+                                -
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Papers Assigned
+                            </div>
+
+                            <div
+                                class="preview-value"
+                                id="previewCount">
+                                0
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-item">
+
+                            <div class="preview-label">
+                                Status
+                            </div>
+
+                            <span class="status-badge">
+                                Ready for Allocation
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WORKFLOW -->
+
+                <div class="side-card">
+
+                    <h3>
+                        🔄 Paper Checking Workflow
+                    </h3>
+
+
+                    <div class="workflow">
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-icon">
+                                1
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>
+                                    Create Examination Paper
+                                </h4>
+
+                                <p>
+                                    Register the examination
+                                    and subject.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-icon">
+                                2
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>
+                                    Allocate to Teacher
+                                </h4>
+
+                                <p>
+                                    Assign physical papers
+                                    and deadline.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-icon">
+                                3
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>
+                                    Teacher Checks Papers
+                                </h4>
+
+                                <p>
+                                    Teacher updates checking
+                                    progress.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-icon">
+                                4
+                            </div>
+
+                            <div class="step-content">
+
+                                <h4>
+                                    Admin Verification
+                                </h4>
+
+                                <p>
+                                    Verify completed papers
+                                    and process allowance.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALLOWANCE -->
+
+                <div class="rate-card">
+
+                    <div class="rate-icon">
+                        💰
+                    </div>
+
+                    <p>
+                        Paper Checking Allowance
+                    </p>
+
+                    <h2>
+                        ₹6
+                        <span style="font-size:14px;font-weight:500;">
+                            / paper
+                        </span>
+                    </h2>
+
+                    <small>
+                        Allowance is based on the number of
+                        papers verified and approved by the admin.
+                    </small>
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY -->
+
+        <div class="form-card">
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📂
+                </div>
+
+                <h3>
+                    No Papers or Teachers Available
+                </h3>
+
+                <p>
+                    You need at least one examination paper and
+                    one approved teacher before creating an
+                    allocation. Please add the missing records first.
+                </p>
+
+
+                <div class="empty-links">
+
+                    <a
+                        href="{% url 'papers' %}"
+                        class="btn btn-primary">
+
+                        View Examination Papers
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'teachers' %}"
+                        class="btn btn-secondary">
+
+                        View Teachers
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 PaperCheck |
+        College Paper Evaluation System
+
+    </footer>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =========================================================
+       SIDEBAR
+    ========================================================= */
+
+    const menuToggle =
+        document.getElementById("menuToggle");
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+
+    /* DESKTOP SIDEBAR COLLAPSE */
+
+    if (menuToggle) {
+
+        menuToggle.addEventListener("click", function () {
+
+            if (window.innerWidth <= 768) {
+
+                document.body.classList.toggle(
+                    "mobile-sidebar-open"
+                );
+
+            } else {
+
+                document.body.classList.toggle(
+                    "sidebar-collapsed"
+                );
+
+                localStorage.setItem(
+                    "papercheckSidebarCollapsed",
+                    document.body.classList.contains(
+                        "sidebar-collapsed"
+                    )
+                );
+
+            }
+
+        });
+
+    }
+
+
+    /* RESTORE DESKTOP SIDEBAR STATE */
+
+    if (
+        window.innerWidth > 768 &&
+        localStorage.getItem(
+            "papercheckSidebarCollapsed"
+        ) === "true"
+    ) {
+
+        document.body.classList.add(
+            "sidebar-collapsed"
+        );
+
+    }
+
+
+    /* MOBILE OVERLAY */
+
+    if (sidebarOverlay) {
+
+        sidebarOverlay.addEventListener(
+            "click",
+            function () {
+
+                document.body.classList.remove(
+                    "mobile-sidebar-open"
+                );
+
+            }
+        );
+
+    }
+
+
+    /* CLOSE MOBILE SIDEBAR AFTER NAVIGATION */
+
+    document.querySelectorAll(".nav-item").forEach(
+        function (item) {
+
+            item.addEventListener("click", function () {
+
+                if (window.innerWidth <= 768) {
+
+                    document.body.classList.remove(
+                        "mobile-sidebar-open"
+                    );
+
+                }
+
+            });
+
+        }
+    );
+
+
+    /* =========================================================
+       ALLOCATION FORM
+    ========================================================= */
+
+    const paperSelect =
+        document.getElementById("paper");
+
+    const teacherSelect =
+        document.getElementById("teacher");
+
+    const assignedInput =
+        document.getElementById("assigned_papers");
+
+    const startDate =
+        document.getElementById("start_date");
+
+    const deadline =
+        document.getElementById("deadline");
+
+    const previewEmpty =
+        document.getElementById("previewEmpty");
+
+    const previewDetails =
+        document.getElementById("previewDetails");
+
+    const paperHelp =
+        document.getElementById("paperHelp");
+
+    const form =
+        document.getElementById("allocationForm");
+
+
+    if (
+        !paperSelect ||
+        !teacherSelect ||
+        !assignedInput ||
+        !form
+    ) {
+
+        return;
+
+    }
+
+
+    /* =========================================================
+       TODAY DATE
+    ========================================================= */
+
+    const today = new Date();
+
+    const localToday = new Date(
+        today.getTime()
+        -
+        today.getTimezoneOffset() * 60000
+    )
+    .toISOString()
+    .split("T")[0];
+
+
+    if (startDate) {
+        startDate.min = localToday;
+    }
+
+    if (deadline) {
+        deadline.min = localToday;
+    }
+
+
+    /* =========================================================
+       START DATE / DEADLINE
+    ========================================================= */
+
+    if (startDate && deadline) {
+
+        startDate.addEventListener(
+            "change",
+            function () {
+
+                deadline.min =
+                    startDate.value ||
+                    localToday;
+
+
+                if (
+                    deadline.value &&
+                    startDate.value &&
+                    deadline.value <
+                    startDate.value
+                ) {
+
+                    deadline.value =
+                        startDate.value;
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =========================================================
+       PAPER SELECTION
+    ========================================================= */
+
+    paperSelect.addEventListener(
+        "change",
+        function () {
+
+            const selected =
+                paperSelect.options[
+                    paperSelect.selectedIndex
+                ];
+
+
+            if (
+                !selected ||
+                !selected.value
+            ) {
+
+                updatePreview();
+
+                return;
+
+            }
+
+
+            const exam =
+                selected.dataset.exam || "-";
+
+            const subject =
+                selected.dataset.subject || "-";
+
+            const semester =
+                selected.dataset.semester || "-";
+
+            const total =
+                parseInt(
+                    selected.dataset.total,
+                    10
+                ) || 0;
+
+
+            document.getElementById(
+                "previewExam"
+            ).textContent = exam;
+
+
+            document.getElementById(
+                "previewSubject"
+            ).textContent = subject;
+
+
+            document.getElementById(
+                "previewSemester"
+            ).textContent =
+                "Semester " + semester;
+
+
+            assignedInput.max =
+                total > 0 ? total : "";
+
+
+            if (total > 0) {
+
+                paperHelp.textContent =
+                    "Maximum papers available for this examination: "
+                    + total
+                    + ".";
+
+
+                if (
+                    parseInt(
+                        assignedInput.value,
+                        10
+                    ) > total
+                ) {
+
+                    assignedInput.value =
+                        total;
+
+                }
+
+            } else {
+
+                paperHelp.textContent =
+                    "Enter the number of physical answer papers assigned.";
+
+            }
+
+
+            updatePreview();
+
+        }
+    );
+
+
+    /* =========================================================
+       TEACHER SELECTION
+    ========================================================= */
+
+    teacherSelect.addEventListener(
+        "change",
+        function () {
+
+            const selected =
+                teacherSelect.options[
+                    teacherSelect.selectedIndex
+                ];
+
+
+            if (
+                selected &&
+                selected.value
+            ) {
+
+                document.getElementById(
+                    "previewTeacher"
+                ).textContent =
+                    selected.dataset.name ||
+                    selected.textContent.trim();
+
+
+                document.getElementById(
+                    "previewEmployee"
+                ).textContent =
+                    selected.dataset.employee ||
+                    "-";
+
+            } else {
+
+                document.getElementById(
+                    "previewTeacher"
+                ).textContent = "-";
+
+
+                document.getElementById(
+                    "previewEmployee"
+                ).textContent = "-";
+
+            }
+
+
+            updatePreview();
+
+        }
+    );
+
+
+    /* =========================================================
+       PAPER COUNT
+    ========================================================= */
+
+    assignedInput.addEventListener(
+        "input",
+        function () {
+
+            const paper =
+                paperSelect.options[
+                    paperSelect.selectedIndex
+                ];
+
+
+            const total =
+                paper
+                    ? parseInt(
+                        paper.dataset.total,
+                        10
+                    ) || 0
+                    : 0;
+
+
+            let count =
+                parseInt(
+                    assignedInput.value,
+                    10
+                ) || 0;
+
+
+            if (count < 0) {
+                count = 0;
+            }
+
+
+            if (
+                total > 0 &&
+                count > total
+            ) {
+
+                assignedInput.setCustomValidity(
+                    "You cannot assign more than "
+                    + total
+                    + " papers."
+                );
+
+            } else {
+
+                assignedInput.setCustomValidity("");
+
+            }
+
+
+            document.getElementById(
+                "previewCount"
+            ).textContent = count;
+
+
+            updatePreview();
+
+        }
+    );
+
+
+    /* =========================================================
+       PREVIEW VISIBILITY
+    ========================================================= */
+
+    function updatePreview() {
+
+        const paperSelected =
+            paperSelect.value !== "";
+
+        const teacherSelected =
+            teacherSelect.value !== "";
+
+
+        if (
+            paperSelected ||
+            teacherSelected
+        ) {
+
+            previewEmpty.style.display =
+                "none";
+
+            previewDetails.style.display =
+                "block";
+
+        } else {
+
+            previewEmpty.style.display =
+                "block";
+
+            previewDetails.style.display =
+                "none";
+
+        }
+
+    }
+
+
+    /* =========================================================
+       FORM VALIDATION
+    ========================================================= */
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            const selectedPaper =
+                paperSelect.options[
+                    paperSelect.selectedIndex
+                ];
+
+
+            const total =
+                selectedPaper
+                    ? parseInt(
+                        selectedPaper.dataset.total,
+                        10
+                    ) || 0
+                    : 0;
+
+
+            const count =
+                parseInt(
+                    assignedInput.value,
+                    10
+                ) || 0;
+
+
+            if (
+                !paperSelect.value ||
+                !teacherSelect.value
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select both an examination paper and a teacher."
+                );
+
+                return;
+
+            }
+
+
+            if (count < 1) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please enter at least 1 paper."
+                );
+
+                assignedInput.focus();
+
+                return;
+
+            }
+
+
+            if (
+                total > 0 &&
+                count > total
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "You cannot assign more than "
+                    + total
+                    + " papers."
+                );
+
+                assignedInput.focus();
+
+                return;
+
+            }
+
+
+            if (
+                startDate &&
+                deadline &&
+                startDate.value &&
+                deadline.value &&
+                deadline.value <
+                startDate.value
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "Checking deadline cannot be earlier than the start date."
+                );
+
+                deadline.focus();
+
+                return;
+
+            }
+
+
+            /* BUTTON LOADING STATE */
+
+            const submitBtn =
+                document.getElementById(
+                    "submitBtn"
+                );
+
+
+            if (submitBtn) {
+
+                submitBtn.disabled = true;
+
+                submitBtn.innerHTML =
+                    "<span>⏳</span> Allocating...";
+
+            }
+
+        }
+    );
+
+
+});
+
+</script>
+
+
+</body>
+</html>

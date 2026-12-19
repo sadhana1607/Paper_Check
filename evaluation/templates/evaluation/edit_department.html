@@ -1,0 +1,575 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Department - PaperCheck</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        body {
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            background: #172033;
+            color: white;
+
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+
+            background: #334155;
+
+            padding: 9px 16px;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+        }
+
+
+        .back-btn:hover {
+            background: #475569;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            max-width: 650px;
+
+            margin: 45px auto;
+
+            padding: 0 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .card h3 {
+            color: #172033;
+
+            margin-bottom: 8px;
+
+            font-size: 23px;
+        }
+
+
+        .subtitle {
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .error {
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 12px 14px;
+
+            border-radius: 6px;
+
+            margin-bottom: 22px;
+
+            border-left: 4px solid #dc2626;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+            color: #374151;
+
+            font-size: 14px;
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding: 12px 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            color: #111827;
+
+            background: white;
+
+            transition: 0.2s;
+        }
+
+
+        input:focus,
+        select:focus {
+
+            outline: none;
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+
+        input::placeholder {
+
+            color: #9ca3af;
+        }
+
+
+        .help {
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-top: 6px;
+        }
+
+
+        /* =========================
+           COURSE TYPE
+        ========================= */
+
+        .course-info {
+
+            background: #eff6ff;
+
+            border-left: 4px solid #2563eb;
+
+            padding: 12px 14px;
+
+            border-radius: 6px;
+
+            margin-bottom: 22px;
+
+            color: #1e40af;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button-area {
+
+            margin-top: 28px;
+        }
+
+
+        .submit-btn {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .submit-btn:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        .cancel-btn {
+
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            background: #e5e7eb;
+
+            color: #374151;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #d1d5db;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                padding: 16px 18px;
+            }
+
+
+            .header h2 {
+
+                font-size: 18px;
+            }
+
+
+            .back-btn {
+
+                padding: 8px 12px;
+
+                font-size: 13px;
+            }
+
+
+            .container {
+
+                margin: 25px auto;
+
+                padding: 0 15px;
+            }
+
+
+            .card {
+
+                padding: 22px;
+            }
+
+
+            .card h3 {
+
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<div class="header">
+
+    <h2>
+        PaperCheck - Edit Department
+    </h2>
+
+
+    <a
+        href="{% url 'departments' %}"
+        class="back-btn"
+    >
+        ← Back
+    </a>
+
+</div>
+
+
+
+<!-- =========================
+     MAIN CONTAINER
+========================= -->
+
+<div class="container">
+
+    <div class="card">
+
+
+        <h3>
+            Edit Department
+        </h3>
+
+
+        <div class="subtitle">
+            Update department name, code and course type.
+        </div>
+
+
+
+        <!-- =========================
+             ERROR MESSAGE
+        ========================= -->
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================
+             COURSE INFORMATION
+        ========================= -->
+
+        <div class="course-info">
+
+            <strong>Course Type:</strong>
+
+            Select whether this department belongs to
+            Undergraduate (UG) or Postgraduate (PG).
+
+        </div>
+
+
+
+        <!-- =========================
+             FORM
+        ========================= -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+
+            <!-- DEPARTMENT NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Department Name
+                </label>
+
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ department.name }}"
+                    placeholder="Example: Computer Science"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DEPARTMENT CODE -->
+
+            <div class="form-group">
+
+                <label for="code">
+                    Department Code
+                </label>
+
+
+                <input
+                    type="text"
+                    id="code"
+                    name="code"
+                    value="{{ department.code }}"
+                    placeholder="Example: CS"
+                    maxlength="20"
+                    required
+                >
+
+
+                <div class="help">
+                    Department code must be unique.
+                </div>
+
+            </div>
+
+
+
+            <!-- COURSE TYPE -->
+
+            <div class="form-group">
+
+                <label for="course_type">
+                    Course Type
+                </label>
+
+
+                <select
+                    id="course_type"
+                    name="course_type"
+                    required
+                >
+
+                    <option
+                        value="UG"
+                        {% if department.course_type == "UG" %}
+                            selected
+                        {% endif %}
+                    >
+                        UG - Undergraduate
+                    </option>
+
+
+                    <option
+                        value="PG"
+                        {% if department.course_type == "PG" %}
+                            selected
+                        {% endif %}
+                    >
+                        PG - Postgraduate
+                    </option>
+
+                </select>
+
+
+                <div class="help">
+                    UG departments can have Semester 1 to 6.
+                    PG departments can have Semester 1 to 4.
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-area">
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    ✓ Update Department
+                </button>
+
+
+
+                <a
+                    href="{% url 'departments' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
+```

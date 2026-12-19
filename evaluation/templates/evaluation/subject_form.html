@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} - PaperCheck</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .header {
+            background: #172033;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+        }
+
+        .header span {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 40px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #172033;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5d9e0;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #172033;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #b00020;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #172033;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #222;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .note {
+            margin-top: 20px;
+            background: #f0f4ff;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #344054;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>PaperCheck</h1>
+
+        <span>
+            College Paper Evaluation System
+        </span>
+
+    </div>
+
+
+    <div class="container">
+
+        <a href="{% url 'subjects' %}" class="back">
+            ← Back to Subjects
+        </a>
+
+
+        <div class="card">
+
+            <h2>
+                {{ page_title }}
+            </h2>
+
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- SUBJECT NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Subject Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Example: Python Programming"
+                        value="{{ subject.name|default:'' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SUBJECT CODE -->
+
+                <div class="form-group">
+
+                    <label for="code">
+                        Subject Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="code"
+                        name="code"
+                        placeholder="Example: BCA601"
+                        value="{{ subject.code|default:'' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <select
+                        id="department"
+                        name="department"
+                        required
+                    >
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        {% for department in departments %}
+
+                            <option
+                                value="{{ department.id }}"
+                                {% if subject.department_id == department.id %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ department.name }}
+                                {% if department.code %}
+                                    ({{ department.code }})
+                                {% endif %}
+                            </option>
+
+                        {% empty %}
+
+                            <option value="">
+                                No departments available
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- SEMESTER -->
+
+                <div class="form-group">
+
+                    <label for="semester">
+                        Semester
+                    </label>
+
+                    <select
+                        id="semester"
+                        name="semester"
+                        required
+                    >
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        {% for sem in "123456" %}
+
+                            <option
+                                value="{{ sem }}"
+                                {% if subject.semester|stringformat:"s" == sem %}
+                                    selected
+                                {% endif %}
+                            >
+                                Semester {{ sem }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- MAX MARKS -->
+
+                <div class="form-group">
+
+                    <label for="max_marks">
+                        Maximum Marks
+                    </label>
+
+                    <input
+                        type="number"
+                        id="max_marks"
+                        name="max_marks"
+                        value="{{ subject.max_marks|default:'100' }}"
+                        min="1"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        {{ button_text }}
+                    </button>
+
+
+                    <a
+                        href="{% url 'subjects' %}"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <div class="note">
+
+                <strong>PaperCheck:</strong>
+                Subject yaha create hone ke baad Admin
+                subject ko teacher ke saath associate kar sakta hai.
+                Physical paper checking ka actual work teacher
+                offline karega.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

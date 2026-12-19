@@ -1,0 +1,641 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Subjects | PaperCheck</title>
+
+```
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f7fc;
+        color: #172033;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: #111827;
+        color: white;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        padding: 8px 14px 25px;
+        border-bottom: 1px solid #273246;
+        margin-bottom: 20px;
+    }
+
+    .logo h2 {
+        font-size: 22px;
+    }
+
+    .logo p {
+        color: #94a3b8;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .menu-title {
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 0 14px;
+        margin: 12px 0 8px;
+        text-transform: uppercase;
+    }
+
+    .sidebar a {
+        text-decoration: none;
+        color: #cbd5e1;
+        padding: 12px 14px;
+        border-radius: 9px;
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .sidebar a:hover {
+        background: #1e293b;
+        color: white;
+    }
+
+    .sidebar a.active {
+        background: #4f46e5;
+        color: white;
+    }
+
+    .logout {
+        margin-top: auto;
+        background: #2b1b25 !important;
+        color: #fca5a5 !important;
+    }
+
+    .main {
+        margin-left: 250px;
+        min-height: 100vh;
+    }
+
+    .topbar {
+        height: 72px;
+        background: white;
+        border-bottom: 1px solid #e5eaf2;
+        padding: 0 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+        color: #14284a;
+    }
+
+    .topbar p {
+        color: #718096;
+        font-size: 11px;
+        margin-top: 3px;
+    }
+
+    .teacher-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #eef2ff;
+        color: #4f46e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 800;
+    }
+
+    .teacher-info strong {
+        font-size: 12px;
+        display: block;
+    }
+
+    .teacher-info span {
+        color: #16a34a;
+        font-size: 10px;
+    }
+
+    .content {
+        padding: 30px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        border-radius: 16px;
+        padding: 28px;
+        margin-bottom: 22px;
+        box-shadow: 0 12px 30px rgba(79, 70, 229, .18);
+    }
+
+    .hero small {
+        opacity: .8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .hero h2 {
+        margin-top: 8px;
+        font-size: 25px;
+    }
+
+    .hero p {
+        margin-top: 7px;
+        font-size: 12px;
+        opacity: .9;
+    }
+
+    .info-box {
+        background: #eef4ff;
+        border: 1px solid #d8e5ff;
+        color: #315ca8;
+        padding: 14px 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+
+    .table-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(20, 40, 74, .04);
+    }
+
+    .table-header {
+        padding: 18px 20px;
+        border-bottom: 1px solid #e7ebf2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .table-header h3 {
+        font-size: 15px;
+        color: #203553;
+    }
+
+    .count {
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 10px;
+        text-transform: uppercase;
+        padding: 13px 15px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 15px;
+        border-top: 1px solid #edf0f4;
+        font-size: 12px;
+        color: #475569;
+    }
+
+    tbody tr:hover td {
+        background: #fafcff;
+    }
+
+    .code {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 5px 8px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .badge {
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .ug {
+        background: #eaf1ff;
+        color: #2563eb;
+    }
+
+    .pg {
+        background: #f3eaff;
+        color: #7c3aed;
+    }
+
+    .semester {
+        font-weight: 600;
+        color: #475569;
+    }
+
+    .apply-btn {
+        border: none;
+        background: #4f46e5;
+        color: white;
+        padding: 8px 13px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .apply-btn:hover {
+        background: #4338ca;
+    }
+
+    .requested {
+        background: #fff7ed;
+        color: #c2410c;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .approved {
+        background: #ecfdf5;
+        color: #15803d;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .rejected {
+        background: #fef2f2;
+        color: #dc2626;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 70px 20px;
+        color: #64748b;
+    }
+
+    .empty-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .empty h3 {
+        color: #293b57;
+        margin-bottom: 7px;
+    }
+
+    .empty p {
+        font-size: 12px;
+    }
+
+    @media(max-width: 800px) {
+        .sidebar {
+            width: 210px;
+        }
+
+        .main {
+            margin-left: 210px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .teacher-info div {
+            display: none;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+```
+<div class="logo">
+    <h2>PaperCheck</h2>
+    <p>TEACHER EVALUATION PORTAL</p>
+</div>
+
+<div class="menu-title">Main Menu</div>
+
+<a href="{% url 'teacher_dashboard' %}">
+    🏠
+    <span>Dashboard</span>
+</a>
+
+<div class="menu-title">Subject Management</div>
+
+<a href="{% url 'teacher_subjects' %}" class="active">
+    📚
+    <span>My Subjects</span>
+</a>
+
+<a href="{% url 'teacher_subject_requests' %}">
+    📥
+    <span>Subject Requests</span>
+</a>
+
+<div class="menu-title">Paper Management</div>
+
+<a href="{% url 'teacher_papers' %}">
+    📄
+    <span>My Papers</span>
+</a>
+
+<a href="{% url 'teacher_allocations' %}">
+    📋
+    <span>My Allocations</span>
+</a>
+
+<a href="{% url 'teacher_checking' %}">
+    ✓
+    <span>Checking</span>
+</a>
+
+<div class="menu-title">Finance</div>
+
+<a href="{% url 'teacher_payments' %}">
+    ₹
+    <span>Payment History</span>
+</a>
+
+<a href="{% url 'teacher_logout' %}" class="logout">
+    ↪
+    <span>Logout</span>
+</a>
+```
+
+</div>
+
+<div class="main">
+
+```
+<div class="topbar">
+
+    <div>
+        <h1>My Subjects</h1>
+        <p>Apply for subjects available in your department.</p>
+    </div>
+
+    <div class="teacher-info">
+
+        <div class="avatar">
+            T
+        </div>
+
+        <div>
+            <strong>
+                {{ teacher.name|default:user.username }}
+            </strong>
+
+            <span>● Online</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="content">
+
+    <div class="hero">
+
+        <small>TEACHER SUBJECT MANAGEMENT</small>
+
+        <h2>Available Subjects</h2>
+
+        <p>
+            These subjects belong to your assigned department.
+            Apply for a subject if you want to evaluate its papers.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <strong>How it works:</strong>
+        Select a subject below and click
+        <strong>Apply</strong>.
+        Your request will go to Admin for approval.
+        After approval, the subject will be added to your subjects.
+
+    </div>
+
+
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <h3>Available Subjects</h3>
+
+            <span class="count">
+                {{ subjects|length }} Subjects
+            </span>
+
+        </div>
+
+
+        {% if subjects %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th>Code</th>
+                        <th>Department</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for subject in subjects %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ subject.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="code">
+                                {{ subject.code }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ subject.department.code }}
+                        </td>
+
+                        <td>
+
+                            {% if subject.course_type == "UG" %}
+
+                                <span class="badge ug">
+                                    UG
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge pg">
+                                    PG
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <span class="semester">
+                                Semester {{ subject.semester }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if subject.request_status == "PENDING" %}
+
+                                <span class="requested">
+                                    Request Pending
+                                </span>
+
+                            {% elif subject.request_status == "APPROVED" %}
+
+                                <span class="approved">
+                                    ✓ Approved
+                                </span>
+
+                            {% elif subject.request_status == "REJECTED" %}
+
+                                <span class="rejected">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'teacher_apply_subject' subject.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="apply-btn">
+
+                                        + Apply
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h3>
+                    No Subjects Available
+                </h3>
+
+                <p>
+                    No subjects are currently available for your assigned department.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Subject | PaperCheck</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #eef2ff;
+            --secondary: #0f172a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --surface: #ffffff;
+            --background: #f1f5f9;
+            --success: #15803d;
+            --danger: #b91c1c;
+            --radius: 18px;
+            --shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, #e0e7ff 0, transparent 32%),
+                linear-gradient(135deg, #f8fafc, #eef2ff);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        /* HEADER */
+
+        .header {
+            min-height: 78px;
+            padding: 18px 5%;
+            background: linear-gradient(120deg, #0f172a, #1e1b4b, #312e81);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            background: linear-gradient(135deg, #818cf8, #4f46e5);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #c7d2fe;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* PAGE */
+
+        .page-container {
+            width: min(100% - 36px, 1000px);
+            margin: 42px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading .eyebrow {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            margin-bottom: 13px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CARD */
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-top {
+            padding: 25px 32px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #eef2f7;
+            background: linear-gradient(120deg, #ffffff, #f8faff);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-light);
+            border-radius: 15px;
+            font-size: 25px;
+        }
+
+        .card-top h3 {
+            color: #0f172a;
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .card-top p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .form-body {
+            padding: 32px;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            padding: 15px 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+        }
+
+        .success {
+            background: #f0fdf4;
+            color: var(--success);
+            border: 1px solid #bbf7d0;
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .form-group {
+            min-width: 0;
+            margin-bottom: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 3px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px;
+            border: 1px solid #dbe2ed;
+            border-radius: 11px;
+            background: #fdfdff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #a5b4fc;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.11);
+        }
+
+        .help {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* COURSE TYPE CARDS */
+
+        .course-type-box {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .course-option {
+            position: relative;
+        }
+
+        .course-option input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+
+        .course-option label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 19px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            cursor: pointer;
+            margin: 0;
+            transition: all 0.25s ease;
+        }
+
+        .course-option label:hover {
+            border-color: #a5b4fc;
+            background: #f5f7ff;
+            transform: translateY(-2px);
+        }
+
+        .course-option input:checked + label {
+            border-color: var(--primary);
+            background: #eef2ff;
+            box-shadow: 0 5px 18px rgba(79, 70, 229, 0.1);
+        }
+
+        .course-option input:focus-visible + label {
+            outline: 3px solid #a5b4fc;
+            outline-offset: 3px;
+        }
+
+        .course-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e2e8f0;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .course-option input:checked + label .course-icon {
+            background: #c7d2fe;
+        }
+
+        .course-title {
+            display: block;
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .course-description {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .selected-tag {
+            display: none;
+            margin-left: auto;
+            background: #4f46e5;
+            color: white;
+            border-radius: 20px;
+            padding: 5px 8px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .course-option input:checked + label .selected-tag {
+            display: inline-block;
+        }
+
+        /* SEMESTER INFO */
+
+        .semester-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 15px;
+            margin-top: 12px;
+            border: 1px solid #e0e7ff;
+            border-radius: 11px;
+            background: #f5f7ff;
+            color: #4f46e5;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .semester-info span {
+            font-size: 17px;
+        }
+
+        /* DIVIDER */
+
+        .form-divider {
+            grid-column: 1 / -1;
+            height: 1px;
+            background: #edf0f5;
+            margin: 8px 0 3px;
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            flex: 1;
+            min-height: 53px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #4f46e5, #4338ca);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(120deg, #4338ca, #3730a3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 53px;
+            padding: 0 24px;
+            border: 1px solid #dbe2ed;
+            border-radius: 12px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        /* FOOTER NOTE */
+
+        .footer-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 17px 32px;
+            background: #f8fafc;
+            border-top: 1px solid #eef2f7;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-note strong {
+            color: #334155;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .header {
+                padding: 16px 20px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .brand p {
+                font-size: 11px;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .back-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .page-container {
+                width: calc(100% - 28px);
+                margin: 28px auto;
+            }
+
+            .card-top {
+                padding: 22px;
+            }
+
+            .form-body {
+                padding: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 21px;
+            }
+
+            .form-group.full-width,
+            .form-divider {
+                grid-column: auto;
+            }
+
+            .course-type-box {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-note {
+                padding: 17px 23px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header {
+                gap: 10px;
+                padding: 14px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand h2 {
+                font-size: 14px;
+            }
+
+            .brand p {
+                font-size: 10px;
+            }
+
+            .back-btn {
+                padding: 9px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .form-body {
+                padding: 18px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+
+            .cancel-btn {
+                min-height: 48px;
+            }
+
+            .footer-note {
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+            <div class="brand-icon">📚</div>
+
+            <div>
+                <h2>PaperCheck</h2>
+                <p>College Paper Evaluation System</p>
+            </div>
+        </div>
+
+        <a href="{% url 'subjects' %}" class="back-btn">
+            ← Back to Subjects
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-container">
+
+        <div class="page-heading">
+            <span class="eyebrow">Subject Management</span>
+
+            <h1>Add New Subject</h1>
+
+            <p>
+                Register a subject with its department, course type,
+                semester and maximum marks.
+            </p>
+        </div>
+
+
+        <section class="form-card">
+
+            <div class="card-top">
+                <div class="card-icon">📝</div>
+
+                <div>
+                    <h3>Subject Details</h3>
+                    <p>Fill in the details below to register a new subject.</p>
+                </div>
+            </div>
+
+
+            <div class="form-body">
+
+                {% if error %}
+                    <div class="message error">
+                        <span>⚠️</span>
+                        <div>{{ error }}</div>
+                    </div>
+                {% endif %}
+
+                {% if success %}
+                    <div class="message success">
+                        <span>✓</span>
+                        <div>{{ success }}</div>
+                    </div>
+                {% endif %}
+
+
+                <form method="POST" id="subjectForm">
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+
+                        <!-- SUBJECT NAME -->
+
+                        <div class="form-group">
+                            <label for="subjectName">
+                                Subject Name <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subjectName"
+                                name="name"
+                                placeholder="e.g. Python Programming"
+                                required
+                                maxlength="100"
+                                autocomplete="off"
+                            >
+
+                            <div class="help">
+                                Enter the full official subject name.
+                            </div>
+                        </div>
+
+
+                        <!-- SUBJECT CODE -->
+
+                        <div class="form-group">
+                            <label for="subjectCode">
+                                Subject Code <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subjectCode"
+                                name="code"
+                                placeholder="e.g. BCA301"
+                                required
+                                maxlength="20"
+                                autocomplete="off"
+                                style="text-transform: uppercase;"
+                            >
+
+                            <div class="help">
+                                Use a unique code such as BCA301 or MCA401.
+                            </div>
+                        </div>
+
+
+                        <!-- COURSE TYPE -->
+
+                        <div class="form-group full-width">
+                            <label>
+                                Course Type <span class="required">*</span>
+                            </label>
+
+                            <div class="course-type-box">
+
+                                <div class="course-option">
+                                    <input
+                                        type="radio"
+                                        id="ug"
+                                        name="course_type"
+                                        value="UG"
+                                        checked
+                                    >
+
+                                    <label for="ug">
+                                        <span class="course-icon">🎓</span>
+
+                                        <span>
+                                            <span class="course-title">UG</span>
+                                            <span class="course-description">
+                                                Undergraduate · 6 Semesters
+                                            </span>
+                                        </span>
+
+                                        <span class="selected-tag">SELECTED</span>
+                                    </label>
+                                </div>
+
+
+                                <div class="course-option">
+                                    <input
+                                        type="radio"
+                                        id="pg"
+                                        name="course_type"
+                                        value="PG"
+                                    >
+
+                                    <label for="pg">
+                                        <span class="course-icon">🏛️</span>
+
+                                        <span>
+                                            <span class="course-title">PG</span>
+                                            <span class="course-description">
+                                                Postgraduate · 4 Semesters
+                                            </span>
+                                        </span>
+
+                                        <span class="selected-tag">SELECTED</span>
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <div class="form-group full-width">
+                            <label for="department">
+                                Department <span class="required">*</span>
+                            </label>
+
+                            <select name="department" id="department" required>
+                                <option value="">-- Select Department --</option>
+
+                                {% for department in departments %}
+                                    <option value="{{ department.id }}">
+                                        {{ department.name }} ({{ department.code }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <div class="help">
+                                Select the department to which this subject belongs.
+                            </div>
+                        </div>
+
+
+                        <!-- SEMESTER -->
+
+                        <div class="form-group full-width">
+                            <label for="semester">
+                                Semester <span class="required">*</span>
+                            </label>
+
+                            <select name="semester" id="semester" required>
+                                <option value="">-- Select Semester --</option>
+                            </select>
+
+                            <div class="semester-info" id="semesterInfo">
+                                <span>ℹ️</span>
+                                <span id="semesterInfoText">
+                                    UG course: Semester 1 to Semester 6
+                                </span>
+                            </div>
+                        </div>
+
+
+                        <div class="form-divider"></div>
+
+
+                        <!-- MAXIMUM MARKS -->
+
+                        <div class="form-group">
+                            <label for="maxMarks">
+                                Maximum Marks <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="maxMarks"
+                                name="max_marks"
+                                value="100"
+                                min="1"
+                                max="1000"
+                                required
+                            >
+
+                            <div class="help">
+                                Enter the maximum marks for this subject.
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="submit-btn">
+                            ➕ &nbsp; Add Subject
+                        </button>
+
+                        <a href="{% url 'subjects' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="footer-note">
+                <span>🔒</span>
+
+                <div>
+                    <strong>Admin Access:</strong>
+                    Subject details will be registered in the PaperCheck
+                    database after successful submission.
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SEMESTER DROPDOWN SCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const ugRadio = document.getElementById("ug");
+            const pgRadio = document.getElementById("pg");
+
+            const semesterSelect = document.getElementById("semester");
+            const semesterInfoText = document.getElementById("semesterInfoText");
+
+            function updateSemesterOptions() {
+
+                const selectedCourse = document.querySelector(
+                    'input[name="course_type"]:checked'
+                );
+
+                if (!selectedCourse) {
+                    return;
+                }
+
+                const courseType = selectedCourse.value;
+
+                const previousSemester = semesterSelect.value;
+
+                semesterSelect.innerHTML = "";
+
+                const defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.textContent = "-- Select Semester --";
+
+                semesterSelect.appendChild(defaultOption);
+
+                let maxSemester = 6;
+
+                if (courseType === "PG") {
+                    maxSemester = 4;
+
+                    semesterInfoText.textContent =
+                        "PG course: Semester 1 to Semester 4";
+                } else {
+                    semesterInfoText.textContent =
+                        "UG course: Semester 1 to Semester 6";
+                }
+
+                for (let i = 1; i <= maxSemester; i++) {
+
+                    const option = document.createElement("option");
+
+                    option.value = i;
+                    option.textContent = "Semester " + i;
+
+                    semesterSelect.appendChild(option);
+                }
+
+                // Previous selection ko tabhi restore karo jab
+                // selected course type me semester valid ho.
+
+                if (
+                    previousSemester &&
+                    Number(previousSemester) <= maxSemester
+                ) {
+                    semesterSelect.value = previousSemester;
+                }
+            }
+
+            ugRadio.addEventListener("change", updateSemesterOptions);
+            pgRadio.addEventListener("change", updateSemesterOptions);
+
+            // Initial dropdown setup
+            updateSemesterOptions();
+
+
+            // Subject code ko uppercase me submit karna
+
+            const subjectCode = document.getElementById("subjectCode");
+
+            subjectCode.addEventListener("input", function () {
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+
+                this.value = this.value.toUpperCase();
+
+                this.setSelectionRange(start, end);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
